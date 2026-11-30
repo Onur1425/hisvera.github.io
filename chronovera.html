@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-cv-i18n="landing.meta_title">ChronoVera | HisVera</title>
+    <link rel="icon" type="image/jpeg" href="assets/images/chronovera_logo.jpg">
+    <meta name="description" data-cv-i18n-content="landing.meta_description"
+        content="ChronoVera: İki dokunuş arasındaki mesafenin zamanı büktüğü, hızlı tüketime inat zihni dinlendiren felsefi bir mobil rezonans oyunu. Tek ekranda iki kişi veya çift parmak solo. HisVera Studio'dan çok yakında.">
+    <meta name="keywords" content="ChronoVera, hisvera, hisvera studio, zaman oyunu, atmosferik oyun, felsefi mobil oyun, bağımsız oyun, teaser, kapalı beta, iki kişilik oyun, zen oyun">
+    <link rel="canonical" href="https://hisvera.com/chronovera">
+
+    <!-- Open Graph / Meta -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://hisvera.com/chronovera">
+    <meta property="og:title" content="ChronoVera | Zamanın Hakikati - HisVera Studio">
+    <meta property="og:description" content="Birlikteyken zaman hızlanır, yalnızken donar. Zamanı parmaklarınızın ucunda hissettiğiniz yeni nesil atmosferik rezonans deneyimi.">
+    <meta property="og:image" content="assets/images/chronovera_cover.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --cv-gold: #f59e0b;
+            --cv-gold-light: #fde68a;
+            --cv-amber: #d97706;
+            --cv-cyan: #38bdf8;
+            --cv-rose: #f43f5e;
+            --cv-obsidian: #05070a;
+            --cv-surface: rgba(15, 23, 42, 0.78);
+            --cv-surface-card: rgba(18, 26, 47, 0.65);
+            --cv-border: rgba(245, 158, 11, 0.22);
+            --cv-border-subtle: rgba(255, 255, 255, 0.08);
+            --cv-glow: rgba(245, 158, 11, 0.35);
+            --cv-glow-cyan: rgba(56, 189, 248, 0.3);
+            --cv-glow-rose: rgba(244, 63, 94, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--cv-obsidian);
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.7;
+        }
+
+        /* 🌌 Deep Space Temporal Background */
+        .temporal-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -2;
+            background: radial-gradient(circle at 50% 15%, #131926 0%, #080b12 50%, #030407 100%);
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .temporal-orbit {
+            position: absolute;
+            top: 50%; left: 50%;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            border: 1px dashed rgba(245, 158, 11, 0.12);
+            pointer-events: none;
+            animation: spinOrbit 120s linear infinite;
+        }
+        .temporal-orbit-1 { width: 50vmax; height: 50vmax; }
+        .temporal-orbit-2 { width: 85vmax; height: 85vmax; border-style: dotted; border-color: rgba(56, 189, 248, 0.12); animation-duration: 180s; animation-direction: reverse; }
+        .temporal-orbit-3 { width: 130vmax; height: 130vmax; border: 1px solid rgba(255, 255, 255, 0.03); }
+
+        @keyframes spinOrbit {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .glow-amber {
+            position: absolute;
+            width: 50vw; height: 50vw;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.14) 0%, transparent 70%);
+            top: -10%; right: -15%;
+            filter: blur(90px);
+            pointer-events: none;
+        }
+        .glow-cyan {
+            position: absolute;
+            width: 45vw; height: 45vw;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
+            bottom: 20%; left: -10%;
+            filter: blur(90px);
+            pointer-events: none;
+        }
+        .glow-rose {
+            position: absolute;
+            width: 40vw; height: 40vw;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(244, 63, 94, 0.1) 0%, transparent 70%);
+            top: 50%; right: -10%;
+            filter: blur(90px);
+            pointer-events: none;
+        }
+
+        /* 🏛 Navbar */
+        .cv-navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 1.1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(5, 7, 10, 0.88);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            transition: all 0.3s;
+        }
+        .cv-logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        .cv-nav-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            border: 1px solid var(--cv-border);
+            box-shadow: 0 0 15px var(--cv-glow);
+            object-fit: cover;
+        }
+        .cv-brand-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #fff 30%, var(--cv-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .cv-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.6rem;
+            list-style: none;
+        }
+        .cv-nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .cv-nav-links a:hover {
+            color: var(--cv-gold);
+        }
+        .cv-back-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #f8fafc !important;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.88rem !important;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s !important;
+            text-decoration: none;
+        }
+        .cv-back-btn:hover {
+            background: rgba(245, 158, 11, 0.2);
+            border-color: var(--cv-gold);
+            box-shadow: 0 0 20px var(--cv-glow);
+            transform: translateX(-2px);
+        }
+        .cv-nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
+        .cv-lang-switch {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            border-radius: 20px;
+            padding: 3px;
+            gap: 2px;
+        }
+        .cv-lang-btn {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            padding: 5px 10px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            line-height: 1;
+        }
+        .cv-lang-btn:hover {
+            color: #f8fafc;
+        }
+        .cv-lang-btn.active {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(217, 119, 6, 0.32));
+            color: var(--cv-gold-light);
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
+        }
+        .cv-lang-sep {
+            color: rgba(255, 255, 255, 0.16);
+            font-size: 0.72rem;
+            user-select: none;
+            line-height: 1;
+        }
+
+        /* ⚔️ Hero Section */
+        .cv-hero {
+            min-height: 100vh;
+            padding: 8.5rem 5% 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .cv-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--cv-border);
+            color: var(--cv-gold-light);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.15);
+        }
+        .cv-badge i {
+            color: var(--cv-gold);
+            animation: pulseIcon 2s infinite ease-in-out;
+        }
+        @keyframes pulseIcon {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+
+        .cv-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(3.2rem, 8vw, 6rem);
+            font-weight: 900;
+            letter-spacing: 8px;
+            line-height: 1.05;
+            margin-bottom: 1.2rem;
+            background: linear-gradient(
+                115deg,
+                #ffffff 0%,
+                #fef3c7 20%,
+                #ffffff 40%,
+                var(--cv-gold) 60%,
+                #ffffff 80%,
+                #fef3c7 100%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 10px 35px rgba(245, 158, 11, 0.35));
+            animation: titleShimmer 7s linear infinite;
+        }
+        @keyframes titleShimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .cv-tagline {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.25rem, 2.6vw, 1.95rem);
+            font-weight: 700;
+            color: #e2e8f0;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            max-width: 860px;
+        }
+        .cv-tagline span {
+            color: var(--cv-gold);
+            text-shadow: 0 0 18px rgba(245, 158, 11, 0.6);
+        }
+
+        .cv-desc {
+            max-width: 760px;
+            color: #94a3b8;
+            font-size: 1.1rem;
+            line-height: 1.85;
+            margin-bottom: 2.5rem;
+        }
+
+        .cv-hero-actions {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 3.5rem;
+        }
+        .cv-btn-gold {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #000;
+            font-weight: 800;
+            padding: 1rem 2.2rem;
+            border-radius: 14px;
+            text-decoration: none;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+            border: none;
+            cursor: pointer;
+            font-size: 0.98rem;
+        }
+        .cv-btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(245, 158, 11, 0.6);
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        }
+        .cv-btn-outline {
+            background: rgba(255, 255, 255, 0.04);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 1rem 2rem;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            font-size: 0.98rem;
+        }
+        .cv-btn-outline:hover {
+            border-color: var(--cv-gold);
+            color: var(--cv-gold);
+            background: rgba(245, 158, 11, 0.08);
+            transform: translateY(-3px);
+        }
+
+        /* ⏱️ Interactive Temporal Core (Advanced Web Canvas Teaser) */
+        .temporal-core-frame {
+            width: 100%;
+            max-width: 960px;
+            background: rgba(10, 15, 28, 0.85);
+            border: 1px solid rgba(245, 158, 11, 0.28);
+            border-radius: 28px;
+            padding: 1.6rem;
+            position: relative;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85), 0 0 50px rgba(245, 158, 11, 0.15);
+            backdrop-filter: blur(24px);
+            margin: 0 auto;
+        }
+        .core-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 1rem;
+            font-family: 'Space Grotesk', monospace;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .core-status-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--cv-gold);
+            padding: 5px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            font-weight: 600;
+        }
+        .core-status-dot {
+            width: 8px; height: 8px;
+            background: var(--cv-gold);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--cv-gold);
+            animation: pulseDot 1.5s infinite;
+        }
+        @keyframes pulseDot {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        #temporalCanvas {
+            width: 100%;
+            height: 420px;
+            border-radius: 18px;
+            background: radial-gradient(circle at 50% 50%, #080d1a 0%, #030509 100%);
+            display: block;
+            cursor: crosshair;
+            touch-action: none;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .core-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.2rem;
+            padding: 1rem;
+            background: rgba(5, 7, 10, 0.7);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            font-family: 'Space Grotesk', monospace;
+        }
+        .core-stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .core-stat-label {
+            font-size: 0.75rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .core-stat-value {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .core-footer-hint {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 0.8rem;
+            font-size: 0.84rem;
+            color: #64748b;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .core-footer-hint span i {
+            color: var(--cv-gold);
+            margin-right: 6px;
+        }
+        .audio-toggle-btn {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: var(--cv-gold-light);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.25s;
+        }
+        .audio-toggle-btn:hover {
+            background: rgba(245, 158, 11, 0.22);
+            color: #fff;
+        }
+
+        /* 📜 Section Style */
+        .cv-section {
+            padding: 6.5rem 5%;
+            max-width: 1240px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .cv-sec-title-wrap {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .cv-sec-pre {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 0.82rem;
+            letter-spacing: 3px;
+            color: var(--cv-gold);
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+        .cv-sec-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+        .cv-sec-line {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--cv-gold), transparent);
+            margin: 1.2rem auto 0;
+        }
+
+        /* 🏛️ 4 Pillars Grid */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+        .pillar-card {
+            background: var(--cv-surface);
+            border: 1px solid var(--cv-border-subtle);
+            border-radius: 24px;
+            padding: 2.8rem 2rem;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(16px);
+            transition: all 0.4s ease;
+        }
+        .pillar-card:hover {
+            border-color: var(--cv-border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 30px rgba(245, 158, 11, 0.15);
+            transform: translateY(-6px);
+        }
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--cv-gold), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .pillar-card:hover::before {
+            opacity: 1;
+        }
+        .pillar-num {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--cv-gold);
+            letter-spacing: 2px;
+            margin-bottom: 1.3rem;
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.1);
+            padding: 4px 12px;
+            border-radius: 8px;
+        }
+        .pillar-icon {
+            font-size: 2.4rem;
+            color: var(--cv-gold);
+            margin-bottom: 1.4rem;
+            display: block;
+        }
+        .pillar-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.9rem;
+            color: #fff;
+        }
+        .pillar-card p {
+            color: #94a3b8;
+            line-height: 1.8;
+            font-size: 1.02rem;
+        }
+
+        /* ⏳ 4 Eras Carousel / Grid */
+        .eras-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.8rem;
+        }
+        .era-card {
+            background: var(--cv-surface-card);
+            border-radius: 22px;
+            padding: 2.2rem 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+        .era-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .era-1::after { background: radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.18) 0%, transparent 60%); }
+        .era-2::after { background: radial-gradient(circle at 90% 10%, rgba(168, 85, 247, 0.18) 0%, transparent 60%); }
+        .era-3::after { background: radial-gradient(circle at 90% 10%, rgba(244, 63, 94, 0.18) 0%, transparent 60%); }
+        .era-4::after { background: radial-gradient(circle at 90% 10%, rgba(245, 158, 11, 0.22) 0%, transparent 60%); }
+        .era-card:hover::after { opacity: 1; }
+
+        .era-1:hover {
+            transform: translateY(-6px);
+            border-color: #38bdf8;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.7), 0 0 30px rgba(56, 189, 248, 0.22);
+        }
+        .era-2:hover {
+            transform: translateY(-6px);
+            border-color: #c084fc;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.7), 0 0 30px rgba(168, 85, 247, 0.22);
+        }
+        .era-3:hover {
+            transform: translateY(-6px);
+            border-color: #fb7185;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.7), 0 0 30px rgba(244, 63, 94, 0.22);
+        }
+        .era-4:hover {
+            transform: translateY(-6px);
+            border-color: var(--cv-gold);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.7), 0 0 30px rgba(245, 158, 11, 0.25);
+        }
+
+        .era-badge {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 4px 12px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 1rem;
+            width: fit-content;
+        }
+        .era-1 .era-badge { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+        .era-2 .era-badge { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
+        .era-3 .era-badge { background: rgba(244, 63, 94, 0.15); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.3); }
+        .era-4 .era-badge { background: rgba(245, 158, 11, 0.15); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.3); }
+
+        .era-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            color: #fff;
+            margin-bottom: 0.6rem;
+        }
+        .era-levels {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+            font-family: 'Space Grotesk', monospace;
+        }
+        .era-motto {
+            font-style: italic;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+            border-left: 2px solid rgba(255, 255, 255, 0.2);
+            padding-left: 10px;
+        }
+        .era-mechanics-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 1rem;
+        }
+        .era-mechanics-list li {
+            font-size: 0.88rem;
+            color: #94a3b8;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .era-mechanics-list li i {
+            font-size: 0.75rem;
+            color: var(--cv-gold);
+        }
+
+        /* 🪞 Unique Systems (Zaman Aynası, Zaman Bahçesi, Günün Bilmecesi) */
+        .systems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .system-box {
+            background: linear-gradient(145deg, rgba(20, 28, 48, 0.7), rgba(10, 15, 26, 0.8));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+            transition: all 0.3s;
+        }
+        .system-box:hover {
+            border-color: var(--cv-border);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 25px rgba(245, 158, 11, 0.1);
+        }
+        .system-icon-wrap {
+            width: 58px; height: 58px;
+            border-radius: 16px;
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--cv-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--cv-gold);
+            margin-bottom: 1.5rem;
+        }
+        .system-box h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.45rem;
+            color: #fff;
+            margin-bottom: 0.8rem;
+        }
+        .system-box p {
+            color: #94a3b8;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        .system-quote {
+            margin-top: 1.2rem;
+            padding: 0.9rem 1.2rem;
+            background: rgba(5, 7, 10, 0.6);
+            border-radius: 12px;
+            border-left: 3px solid var(--cv-gold);
+            font-style: italic;
+            font-size: 0.88rem;
+            color: #e2e8f0;
+        }
+
+        /* 🛡️ Intellectual Property & Safety Card */
+        .cv-ip-banner {
+            background: linear-gradient(135deg, rgba(20, 26, 42, 0.92), rgba(10, 14, 24, 0.92));
+            border: 1px solid rgba(245, 158, 11, 0.32);
+            border-radius: 26px;
+            padding: 3rem 2.5rem;
+            margin-top: 4rem;
+            display: flex;
+            align-items: center;
+            gap: 2.2rem;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.65);
+            position: relative;
+            overflow: hidden;
+        }
+        .cv-ip-badge-icon {
+            flex-shrink: 0;
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: rgba(245, 158, 11, 0.12);
+            border: 2px solid var(--cv-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.3rem;
+            color: var(--cv-gold);
+            box-shadow: 0 0 25px var(--cv-glow);
+        }
+        .cv-ip-content h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 0.6rem;
+        }
+        .cv-ip-content p {
+            color: #94a3b8;
+            line-height: 1.75;
+            font-size: 0.96rem;
+        }
+
+        /* ❓ FAQ Accordion */
+        .faq-wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .faq-item {
+            background: var(--cv-surface);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .faq-item:hover {
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+        .faq-question {
+            padding: 1.4rem 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            font-size: 1.08rem;
+            color: #f1f5f9;
+        }
+        .faq-question i {
+            color: var(--cv-gold);
+            transition: transform 0.3s;
+        }
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out;
+            padding: 0 1.8rem;
+            color: #94a3b8;
+            line-height: 1.85;
+            font-size: 0.98rem;
+        }
+        .faq-item.active .faq-answer {
+            padding-bottom: 1.4rem;
+        }
+
+        /* ✉️ Waitlist Section */
+        .cv-waitlist-box {
+            background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.18) 0%, rgba(15, 23, 42, 0.85) 75%);
+            border: 1px solid rgba(245, 158, 11, 0.38);
+            border-radius: 32px;
+            padding: 4.5rem 3rem;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.85), 0 0 50px rgba(245, 158, 11, 0.18);
+            max-width: 860px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .cv-waitlist-form {
+            display: flex;
+            max-width: 720px;
+            margin: 2.5rem auto 1.2rem;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .cv-input {
+            flex: 1;
+            min-width: 210px;
+            background: rgba(5, 7, 10, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 14px;
+            padding: 1.15rem 1.4rem;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .cv-input:focus {
+            border-color: var(--cv-gold);
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+        }
+        .cv-submit-btn {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #000;
+            border: none;
+            border-radius: 14px;
+            padding: 1.15rem 2.2rem;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.35);
+        }
+        .cv-submit-btn:hover {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(245, 158, 11, 0.5);
+        }
+
+        /* 🎛️ Waitlist Step Selectors */
+        .cv-selectors-wrap {
+            max-width: 650px;
+            margin: 0 auto 1.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            text-align: center;
+        }
+        .cv-selector-label {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-family: 'Space Grotesk', monospace;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .cv-options-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .cv-option-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(10, 15, 26, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 10px 18px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-size: 0.92rem;
+            color: #cbd5e1;
+            user-select: none;
+        }
+        .cv-option-pill:hover {
+            border-color: rgba(245, 158, 11, 0.4);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        .cv-option-pill.active {
+            background: rgba(245, 158, 11, 0.16);
+            border-color: var(--cv-gold);
+            color: var(--cv-gold-light);
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.22);
+        }
+        .cv-option-pill input {
+            display: none;
+        }
+        .cv-option-pill i {
+            font-size: 1rem;
+        }
+        .cv-badge-priority {
+            font-size: 0.68rem;
+            background: rgba(245, 158, 11, 0.25);
+            color: var(--cv-gold);
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-weight: 700;
+            margin-left: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        /* 🎫 Temporal Beta Pass Card (Ticket) */
+        .cv-ticket-card {
+            display: none;
+            max-width: 600px;
+            margin: 2.5rem auto 0;
+            background: radial-gradient(circle at 50% 0%, rgba(30, 41, 65, 0.95), rgba(8, 12, 22, 0.98));
+            border: 1.5px solid var(--cv-gold);
+            border-radius: 24px;
+            padding: 2.4rem 2rem;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.85), 0 0 40px rgba(245, 158, 11, 0.25);
+            text-align: left;
+            overflow: hidden;
+            animation: ticketFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes ticketFadeIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .cv-ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed rgba(245, 158, 11, 0.35);
+            padding-bottom: 1.2rem;
+            margin-bottom: 1.4rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .cv-ticket-brand {
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cv-ticket-no {
+            font-family: 'Space Grotesk', monospace;
+            font-weight: 700;
+            color: var(--cv-gold);
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            background: rgba(245, 158, 11, 0.12);
+            padding: 4px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        .cv-ticket-body {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+        .cv-ticket-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .cv-ticket-field-label {
+            font-size: 0.74rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-family: 'Space Grotesk', monospace;
+        }
+        .cv-ticket-field-val {
+            font-size: 1.02rem;
+            color: #f1f5f9;
+            font-weight: 600;
+        }
+        .cv-ticket-stamp-wrap {
+            margin-top: 0.8rem;
+            margin-bottom: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .cv-ticket-stamp {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #10b981;
+            font-size: 0.85rem;
+            font-weight: 700;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 5px 14px;
+            border-radius: 20px;
+        }
+        .cv-ticket-note {
+            font-size: 0.88rem;
+            color: #94a3b8;
+            line-height: 1.75;
+        }
+        .cv-ticket-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.86rem;
+            color: #94a3b8;
+        }
+        .cv-ticket-reset-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #cbd5e1;
+            padding: 7px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .cv-ticket-reset-btn:hover {
+            color: #fff;
+            border-color: var(--cv-gold);
+            background: rgba(245, 158, 11, 0.15);
+        }
+
+        .kvkk-check-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.84rem;
+            color: #94a3b8;
+            margin-top: 1rem;
+            cursor: pointer;
+        }
+        .kvkk-check-label input {
+            cursor: pointer;
+            accent-color: var(--cv-gold);
+        }
+        .kvkk-check-label a {
+            color: var(--cv-gold);
+            text-decoration: underline;
+        }
+
+        /* 📋 Toast Notification */
+        .cv-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #0f172a;
+            border: 1px solid var(--cv-gold);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.85), 0 0 30px var(--cv-glow);
+            color: #fff;
+            padding: 14px 26px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .cv-toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* 🏛️ Footer */
+        .cv-footer {
+            margin-top: 6rem;
+            padding: 4rem 5% 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(3, 5, 8, 0.96);
+            text-align: center;
+        }
+        .cv-footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        .cv-footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.92rem;
+            transition: color 0.3s;
+        }
+        .cv-footer-links a:hover {
+            color: var(--cv-gold);
+        }
+        .cv-copyright {
+            color: #64748b;
+            font-size: 0.86rem;
+        }
+
+        @media (max-width: 900px) {
+            .cv-ip-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .cv-nav-links {
+                display: none;
+            }
+            .cv-waitlist-box {
+                padding: 3rem 1.8rem;
+            }
+        }
+        @media (max-width: 520px) {
+            .cv-navbar {
+                padding: 0.9rem 4%;
+            }
+            .cv-nav-logo {
+                width: 34px;
+                height: 34px;
+                border-radius: 10px;
+            }
+            .cv-brand-title {
+                font-size: 1rem;
+                letter-spacing: 1.5px;
+            }
+            .cv-nav-actions {
+                gap: 0.5rem;
+            }
+            .cv-lang-btn {
+                padding: 5px 8px;
+                font-size: 0.72rem;
+            }
+            .cv-back-btn {
+                padding: 8px 11px;
+            }
+            .cv-back-btn span {
+                display: none;
+            }
+        }
+        /* 🌌 Sinematik Giriş Perdesi (The Awakening) */
+        .cv-intro-curtain {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: #030407;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1), visibility 1.1s;
+            pointer-events: auto;
+            overflow: hidden;
+        }
+        .cv-intro-curtain.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .cv-intro-stage {
+            position: relative;
+            width: min(90vw, 360px);
+            height: min(90vw, 360px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 🪐 Kusursuz Ortalanmış Antik Kozmik Yörünge */
+        .cv-intro-orbit {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 270px; height: 270px;
+            border-radius: 50%;
+            border: 1px dashed rgba(245, 158, 11, 0.28);
+            animation: spinOrbit 25s linear infinite;
+            pointer-events: none;
+        }
+        .cv-intro-orbit::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .cv-intro-orbit-dot {
+            position: absolute;
+            top: -5px; left: 50%;
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: var(--cv-gold);
+            box-shadow: 0 0 16px var(--cv-gold), 0 0 32px var(--cv-gold);
+            transform: translateX(-50%);
+        }
+
+        /* 💫 İki Ruhun Kavuşma Parkuru */
+        .cv-intro-souls-track {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 260px; height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        .cv-intro-souls-track.fade-out {
+            opacity: 0;
+        }
+
+        .cv-intro-soul {
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            position: relative;
+        }
+        .cv-soul-blue {
+            background: #38bdf8;
+            box-shadow: 0 0 30px #38bdf8, 0 0 60px #38bdf8;
+            animation: soulConvergeLeft 1.35s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+        .cv-soul-rose {
+            background: #f43f5e;
+            box-shadow: 0 0 30px #f43f5e, 0 0 60px #f43f5e;
+            animation: soulConvergeRight 1.35s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+        @keyframes soulConvergeLeft {
+            0% { transform: translateX(0); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateX(119px); }
+        }
+        @keyframes soulConvergeRight {
+            0% { transform: translateX(0); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateX(-119px); }
+        }
+
+        /* 💥 Rezonans Şok Dalgası */
+        .cv-intro-shockwave {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 24px; height: 24px;
+            border-radius: 50%;
+            border: 2px solid #fde68a;
+            box-shadow: 0 0 80px #f59e0b, 0 0 140px rgba(245, 158, 11, 0.6);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .cv-intro-shockwave.burst {
+            animation: shockwaveBurst 1.2s cubic-bezier(0.1, 0.85, 0.25, 1) forwards;
+        }
+        @keyframes shockwaveBurst {
+            0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+            45% { opacity: 0.95; }
+            100% { transform: translate(-50%, -50%) scale(45); opacity: 0; }
+        }
+
+        /* 👑 ChronoVera Logo ve Marka Ortaya Çıkışı */
+        .cv-intro-brand {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+            text-align: center;
+            width: 280px;
+            z-index: 5;
+        }
+        .cv-intro-brand.reveal {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        .cv-intro-logo-glow {
+            position: absolute;
+            top: 45px; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 130px; height: 130px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.4) 0%, rgba(56, 189, 248, 0.2) 50%, transparent 75%);
+            filter: blur(16px);
+            pointer-events: none;
+        }
+        .cv-intro-logo-img {
+            width: 86px;
+            height: 86px;
+            border-radius: 22px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.85), 0 0 30px rgba(245, 158, 11, 0.45);
+            border: 1.5px solid rgba(245, 158, 11, 0.4);
+            margin-bottom: 0.9rem;
+            position: relative;
+            z-index: 2;
+            object-fit: cover;
+        }
+        .cv-intro-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.85rem;
+            font-weight: 800;
+            letter-spacing: 6px;
+            color: #fff;
+            margin: 0 0 0.35rem 0;
+            background: linear-gradient(135deg, #ffffff 0%, #fef3c7 45%, var(--cv-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(245, 158, 11, 0.4);
+            position: relative;
+            z-index: 2;
+        }
+        .cv-intro-subtitle {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            color: var(--cv-gold);
+            text-transform: uppercase;
+            margin: 0;
+            opacity: 0.92;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cv-intro-skip-btn {
+            position: absolute;
+            top: 25px; right: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #94a3b8;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 100;
+        }
+        .cv-intro-skip-btn:hover {
+            color: var(--cv-gold);
+            border-color: var(--cv-gold);
+            background: rgba(245, 158, 11, 0.12);
+        }
+
+        /* ✨ Dual Soul Cursor Canvas Overlay */
+        .cv-cursor-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        @media (pointer: coarse) {
+            .cv-cursor-canvas { display: none; }
+        }
+
+        /* 🎛️ 3D Perspective Card Tilt */
+        .pillar-card, .era-card, .system-box {
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+            transform-style: preserve-3d;
+        }
+    </style>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D0DRJXGNWT"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-D0DRJXGNWT');
+    </script>
+</head>
+
+<body>
+    <!-- 🌌 Sinematik Giriş Perdesi (The Awakening) -->
+    <div id="cvIntroCurtain" class="cv-intro-curtain">
+        <div class="cv-intro-stage">
+            <!-- 🪐 Kusursuz Ortalanmış Antik Kozmik Yörünge -->
+            <div class="cv-intro-orbit">
+                <div class="cv-intro-orbit-dot"></div>
+            </div>
+
+            <!-- 💫 Birleşen İki Ruh -->
+            <div id="cvIntroSoulsTrack" class="cv-intro-souls-track">
+                <div class="cv-intro-soul cv-soul-blue"></div>
+                <div id="cvIntroShockwave" class="cv-intro-shockwave"></div>
+                <div class="cv-intro-soul cv-soul-rose"></div>
+            </div>
+
+            <!-- 👑 ChronoVera Logo & Başlık Entegrasyonu -->
+            <div id="cvIntroBrand" class="cv-intro-brand">
+                <div class="cv-intro-logo-glow"></div>
+                <img src="assets/images/chronovera_logo.png" alt="ChronoVera Logo" class="cv-intro-logo-img">
+                <h2 class="cv-intro-title">CHRONOVERA</h2>
+                <p class="cv-intro-subtitle" data-cv-i18n="landing.intro.subtitle">ZAMANDA YANKILANAN İKİ RUH</p>
+            </div>
+        </div>
+        <button type="button" id="cvIntroSkip" class="cv-intro-skip-btn">
+            <span data-cv-i18n="landing.intro.skip">Atla</span> <i class="fa-solid fa-forward"></i>
+        </button>
+    </div>
+
+    <!-- ✨ Dual Soul Cursor Canvas -->
+    <canvas id="cvCursorCanvas" class="cv-cursor-canvas"></canvas>
+    <!-- 🌌 Deep Space Temporal Background -->
+    <div class="temporal-bg">
+        <div class="temporal-orbit temporal-orbit-1"></div>
+        <div class="temporal-orbit temporal-orbit-2"></div>
+        <div class="temporal-orbit temporal-orbit-3"></div>
+        <div class="glow-amber"></div>
+        <div class="glow-cyan"></div>
+        <div class="glow-rose"></div>
+    </div>
+
+    <!-- 🏛 Navigation Bar -->
+    <nav class="cv-navbar">
+        <a href="index.html" class="cv-logo-wrap">
+            <img src="assets/images/chronovera_logo.jpg" alt="ChronoVera Logo" class="cv-nav-logo">
+            <span class="cv-brand-title">CHRONOVERA</span>
+        </a>
+        <ul class="cv-nav-links">
+            <li><a href="#felsefe" data-cv-i18n="common.nav_philosophy">Felsefe</a></li>
+            <li><a href="#sutunlar" data-cv-i18n="common.nav_pillars">4 Sütun</a></li>
+            <li><a href="#caglar" data-cv-i18n="common.nav_eras">4 Büyük Çağ</a></li>
+            <li><a href="#sistemler" data-cv-i18n="common.nav_systems">Sistemler</a></li>
+            <li><a href="#sss" data-cv-i18n="common.nav_faq">SSS</a></li>
+            <li><a href="#bekleme-listesi" data-cv-i18n="common.nav_beta">Kapalı Beta</a></li>
+            <li><a href="chronovera-gizlilik-politikasi.html" data-cv-i18n="common.nav_privacy">Gizlilik</a></li>
+            <li><a href="chronovera-kullanim-sartlari.html" data-cv-i18n="common.nav_terms">Şartlar & Telif</a></li>
+        </ul>
+        <div class="cv-nav-actions">
+            <div class="cv-lang-switch" role="group" aria-label="Language Switcher">
+                <button type="button" class="cv-lang-btn active" data-cv-lang-switch="tr" aria-pressed="true">TR</button>
+                <span class="cv-lang-sep" aria-hidden="true">|</span>
+                <button type="button" class="cv-lang-btn" data-cv-lang-switch="en" aria-pressed="false">EN</button>
+            </div>
+            <a href="index.html#uygulamalar" class="cv-back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span data-cv-i18n="common.nav_back">HisVera'ya Dön</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ⚔️ Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="cv-hero">
+            <div class="cv-badge">
+                <i class="fa-solid fa-hourglass-half"></i>
+                <span data-cv-i18n="landing.hero.badge">HİSVERA STÜDYOSU // YENİ NESİL FELSEFİ REZONANS</span>
+            </div>
+
+            <h1 class="cv-title">CHRONOVERA</h1>
+            <p class="cv-tagline" data-cv-i18n-html="landing.hero.tagline_html">"Birlikteyken zaman hızlanır, <span>yalnızken donar.</span>"</p>
+
+            <p class="cv-desc" data-cv-i18n="landing.hero.desc">
+                Zaman doğrusal değildir. İki temas noktası arasındaki mesafe evrenin akış ritmini doğrudan belirler.
+                Metroda tek başınızayken zihni sakinleştiren, bir kafede sevgilinizle veya dostunuzla aynı ekrana dokunarak bağ kurduran,
+                hızlı tüketim çağında yavaşlamayı hatırlatan felsefi bir kinetik akış deneyimi.
+            </p>
+
+            <div class="cv-hero-actions">
+                <a href="#bekleme-listesi" class="cv-btn-gold">
+                    <i class="fa-solid fa-key"></i>
+                    <span data-cv-i18n="landing.hero.cta_beta">Kapalı Beta Davetiyesi Al</span>
+                </a>
+                <a href="#simulator" class="cv-btn-outline">
+                    <i class="fa-solid fa-atom"></i>
+                    <span data-cv-i18n="landing.hero.cta_sim">Mekanik Simülatörünü Dene</span>
+                </a>
+                <a href="#felsefe" class="cv-btn-outline">
+                    <i class="fa-solid fa-scroll"></i>
+                    <span data-cv-i18n="landing.hero.cta_manifesto">Manifestoyu Keşfet</span>
+                </a>
+            </div>
+
+            <!-- ⏱️ Interactive Temporal Core (Advanced Web Canvas Teaser) -->
+            <div id="simulator" class="temporal-core-frame">
+                <div class="core-header-bar">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fa-solid fa-atom" style="color: var(--cv-gold); font-size: 1.1rem;"></i>
+                        <span style="font-weight: 600;" data-cv-i18n="landing.sim.header">TEMPORAL REZONANS ÇEKİRDEĞİ // V2.0 SİMÜLATÖR</span>
+                    </div>
+                    <div class="core-status-pill">
+                        <div class="core-status-dot"></div>
+                        <span id="coreStatusLabel" data-cv-i18n="landing.sim.status_init">KUANTUM KUPLAJ AKTİF</span>
+                    </div>
+                </div>
+
+                <canvas id="temporalCanvas"></canvas>
+
+                <div class="core-dashboard">
+                    <div class="core-stat-item">
+                        <span class="core-stat-label" data-cv-i18n="landing.sim.stat_speed">Zaman Akış Çarpanı</span>
+                        <div class="core-stat-value" id="speedValue" style="color: var(--cv-gold);">1.00x</div>
+                    </div>
+                    <div class="core-stat-item">
+                        <span class="core-stat-label" data-cv-i18n="landing.sim.stat_distance">Ruhlar Arası Mesafe</span>
+                        <div class="core-stat-value" id="distanceValue">140 px</div>
+                    </div>
+                    <div class="core-stat-item">
+                        <span class="core-stat-label" data-cv-i18n="landing.sim.stat_resonance">Rezonans Uyumu</span>
+                        <div class="core-stat-value" id="resonanceValue" style="color: #38bdf8;">%96 Ahenk</div>
+                    </div>
+                </div>
+
+                <div class="core-footer-hint">
+                    <span data-cv-i18n-html="landing.sim.hint_html">
+                        <i class="fa-solid fa-hand-pointer"></i> 
+                        Fareyi hareket ettirin veya mobil ekrana iki parmağınızla dokunarak <strong>Mavi Ruh (Chronos)</strong> ile <strong>Gül Kurusu Ruh (Psyche)</strong> arasındaki mesafeyi değiştirin; zamanın akış hızını ve aradaki rezonans bağını anlık deneyimleyin.
+                    </span>
+                    <button id="audioToggleBtn" class="audio-toggle-btn" type="button">
+                        <i class="fa-solid fa-volume-high"></i>
+                        <span id="audioBtnText">432 Hz Solfeggio Tınısı</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 📜 Felsefe & Oyun Manifestosu -->
+        <section id="felsefe" class="cv-section">
+            <div class="cv-sec-title-wrap">
+                <p class="cv-sec-pre" data-cv-i18n="landing.philosophy.pre">HİSVERA DNA // OYUN MANİFESTOSU</p>
+                <h2 class="cv-sec-title" data-cv-i18n="landing.philosophy.title">Sen Zamanı Değil, Zaman Seni Çözer</h2>
+                <div class="cv-sec-line"></div>
+            </div>
+
+            <div style="max-width: 880px; margin: 0 auto; text-align: center; color: #cbd5e1; font-size: 1.22rem; line-height: 2;">
+                <p style="margin-bottom: 2rem;" data-cv-i18n="landing.philosophy.p1">
+                    Bugünün dijital dünyası sonsuz bildirimlerle dikkatinizi çalmaya, sizi aceleye getirmeye ve sahte dopamin patlamalarıyla ruhunuzu tüketmeye çalışıyor.
+                    Saatlerce oynadıktan sonra geriye kalan tek şey zihinsel yorgunluk ve kayıp saatler oluyor.
+                </p>
+                <p style="margin-bottom: 2rem; color: #fff; font-weight: 700; font-family: 'Cinzel', serif; font-size: 1.5rem; letter-spacing: 1px;" data-cv-i18n-html="landing.philosophy.p2_html">
+                    ChronoVera bu gürültüye karşı inşa edilmiş <br>
+                    <span style="color: var(--cv-gold); text-shadow: 0 0 20px rgba(245, 158, 11, 0.4);">
+                        "Zamanı Durduran Bir Dijital Sığınak"tır.
+                    </span>
+                </p>
+                <p style="color: #94a3b8; font-size: 1.1rem;" data-cv-i18n="landing.philosophy.p3">
+                    Metroda tek başınıza iki başparmağınızla oynarken nabzınızı sakinleştirebileceğiniz ya da bir kafede telefonu masanın ortasına koyup
+                    yanınızdaki insanla aynı ekrana dokunarak gerçek bir bağ kurabileceğiniz, dünyadaki ender kinetik rezonans deneyimlerinden biri.
+                </p>
+            </div>
+        </section>
+
+        <!-- 🏛️ 4 Temel Sütun -->
+        <section id="sutunlar" class="cv-section">
+            <div class="cv-sec-title-wrap">
+                <p class="cv-sec-pre" data-cv-i18n="landing.pillars.pre">MİMARİ VE DİNAMİKLER</p>
+                <h2 class="cv-sec-title" data-cv-i18n="landing.pillars.title">ChronoVera'nın 4 Temel Sütunu</h2>
+                <div class="cv-sec-line"></div>
+            </div>
+
+            <div class="pillars-grid">
+                <!-- Sütun 1 -->
+                <div class="pillar-card">
+                    <span class="pillar-num" data-cv-i18n="landing.pillars.p1_num">SÜTUN 01</span>
+                    <i class="fa-solid fa-infinity pillar-icon"></i>
+                    <h3 data-cv-i18n="landing.pillars.p1_title">İzafiyet</h3>
+                    <p data-cv-i18n="landing.pillars.p1_desc">
+                        Gaz pedalı veya hız butonları yok. Evrenin zaman akışını iki temas noktası arasındaki fiziksel mesafe belirler.
+                        Yakınlık zamanı 8.0x'e kadar hızlandırır, uzaklık ise 0.1x mermi zamanına (bullet-time) dondurur.
+                    </p>
+                </div>
+
+                <!-- Sütun 2 -->
+                <div class="pillar-card">
+                    <span class="pillar-num" data-cv-i18n="landing.pillars.p2_num">SÜTUN 02</span>
+                    <i class="fa-solid fa-hands-holding-circle pillar-icon"></i>
+                    <h3 data-cv-i18n="landing.pillars.p2_title">Paylaşılan Dokunuş</h3>
+                    <p data-cv-i18n="landing.pillars.p2_desc">
+                        İster metroda tek elle iki başparmağınızla içsel denge, ister kafede masaya koyup yanınızdakiyle aynı ekranda ortak ritim.
+                        İki ruhun tek bir ekranda, kelimeler olmadan buluşması.
+                    </p>
+                </div>
+
+                <!-- Sütun 3 -->
+                <div class="pillar-card">
+                    <span class="pillar-num" data-cv-i18n="landing.pillars.p3_num">SÜTUN 03</span>
+                    <i class="fa-solid fa-wave-square pillar-icon"></i>
+                    <h3 data-cv-i18n="landing.pillars.p3_title">Dokunsal Rezonans</h3>
+                    <p data-cv-i18n="landing.pillars.p3_desc">
+                        Zaman hızlandığında haptik motor iki insanın senkronize kalp atışı gibi çarpar; zaman donduğunda ise derin bir nefes sessizliğine bürünür.
+                        Gözle değil, ellerle ve kulaklarla hissedilen bir ritim.
+                    </p>
+                </div>
+
+                <!-- Sütun 4 -->
+                <div class="pillar-card">
+                    <span class="pillar-num" data-cv-i18n="landing.pillars.p4_num">SÜTUN 04</span>
+                    <i class="fa-solid fa-shield-heart pillar-icon"></i>
+                    <h3 data-cv-i18n="landing.pillars.p4_title">Dijital Sığınak</h3>
+                    <p data-cv-i18n="landing.pillars.p4_desc">
+                        Zorla reklamlar, kumar mekanikleri ve dikkat hırsızlığı yok.
+                        Kullanıcının zekâsına ve vaktine saygı duyan; omuzlardaki yükü hafifletip nefes aldıran asil bir yazılım ahlakı.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ⏳ Zamanın 4 Büyük Çağı (24 Bölüm Evreni) -->
+        <section id="caglar" class="cv-section">
+            <div class="cv-sec-title-wrap">
+                <p class="cv-sec-pre" data-cv-i18n="landing.eras.pre">24 BÖLÜM MASTER ANLATI EVRENİ</p>
+                <h2 class="cv-sec-title" data-cv-i18n="landing.eras.title">Zamanın 4 Büyük Çağı</h2>
+                <div class="cv-sec-line"></div>
+            </div>
+
+            <div class="eras-grid">
+                <!-- Çağ 1 -->
+                <div class="era-card era-1">
+                    <div>
+                        <span class="era-badge" data-cv-i18n="landing.eras.e1_badge">I. ÇAĞ // BÖLÜM 1 - 6</span>
+                        <h3 class="era-title" data-cv-i18n="landing.eras.e1_title">Uyanış & Tanışma</h3>
+                        <p class="era-levels" data-cv-i18n="landing.eras.e1_sub">Okyanus Alacakaranlığı</p>
+                        <p class="era-motto" data-cv-i18n="landing.eras.e1_motto">"Birlikteyken zaman hızlanır, yalnızken donar."</p>
+                    </div>
+                    <ul class="era-mechanics-list">
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-cv-i18n="landing.eras.e1_m1">Donmuş Astrolab Kadranı</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-cv-i18n="landing.eras.e1_m2">İlk Görelilik Hız Kapısı (>3.0x)</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-cv-i18n="landing.eras.e1_m3">İkiz Ayna Koridorları</span></li>
+                    </ul>
+                </div>
+
+                <!-- Çağ 2 -->
+                <div class="era-card era-2">
+                    <div>
+                        <span class="era-badge" data-cv-i18n="landing.eras.e2_badge">II. ÇAĞ // BÖLÜM 7 - 12</span>
+                        <h3 class="era-title" data-cv-i18n="landing.eras.e2_title">Akış & Prizmalar</h3>
+                        <p class="era-levels" data-cv-i18n="landing.eras.e2_sub">Ametist Kırılma</p>
+                        <p class="era-motto" data-cv-i18n="landing.eras.e2_motto">"Aynı hızda yürüyemezsen, aradaki bağ incelir."</p>
+                    </div>
+                    <ul class="era-mechanics-list">
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-cv-i18n="landing.eras.e2_m1">Kuantum Işık Prizmaları</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-cv-i18n="landing.eras.e2_m2">Dejavu Hafıza Geçitleri</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-cv-i18n="landing.eras.e2_m3">Faz Değiştiren Lazerler</span></li>
+                    </ul>
+                </div>
+
+                <!-- Çağ 3 -->
+                <div class="era-card era-3">
+                    <div>
+                        <span class="era-badge" data-cv-i18n="landing.eras.e3_badge">III. ÇAĞ // BÖLÜM 13 - 18</span>
+                        <h3 class="era-title" data-cv-i18n="landing.eras.e3_title">Kaos & Entropi</h3>
+                        <p class="era-levels" data-cv-i18n="landing.eras.e3_sub">Kızıl Entropi</p>
+                        <p class="era-motto" data-cv-i18n="landing.eras.e3_motto">"Yalnızken zaman bir asır gibi uzar."</p>
+                    </div>
+                    <ul class="era-mechanics-list">
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-cv-i18n="landing.eras.e3_m1">Temporal Karadelik Çekimi</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-cv-i18n="landing.eras.e3_m2">Kaset Geri Sarımı (Rewind)</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-cv-i18n="landing.eras.e3_m3">Ayrılık Monolitleri</span></li>
+                    </ul>
+                </div>
+
+                <!-- Çağ 4 -->
+                <div class="era-card era-4">
+                    <div>
+                        <span class="era-badge" data-cv-i18n="landing.eras.e4_badge">IV. ÇAĞ // BÖLÜM 19 - 24</span>
+                        <h3 class="era-title" data-cv-i18n="landing.eras.e4_title">Ahenk & Sonsuzluk</h3>
+                        <p class="era-levels" data-cv-i18n="landing.eras.e4_sub">Göksel Altın</p>
+                        <p class="era-motto" data-cv-i18n="landing.eras.e4_motto">"İki yarım, tek bir sonsuz hakikat: Vera."</p>
+                    </div>
+                    <ul class="era-mechanics-list">
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-cv-i18n="landing.eras.e4_m1">Zaman Terazisi (Time Scale)</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-cv-i18n="landing.eras.e4_m2">Çift Çark Senkronizasyonu</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i> <span data-cv-i18n="landing.eras.e4_m3">Ebediyet Mührü ve Bütünleşme</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 🪞 Meta Sistemler (Zaman Aynası, Bahçe, Günlük Bilmece) -->
+        <section id="sistemler" class="cv-section">
+            <div class="cv-sec-title-wrap">
+                <p class="cv-sec-pre" data-cv-i18n="landing.systems.pre">ÖZGÜN VE DERİN META MEKANİKLER</p>
+                <h2 class="cv-sec-title" data-cv-i18n="landing.systems.title">ChronoVera'yı Özel Kılan Sistemler</h2>
+                <div class="cv-sec-line"></div>
+            </div>
+
+            <div class="systems-grid">
+                <!-- Sistem 1: Zaman Aynası -->
+                <div class="system-box">
+                    <div class="system-icon-wrap">
+                        <i class="fa-solid fa-clone"></i>
+                    </div>
+                    <h3 data-cv-i18n="landing.systems.s1_title">Zaman Aynası (Time Mirror)</h3>
+                    <p data-cv-i18n="landing.systems.s1_desc">
+                        Her bölümün sonunda konfeti veya gürültülü puan tabelaları çıkmaz. Ekran kararır ve kalbinize dokunan tek bir felsefi soru belirir.
+                        Cevaplarınız cihazınızın yerel hafızasındaki gizli içsel günlüğünüze kaydedilir.
+                    </p>
+                    <div class="system-quote" data-cv-i18n="landing.systems.s1_quote">
+                        "Geriye dönemeyeceğini bilsen, bugünü yine aynı telaşla mı yaşardın?"
+                    </div>
+                </div>
+
+                <!-- Sistem 2: Zaman Bahçesi -->
+                <div class="system-box">
+                    <div class="system-icon-wrap">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3 data-cv-i18n="landing.systems.s2_title">Zaman Bahçesi (Zen Sanctuary)</h3>
+                    <p data-cv-i18n="landing.systems.s2_desc">
+                        Oyunda geçirdiğiniz her dingin dakika, ana menüdeki kadim Zaman Bahçesi'ne hayat verir.
+                        Kadim bir çınar ağacı yaprak açar, gölde astral nilüferler filizlenir. Acele etmeyen bir büyüme simülasyonu.
+                    </p>
+                    <div class="system-quote" data-cv-i18n="landing.systems.s2_quote">
+                        "Zaman geçtikçe solan değil, sabrettikçe çiçek açan bir dünya."
+                    </div>
+                </div>
+
+                <!-- Sistem 3: Günün Bilmecesi -->
+                <div class="system-box">
+                    <div class="system-icon-wrap">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3 data-cv-i18n="landing.systems.s3_title">Günün Zaman Bilmecesi (Daily Enigma)</h3>
+                    <p data-cv-i18n="landing.systems.s3_desc">
+                        Her gece 00:00'da sunucudan taze tek bir felsefi bilmece gelir. Günün koşturmacasından önce sabah kahvenizi yudumlarken
+                        zihninizi uyandıran 2 dakikalık zarif bir düşünce molası.
+                    </p>
+                    <div class="system-quote" data-cv-i18n="landing.systems.s3_quote">
+                        "Günün kartını çözün, partnerinizle paylaşın ve rezonansı keşfedin."
+                    </div>
+                </div>
+            </div>
+
+            <!-- 🛡️ Fikri Mülkiyet & Yasal Güvence Kartı -->
+            <div class="cv-ip-banner">
+                <div class="cv-ip-badge-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div class="cv-ip-content">
+                    <h4 data-cv-i18n="landing.systems.ip_title">ChronoVera Konsept ve Fikri Mülkiyet Koruması</h4>
+                    <p data-cv-i18n-html="landing.systems.ip_desc_html">
+                        ChronoVera markası, iki dokunuş arasındaki mesafenin zamanın akış hızını kontrol etmesine dayanan görelilik mekaniği,
+                        24 bölüm kurgusu, astrolab-obsidiyen görsel dili ve 432 Hz Solfeggio ses tasarımları;
+                        <strong>5846 Sayılı Fikir ve Sanat Eserleri Kanunu</strong> ile uluslararası <strong>Berne Konvansiyonu</strong> kapsamında
+                        <strong>HisVera Studio (Kurucu: Onur Öztürk)</strong> adına korunmaktadır.
+                        İzinsiz kopyalama, tersine mühendislik ve klonlama hukuki yaptırıma tabidir.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ❓ SSS (Sıkça Sorulan Sorular) -->
+        <section id="sss" class="cv-section">
+            <div class="cv-sec-title-wrap">
+                <p class="cv-sec-pre" data-cv-i18n="landing.faq.pre">ŞÜPHELER & CEVAPLAR</p>
+                <h2 class="cv-sec-title" data-cv-i18n="landing.faq.title">Sıkça Sorulan Sorular</h2>
+                <div class="cv-sec-line"></div>
+            </div>
+
+            <div class="faq-wrap">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span data-cv-i18n="landing.faq.q1">İnternet olmadan (metroda, uçakta) oynanabilir mi?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" data-cv-i18n-html="landing.faq.a1_html">
+                        <strong>Evet, %100 çevrimdışı (offline) çalışır.</strong> 24 hikaye bölümünün tamamı, mekanikler ve Sonsuz Zen Modu telefonunuzun içinde yerel olarak çalışır. Yalnızca Günün Bilmecesi internet olduğunda güncellenir; internet yoksa yerel kadim arşivden sunulur.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span data-cv-i18n="landing.faq.q2">Bu oyunu tek başıma oynayabilir miyim?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" data-cv-i18n-html="landing.faq.a2_html">
+                        <strong>Kesinlikle evet.</strong> Oyun tek bir insanın iki başparmağıyla ekranı tutarak rahatça oynayabileceği şekilde matematiksel olarak dengelenmiştir. Tek başınayken "içsel odak ve zihinsel dinginlik", iki kişiyken "ilişki ve bağ uyumu" testine dönüşür.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span data-cv-i18n="landing.faq.q3">Oyunda zorla reklam çıkacak mı?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" data-cv-i18n-html="landing.faq.a3_html">
+                        <strong>Hayır, sıfır zorla reklam.</strong> Ekranın ortasında ansızın fırlayan tam ekran reklamlar veya alt bant bannerlar ChronoVera'da asla yer almaz. Yalnızca bölüm içi geri sarım hakkı bittiğinde kullanıcının kendi rızasıyla seçebileceği isteğe bağlı ödüllü video alternatifi bulunur.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span data-cv-i18n="landing.faq.q4">Küçük ekranlı telefonlarda iki kişi nasıl oynayabilir?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" data-cv-i18n-html="landing.faq.a4_html">
+                        Ekranın sol yarısı Chronos (Mavi Ruh), sağ yarısı ise Psyche (Gül Kurusu Ruh) için bağımsız dokunmatik girdi bölgesidir. Parmakların aynı yükseklikte basması gerekmez. Bu geniş dokunmatik tolerans sayesinde küçük ekranlı telefonlarda dahi iki kişi rahatça oynayabilir.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span data-cv-i18n="landing.faq.q5">Oyun ücretli mi olacak? Gelir modeli nasıl işliyor?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer" data-cv-i18n-html="landing.faq.a5_html">
+                        24 hikaye bölümünün tamamı, Sonsuz Zen Modu ve temel deneyim herkese <strong>tamamen ücretsiz</strong> sunulacaktır. Oyuncular dilerlerse oyun deneyimini etkilemeyen estetik ışık auraları satın alabilir veya sembolik abonelik modeli olan ChronoPass ile stüdyomuzu destekleyebilirler.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ✉️ Kapalı Beta Bekleme Listesi (Waitlist) -->
+        <section id="bekleme-listesi" class="cv-section">
+            <div class="cv-waitlist-box">
+                <div class="cv-badge" style="margin-bottom: 1rem;">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span data-cv-i18n="landing.waitlist.badge">KAPALI BETA // ERKEN ERİŞİM DAVETİYESİ</span>
+                </div>
+                <h2 style="font-family: 'Cinzel', serif; font-size: clamp(2.2rem, 3.8vw, 3rem); margin-bottom: 1rem; color: #fff;" data-cv-i18n="landing.waitlist.title">
+                    Zaman Koridoruna İlk Adımı Sen At
+                </h2>
+                <p style="color: #cbd5e1; max-width: 660px; margin: 0 auto 2.2rem; line-height: 1.85; font-size: 1.05rem;" data-cv-i18n="landing.waitlist.desc">
+                    ChronoVera resmi olarak yayınlanmadan önce, evrenin zaman akışını ilk büküp deneyimleyen seçkin kaşifler arasında yerinizi alın.
+                </p>
+
+                <!-- Form Wrappers -->
+                <div id="waitlistFormWrap">
+                    <form id="waitlistForm">
+                        <div class="cv-selectors-wrap">
+                            <!-- 1. Tercih: Platform (Google Play Beta Öncelikli) -->
+                            <div>
+                                <span class="cv-selector-label" data-cv-i18n="landing.waitlist.label_platform">1. Cihaz / Platform Tercihiniz</span>
+                                <div class="cv-options-row" id="platformOptions">
+                                    <label class="cv-option-pill active">
+                                        <input type="radio" name="platform" value="Android (Google Play Beta)" checked>
+                                        <i class="fa-brands fa-google-play" style="color: #34d399;"></i>
+                                        <span data-cv-i18n="landing.waitlist.opt_android">Android (Google Play Beta)</span>
+                                        <span class="cv-badge-priority" data-cv-i18n="landing.waitlist.badge_priority">Öncelikli Test</span>
+                                    </label>
+                                    <label class="cv-option-pill">
+                                        <input type="radio" name="platform" value="iOS (Ön Kayıt & TestFlight)">
+                                        <i class="fa-brands fa-apple"></i>
+                                        <span data-cv-i18n="landing.waitlist.opt_ios">iOS (Ön Kayıt & TestFlight)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- 2. Tercih: Deneyim Modu (Solo vs. Çiftler) -->
+                            <div>
+                                <span class="cv-selector-label" data-cv-i18n="landing.waitlist.label_mode">2. Deneyim Tercihiniz</span>
+                                <div class="cv-options-row" id="modeOptions">
+                                    <label class="cv-option-pill active">
+                                        <input type="radio" name="playMode" value="Solo Gezgin (Zihinsel Akış)" checked>
+                                        <i class="fa-solid fa-user-astronaut" style="color: #38bdf8;"></i>
+                                        <span data-cv-i18n="landing.waitlist.opt_solo">Solo Gezgin (Tek Başına Akış)</span>
+                                    </label>
+                                    <label class="cv-option-pill">
+                                        <input type="radio" name="playMode" value="Rezonans Çifti (Aynı Ekranda İki Kişi)">
+                                        <i class="fa-solid fa-user-group" style="color: #f43f5e;"></i>
+                                        <span data-cv-i18n="landing.waitlist.opt_duo">Rezonans Çifti (İki Kişi / Bağ)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ad & E-posta Input & Buton -->
+                        <div class="cv-waitlist-form">
+                            <input type="text" id="waitlistName" class="cv-input" placeholder="Adınız * (Örn: Ayşe)" data-cv-i18n-placeholder="landing.waitlist.placeholder_name" minlength="2" maxlength="60" required style="flex: 0.7; min-width: 170px;">
+                            <input type="email" id="waitlistEmail" class="cv-input" placeholder="E-posta adresiniz * (Örn: adiniz@alanadi.com)" data-cv-i18n-placeholder="landing.waitlist.placeholder_email" required>
+                            <button type="submit" id="waitlistSubmitBtn" class="cv-submit-btn">
+                                <i class="fa-solid fa-key" style="margin-right: 6px;"></i>
+                                <span data-cv-i18n="landing.waitlist.submit_btn">Davetiyemi Mühürle</span>
+                            </button>
+                        </div>
+
+                        <label class="kvkk-check-label">
+                            <input type="checkbox" id="kvkkCheck" required checked>
+                            <span data-cv-i18n-html="landing.waitlist.kvkk_html">
+                                <a href="chronovera-gizlilik-politikasi.html" target="_blank">Gizlilik Politikası</a>'nı okudum, kapalı beta davetiye e-postası almayı kabul ediyorum.
+                            </span>
+                        </label>
+                    </form>
+                </div>
+
+                <!-- 🎫 Kişiye Özel Temporal Davetiye Kartı (Ticket / Pass) -->
+                <div id="cvTicketCard" class="cv-ticket-card">
+                    <div class="cv-ticket-header">
+                        <div class="cv-ticket-brand">
+                            <i class="fa-solid fa-atom" style="color: var(--cv-gold);"></i>
+                            <span data-cv-i18n="landing.ticket.brand">CHRONOVERA // TEMPORAL PASS</span>
+                        </div>
+                        <span id="ticketNoDisplay" class="cv-ticket-no">#CV-2026-0000</span>
+                    </div>
+
+                    <div class="cv-ticket-body">
+                        <div class="cv-ticket-field">
+                            <span class="cv-ticket-field-label" data-cv-i18n="landing.ticket.label_name">Kaşif Adı</span>
+                            <span id="ticketNameDisplay" class="cv-ticket-field-val">Gezgin</span>
+                        </div>
+                        <div class="cv-ticket-field">
+                            <span class="cv-ticket-field-label" data-cv-i18n="landing.ticket.label_email">Kayıtlı E-Posta</span>
+                            <span id="ticketEmailDisplay" class="cv-ticket-field-val">k***@domain.com</span>
+                        </div>
+                        <div class="cv-ticket-field">
+                            <span class="cv-ticket-field-label" data-cv-i18n="landing.ticket.label_platform">Platform Ortamı</span>
+                            <span id="ticketPlatformDisplay" class="cv-ticket-field-val">Android (Google Play Beta)</span>
+                        </div>
+                        <div class="cv-ticket-field">
+                            <span class="cv-ticket-field-label" data-cv-i18n="landing.ticket.label_mode">Deneyim Modu</span>
+                            <span id="ticketModeDisplay" class="cv-ticket-field-val">Solo Gezgin</span>
+                        </div>
+                        <div class="cv-ticket-field">
+                            <span class="cv-ticket-field-label" data-cv-i18n="landing.ticket.label_status">Davetiye Durumu</span>
+                            <div class="cv-ticket-stamp">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span data-cv-i18n="landing.ticket.status_sealed">MÜHÜRLENDİ // SIRAYA ALINDI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cv-ticket-stamp-wrap">
+                        <p class="cv-ticket-note" data-cv-i18n-html="landing.ticket.note_html">
+                            <i class="fa-solid fa-sparkles" style="color: var(--cv-gold); margin-right: 4px;"></i>
+                            Davetiyeniz güvenle mühürlendi. Google Play / TestFlight kapalı test sürümü yayına girdiğinde kurulum ve erişim bağlantınız doğrudan bu e-posta adresinize iletilecektir.
+                        </p>
+                    </div>
+
+                    <div class="cv-ticket-footer">
+                        <span><i class="fa-solid fa-shield-halved" style="color: var(--cv-gold); margin-right: 5px;"></i> HisVera Studio</span>
+                        <span data-cv-i18n-html="landing.ticket.support_html"><i class="fa-solid fa-envelope" style="color: var(--cv-gold); margin-right: 5px;"></i> Destek: <a href="mailto:chronovera@hisvera.com" style="color: var(--cv-gold); text-decoration: none;">chronovera@hisvera.com</a></span>
+                    </div>
+                </div>
+
+                <p style="font-size: 0.85rem; color: #64748b; margin-top: 1.6rem;">
+                    <i class="fa-solid fa-lock" style="color: var(--cv-gold); margin-right: 5px;"></i>
+                    <span data-cv-i18n="landing.waitlist.privacy_note">Mahremiyetinize mutlak saygı duyuyoruz. E-postanız asla reklam amaçlı kullanılmaz ve 3. şahıslara verilmez.</span>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 📋 Toast Notification -->
+    <div id="cvToast" class="cv-toast">
+        <i class="fa-solid fa-circle-check" style="color: var(--cv-gold); font-size: 1.3rem;"></i>
+        <span id="cvToastMsg" data-cv-i18n="landing.toast.default_msg">Talebiniz başarıyla kaydedildi. Zamanı geldiğinde ilk fısıltıyı duyacaksınız.</span>
+    </div>
+
+    <!-- 🏛️ Footer -->
+    <footer class="cv-footer">
+        <div class="cv-footer-links">
+            <a href="index.html" data-cv-i18n="common.footer_home">HisVera Ana Sayfa</a>
+            <span style="color: rgba(255,255,255,0.15);">|</span>
+            <a href="his-noktasi.html" data-cv-i18n="common.footer_his">His</a>
+            <span style="color: rgba(255,255,255,0.15);">|</span>
+            <a href="kuytu.html" data-cv-i18n="common.footer_kuytu">Kuytu</a>
+            <span style="color: rgba(255,255,255,0.15);">|</span>
+            <a href="chronovera-gizlilik-politikasi.html" data-cv-i18n="common.footer_privacy">Gizlilik Politikası</a>
+            <span style="color: rgba(255,255,255,0.15);">|</span>
+            <a href="chronovera-kullanim-sartlari.html" data-cv-i18n="common.footer_terms">Kullanım Şartları & Telif Hakları</a>
+            <span style="color: rgba(255,255,255,0.15);">|</span>
+            <a href="mailto:chronovera@hisvera.com"><i class="fa-solid fa-envelope" style="margin-right: 4px;"></i> chronovera@hisvera.com</a>
+        </div>
+        <p class="cv-copyright" data-cv-i18n="common.footer_copyright">
+            &copy; 2026 ChronoVera — HisVera Studio. Tüm hakları saklıdır.
+        </p>
+    </footer>
+
+    <!-- Supabase CDN & Interactive Simulator Logic -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="chronovera-locales/tr.js"></script>
+    <script src="chronovera-locales/en.js"></script>
+    <script src="chronovera-locales/i18n.js"></script>
+    <script>
+        // --- 0. SİNEMATİK GİRİŞ PERDESİ (THE AWAKENING) ---
+        (function() {
+            const curtain = document.getElementById('cvIntroCurtain');
+            const skipBtn = document.getElementById('cvIntroSkip');
+            const shockwave = document.getElementById('cvIntroShockwave');
+            const brand = document.getElementById('cvIntroBrand');
+            const soulsTrack = document.getElementById('cvIntroSoulsTrack');
+            if (!curtain) return;
+
+            // Clear old session flag so the user can immediately experience the updated intro
+            sessionStorage.removeItem('cv_intro_played');
+
+            function dismissCurtain() {
+                curtain.classList.add('hide');
+                sessionStorage.setItem('cv_intro_seen_v2', '1');
+                setTimeout(() => {
+                    curtain.style.display = 'none';
+                }, 1000);
+            }
+
+            if (skipBtn) {
+                skipBtn.addEventListener('click', dismissCurtain);
+            }
+
+            // Cinematic choreography
+            // 1. At 1350ms, souls converge at center: burst shockwave, fade dots, and reveal ChronoVera logo & title
+            setTimeout(() => {
+                if (shockwave) shockwave.classList.add('burst');
+                if (soulsTrack) soulsTrack.classList.add('fade-out');
+                if (brand) brand.classList.add('reveal');
+            }, 1350);
+
+            // 2. Allow visitor to see the ChronoVera reveal, then smoothly open curtain to main site
+            setTimeout(() => {
+                dismissCurtain();
+            }, 3200);
+        })();
+
+        // --- 0.1. DUAL SOUL YILDIZ TOZU İMLEÇ EFEKTİ ---
+        (function() {
+            const canvas = document.getElementById('cvCursorCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let w, h;
+            function resize() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            // Only activate on pointer-fine (mouse/trackpad), ignore touch
+            if (window.matchMedia('(pointer: coarse)').matches) return;
+
+            const particles = [];
+            let counter = 0;
+
+            window.addEventListener('pointermove', (e) => {
+                if (e.pointerType === 'touch') return;
+                const x = e.clientX;
+                const y = e.clientY;
+                counter++;
+
+                // Spawn dual soul particles (cyan Chronos and rose Psyche)
+                const isCyan = counter % 2 === 0;
+                particles.push({
+                    x: x + (Math.random() - 0.5) * 8,
+                    y: y + (Math.random() - 0.5) * 8,
+                    vx: (Math.random() - 0.5) * 1.2,
+                    vy: (Math.random() - 0.5) * 1.2 - 0.4,
+                    radius: Math.random() * 2.5 + 1.2,
+                    alpha: 0.85,
+                    decay: Math.random() * 0.025 + 0.02,
+                    color: isCyan ? '56, 189, 248' : '244, 63, 94'
+                });
+
+                if (particles.length > 80) particles.shift();
+            });
+
+            function renderParticles() {
+                ctx.clearRect(0, 0, w, h);
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.alpha -= p.decay;
+                    if (p.alpha <= 0) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+                    ctx.save();
+                    ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+                    ctx.shadowColor = `rgba(${p.color}, 0.6)`;
+                    ctx.shadowBlur = 8;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                requestAnimationFrame(renderParticles);
+            }
+            requestAnimationFrame(renderParticles);
+        })();
+
+        // --- 0.2. 3D PERSPECTIVE TILT (KART EĞİLME EFEKTİ) ---
+        (function() {
+            if (window.matchMedia('(pointer: coarse)').matches) return;
+            const tiltElements = document.querySelectorAll('.pillar-card, .era-card, .system-box');
+
+            tiltElements.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -5;
+                    const rotateY = ((x - centerX) / centerX) * 5;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-5px)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
+                });
+            });
+        })();
+
+        // --- 1. FAQ ACCORDION LOGIC ---
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => {
+                    i.classList.remove('active');
+                    i.querySelector('.faq-answer').style.maxHeight = null;
+                });
+                if (!isActive) {
+                    item.classList.add('active');
+                    const answer = item.querySelector('.faq-answer');
+                    answer.style.maxHeight = answer.scrollHeight + 30 + 'px';
+                }
+            });
+        });
+
+        // --- 2. WAITLIST SUBMIT, SUPABASE & TEMPORAL PASS LOGIC ---
+        function cvT(key, fallback) {
+            return (window.cvI18n && typeof window.cvI18n.t === 'function')
+                ? window.cvI18n.t(key, fallback)
+                : (fallback !== undefined ? fallback : '');
+        }
+
+        const SUPABASE_URL = 'https://xupttemosxtwubiqvoeg.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_X4RcCt1sUwpy0Ub7rLJSlw_kdclvxn6';
+        const supabaseClient = (window.supabase && typeof window.supabase.createClient === 'function')
+            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+            : null;
+
+        const waitlistFormWrap = document.getElementById('waitlistFormWrap');
+        const waitlistForm = document.getElementById('waitlistForm');
+        const waitlistName = document.getElementById('waitlistName');
+        const waitlistEmail = document.getElementById('waitlistEmail');
+        const waitlistSubmitBtn = document.getElementById('waitlistSubmitBtn');
+        const cvToast = document.getElementById('cvToast');
+        const cvToastMsg = document.getElementById('cvToastMsg');
+
+        const cvTicketCard = document.getElementById('cvTicketCard');
+        const ticketNoDisplay = document.getElementById('ticketNoDisplay');
+        const ticketNameDisplay = document.getElementById('ticketNameDisplay');
+        const ticketEmailDisplay = document.getElementById('ticketEmailDisplay');
+        const ticketPlatformDisplay = document.getElementById('ticketPlatformDisplay');
+        const ticketModeDisplay = document.getElementById('ticketModeDisplay');
+
+        // Setup option pills click
+        function setupOptionPills(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const pills = container.querySelectorAll('.cv-option-pill');
+            pills.forEach(pill => {
+                pill.addEventListener('click', (e) => {
+                    pills.forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    const radio = pill.querySelector('input[type="radio"]');
+                    if (radio) radio.checked = true;
+                });
+            });
+        }
+        setupOptionPills('platformOptions');
+        setupOptionPills('modeOptions');
+
+        function maskEmail(email) {
+            if (!email || !email.includes('@')) return email;
+            const [user, domain] = email.split('@');
+            if (user.length <= 2) return user[0] + '***@' + domain;
+            return user.slice(0, 2) + '***' + user.slice(-1) + '@' + domain;
+        }
+
+        function formatTicketPlatform(platformVal) {
+            if (!platformVal) return cvT('landing.waitlist.opt_android', 'Android (Google Play Beta)');
+            if (platformVal.indexOf('iOS') === 0) {
+                return cvT('landing.waitlist.opt_ios', 'iOS (Ön Kayıt & TestFlight)');
+            }
+            if (platformVal.indexOf('Android') === 0) {
+                return cvT('landing.waitlist.opt_android', 'Android (Google Play Beta)');
+            }
+            return platformVal;
+        }
+
+        function formatTicketMode(modeVal) {
+            if (!modeVal) return cvT('landing.waitlist.opt_solo', 'Solo Gezgin (Tek Başına Akış)');
+            if (modeVal.indexOf('Rezonans') === 0) {
+                return cvT('landing.waitlist.opt_duo', 'Rezonans Çifti (İki Kişi / Bağ)');
+            }
+            if (modeVal.indexOf('Solo') === 0) {
+                return cvT('landing.waitlist.opt_solo', 'Solo Gezgin (Tek Başına Akış)');
+            }
+            return modeVal;
+        }
+
+        let lastShownPassData = null;
+
+        function showTicket(passData) {
+            if (!passData || !cvTicketCard) return;
+            lastShownPassData = passData;
+            ticketNoDisplay.textContent = passData.ticketNo || '#CV-2026-0842';
+            if (ticketNameDisplay) ticketNameDisplay.textContent = passData.name || cvT('landing.ticket.fallback_name', 'Gezgin');
+            ticketEmailDisplay.textContent = maskEmail(passData.email);
+            ticketPlatformDisplay.textContent = formatTicketPlatform(passData.platform);
+            ticketModeDisplay.textContent = formatTicketMode(passData.playMode);
+
+            if (waitlistFormWrap) waitlistFormWrap.style.display = 'none';
+            cvTicketCard.style.display = 'block';
+        }
+
+        // Check if user already registered on this browser
+        try {
+            const existingPass = localStorage.getItem('chronovera_pass');
+            if (existingPass) {
+                showTicket(JSON.parse(existingPass));
+            }
+        } catch (err) {}
+
+        function showToast(msg) {
+            cvToastMsg.textContent = msg;
+            cvToast.classList.add('show');
+            setTimeout(() => {
+                cvToast.classList.remove('show');
+            }, 4500);
+        }
+
+        if (waitlistForm) {
+            waitlistForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const name = waitlistName ? waitlistName.value.trim() : '';
+                const email = waitlistEmail.value.trim().toLowerCase();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+                if (name.length < 2) {
+                    showToast(cvT('landing.toast.invalid_name', 'Lütfen geçerli bir ad yazın (en az 2 karakter).'));
+                    if (waitlistName) waitlistName.focus();
+                    return;
+                }
+                if (!emailRegex.test(email)) {
+                    showToast(cvT('landing.toast.invalid_email', 'Lütfen geçerli bir e-posta adresi yazın.'));
+                    waitlistEmail.focus();
+                    return;
+                }
+
+                const selectedPlatform = document.querySelector('input[name="platform"]:checked')?.value || 'Android (Google Play Beta)';
+                const selectedMode = document.querySelector('input[name="playMode"]:checked')?.value || 'Solo Gezgin (Tek Başına Akış)';
+
+                const randNum = Math.floor(1000 + Math.random() * 9000);
+                const ticketNo = `#CV-2026-${randNum}`;
+
+                const passData = {
+                    name: name,
+                    email: email,
+                    platform: selectedPlatform,
+                    playMode: selectedMode,
+                    ticketNo: ticketNo,
+                    createdAt: new Date().toISOString()
+                };
+
+                if (waitlistSubmitBtn) {
+                    waitlistSubmitBtn.disabled = true;
+                    waitlistSubmitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" style="margin-right: 6px;"></i> <span>' + cvT('landing.waitlist.submitting_btn', 'Mühürleniyor...') + '</span>';
+                }
+
+                let isAlreadyRegistered = false;
+                try {
+                    if (supabaseClient) {
+                        const { error } = await supabaseClient
+                            .from('chronovera_beta_test_web')
+                            .insert([
+                                {
+                                    name: name,
+                                    email: email,
+                                    platform: selectedPlatform,
+                                    play_mode: selectedMode,
+                                    ticket_no: ticketNo
+                                }
+                            ]);
+
+                        if (error) {
+                            if (error.code === '23505') {
+                                isAlreadyRegistered = true;
+                            } else {
+                                console.warn('Supabase chronovera_beta_test_web insert note:', error);
+                            }
+                        }
+                    }
+                } catch (err) {
+                    console.error('Supabase waitlist submission error:', err);
+                } finally {
+                    if (waitlistSubmitBtn) {
+                        waitlistSubmitBtn.disabled = false;
+                        waitlistSubmitBtn.innerHTML = '<i class="fa-solid fa-key" style="margin-right: 6px;"></i><span data-cv-i18n="landing.waitlist.submit_btn">' + cvT('landing.waitlist.submit_btn', 'Davetiyemi Mühürle') + '</span>';
+                    }
+                }
+
+                // Save locally
+                localStorage.setItem('chronovera_pass', JSON.stringify(passData));
+
+                let waitlist = JSON.parse(localStorage.getItem('chronovera_waitlist') || '[]');
+                if (!waitlist.some(item => typeof item === 'object' ? item.email === email : item === email)) {
+                    waitlist.push(passData);
+                    localStorage.setItem('chronovera_waitlist', JSON.stringify(waitlist));
+                }
+
+                showToast(
+                    isAlreadyRegistered
+                        ? cvT('landing.toast.already_registered', 'Bu e-posta ile davetiyeniz zaten mühürlenmiş! Biletiniz aşağıda.')
+                        : cvT('landing.toast.sealed_success', 'Davetiyeniz mühürlendi! Zamanı geldiğinde fısıltıyı duyacaksınız.')
+                );
+                showTicket(passData);
+                if (waitlistName) waitlistName.value = '';
+                waitlistEmail.value = '';
+            });
+        }
+
+        // --- 3. WEB AUDIO 432 HZ SOLFEGGIO SYNTHESIZER ---
+        let audioCtx = null;
+        let isAudioOn = false;
+        let audioState = 'idle';
+        let osc1 = null, osc2 = null, gainNode = null;
+        const audioBtn = document.getElementById('audioToggleBtn');
+        const audioBtnText = document.getElementById('audioBtnText');
+
+        function updateAudioBtnLabel() {
+            if (!audioBtnText) return;
+            const fallbacks = {
+                idle: '432 Hz Solfeggio Tınısı',
+                on: '432 Hz Aktif',
+                off: '432 Hz Kapalı'
+            };
+            audioBtnText.textContent = cvT('landing.sim.audio_' + audioState, fallbacks[audioState]);
+        }
+        updateAudioBtnLabel();
+
+        document.addEventListener('chronovera:langchange', () => {
+            updateAudioBtnLabel();
+            if (lastShownPassData) {
+                showTicket(lastShownPassData);
+            }
+        });
+
+        function initAudio() {
+            if (audioCtx) return;
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContext();
+
+            gainNode = audioCtx.createGain();
+            gainNode.gain.setValueAtTime(0.06, audioCtx.currentTime);
+
+            // 432 Hz Solfeggio fundamental
+            osc1 = audioCtx.createOscillator();
+            osc1.type = 'sine';
+            osc1.frequency.setValueAtTime(432, audioCtx.currentTime);
+
+            // Subtle harmonic overtone (648 Hz or 216 Hz sub)
+            osc2 = audioCtx.createOscillator();
+            osc2.type = 'triangle';
+            osc2.frequency.setValueAtTime(216, audioCtx.currentTime);
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(800, audioCtx.currentTime);
+
+            osc1.connect(filter);
+            osc2.connect(filter);
+            filter.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc1.start();
+            osc2.start();
+        }
+
+        if (audioBtn) {
+            audioBtn.addEventListener('click', function() {
+                if (!isAudioOn) {
+                    initAudio();
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+                    gainNode.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                    isAudioOn = true;
+                    audioState = 'on';
+                    audioBtn.style.background = 'rgba(245, 158, 11, 0.35)';
+                    audioBtn.style.borderColor = 'var(--cv-gold)';
+                    updateAudioBtnLabel();
+                } else {
+                    if (gainNode) {
+                        gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+                    }
+                    isAudioOn = false;
+                    audioState = 'off';
+                    audioBtn.style.background = 'rgba(245, 158, 11, 0.1)';
+                    audioBtn.style.borderColor = 'rgba(245, 158, 11, 0.3)';
+                    updateAudioBtnLabel();
+                }
+            });
+        }
+
+        // --- 4. ADVANCED TEMPORAL SIMULATOR (CANVAS) ---
+        (function() {
+            const canvas = document.getElementById('temporalCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            const speedEl = document.getElementById('speedValue');
+            const distEl = document.getElementById('distanceValue');
+            const resonanceEl = document.getElementById('resonanceValue');
+            const statusLabel = document.getElementById('coreStatusLabel');
+
+            let width, height;
+            function resizeCanvas() {
+                width = canvas.parentElement.clientWidth - 48;
+                if (width < 300) width = 300;
+                height = 420;
+                canvas.width = width;
+                canvas.height = height;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            // Simulation Entities
+            let p1 = { x: width * 0.35, y: height * 0.5, targetX: width * 0.35, targetY: height * 0.5, radius: 14, color: '#38bdf8', label: 'Chronos' };
+            let p2 = { x: width * 0.65, y: height * 0.5, targetX: width * 0.65, targetY: height * 0.5, radius: 14, color: '#f43f5e', label: 'Psyche' };
+
+            let particles = [];
+            let timeFactor = 1.0;
+            let distance = 140;
+            let tick = 0;
+
+            // Spawn ambient floating particles
+            for (let i = 0; i < 45; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: (Math.random() - 0.5) * 0.4,
+                    size: Math.random() * 2 + 0.8,
+                    alpha: Math.random() * 0.7 + 0.2
+                });
+            }
+
+            // Touch / Pointer controls
+            let activeTouches = {};
+            let isMouseInteracting = false;
+
+            canvas.addEventListener('pointerdown', (e) => {
+                isMouseInteracting = true;
+                handlePointer(e);
+            });
+            window.addEventListener('pointerup', () => {
+                isMouseInteracting = false;
+            });
+            canvas.addEventListener('pointermove', (e) => {
+                handlePointer(e);
+            });
+
+            function handlePointer(e) {
+                const rect = canvas.getBoundingClientRect();
+                const mouseX = e.clientX - rect.left;
+                const mouseY = e.clientY - rect.top;
+
+                // Move one of the souls closer or further based on position
+                if (mouseX < width / 2) {
+                    p1.targetX = Math.max(30, Math.min(width * 0.48, mouseX));
+                    p1.targetY = Math.max(30, Math.min(height - 30, mouseY));
+                } else {
+                    p2.targetX = Math.max(width * 0.52, Math.min(width - 30, mouseX));
+                    p2.targetY = Math.max(30, Math.min(height - 30, mouseY));
+                }
+            }
+
+            // Multi-touch for mobile (Two Fingers)
+            canvas.addEventListener('touchstart', handleTouch, { passive: false });
+            canvas.addEventListener('touchmove', handleTouch, { passive: false });
+
+            function handleTouch(e) {
+                e.preventDefault();
+                const rect = canvas.getBoundingClientRect();
+                if (e.touches.length >= 2) {
+                    p1.targetX = e.touches[0].clientX - rect.left;
+                    p1.targetY = e.touches[0].clientY - rect.top;
+                    p2.targetX = e.touches[1].clientX - rect.left;
+                    p2.targetY = e.touches[1].clientY - rect.top;
+                } else if (e.touches.length === 1) {
+                    const tx = e.touches[0].clientX - rect.left;
+                    const ty = e.touches[0].clientY - rect.top;
+                    if (tx < width / 2) {
+                        p1.targetX = tx; p1.targetY = ty;
+                    } else {
+                        p2.targetX = tx; p2.targetY = ty;
+                    }
+                }
+            }
+
+            // Animation Loop
+            let lastTime = performance.now();
+            function render(now) {
+                const dt = Math.min(32, now - lastTime);
+                lastTime = now;
+                tick += dt * 0.002 * timeFactor;
+
+                // Smooth Soul Positions (Spring lerp)
+                p1.x += (p1.targetX - p1.x) * 0.12;
+                p1.y += (p1.targetY - p1.y) * 0.12;
+                p2.x += (p2.targetX - p2.x) * 0.12;
+                p2.y += (p2.targetY - p2.y) * 0.12;
+
+                // Idle organic breath wave if untouched
+                if (!isMouseInteracting && Object.keys(activeTouches).length === 0) {
+                    p1.targetY = height * 0.5 + Math.sin(tick * 1.5) * 25;
+                    p2.targetY = height * 0.5 + Math.cos(tick * 1.5) * 25;
+                }
+
+                // Calculate Distance & Temporal Relativity
+                const dx = p2.x - p1.x;
+                const dy = p2.y - p1.y;
+                distance = Math.sqrt(dx * dx + dy * dy);
+
+                // Relativity Formula:
+                // Normal distance ~ 160px -> 1.0x
+                // Close distance < 70px -> up to 8.0x
+                // Far distance > 320px -> down to 0.1x
+                if (distance < 70) {
+                    timeFactor = 1.0 + (1 - distance / 70) * 7.0; // 1.0 to 8.0x
+                } else if (distance > 160) {
+                    const norm = Math.min(1, (distance - 160) / 200);
+                    timeFactor = Math.max(0.1, 1.0 - norm * 0.9); // 1.0 down to 0.1x
+                } else {
+                    timeFactor = 1.0;
+                }
+
+                // Resonance calculation (%92 - %99)
+                let resonance = Math.max(75, Math.min(99, 100 - Math.abs(distance - 140) * 0.15));
+
+                // Update HUD Displays
+                if (speedEl) speedEl.textContent = timeFactor.toFixed(2) + 'x';
+                if (distEl) distEl.textContent = Math.round(distance) + ' px';
+                if (resonanceEl) {
+                    const roundedRes = Math.round(resonance);
+                    const resTpl = resonance > 90
+                        ? cvT('landing.sim.resonance_harmony_fmt', '%{pct} Ahenk')
+                        : cvT('landing.sim.resonance_wavy_fmt', '%{pct} Dalgalı');
+                    const nextRes = resTpl.replace('{pct}', roundedRes);
+                    if (resonanceEl.textContent !== nextRes) {
+                        resonanceEl.textContent = nextRes;
+                    }
+                }
+
+                if (statusLabel) {
+                    let nextStatus;
+                    if (timeFactor > 4.0) {
+                        nextStatus = cvT('landing.sim.status_hyper', 'HİPER AKIŞ (KALP ÇARPINTISI)');
+                        statusLabel.parentElement.style.borderColor = '#f59e0b';
+                    } else if (timeFactor < 0.35) {
+                        nextStatus = cvT('landing.sim.status_freeze', 'ZAMAN DONMASI (MERMİ ZAMANI)');
+                        statusLabel.parentElement.style.borderColor = '#38bdf8';
+                    } else {
+                        nextStatus = cvT('landing.sim.status_normal', 'DİNGİN AKIŞ // NORMAL');
+                        statusLabel.parentElement.style.borderColor = 'rgba(245, 158, 11, 0.3)';
+                    }
+                    if (statusLabel.textContent !== nextStatus) {
+                        statusLabel.textContent = nextStatus;
+                    }
+                }
+
+                // Clear Frame
+                ctx.clearRect(0, 0, width, height);
+
+                // 0. Engraved Background Astrolabe Dial (Subtle Cosmic Timepiece)
+                ctx.save();
+                ctx.translate(width / 2, height / 2);
+                ctx.rotate(tick * 0.12);
+                ctx.strokeStyle = 'rgba(245, 158, 11, 0.08)';
+                ctx.lineWidth = 1.2;
+                ctx.setLineDash([5, 8]);
+                ctx.beginPath();
+                ctx.arc(0, 0, 110, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(0, 0, 160, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                for (let a = 0; a < 12; a++) {
+                    const angle = (a * Math.PI) / 6;
+                    ctx.beginPath();
+                    ctx.moveTo(Math.cos(angle) * 145, Math.sin(angle) * 145);
+                    ctx.lineTo(Math.cos(angle) * 160, Math.sin(angle) * 160);
+                    ctx.stroke();
+                }
+                ctx.restore();
+
+                // 1. Draw Ambient Particles
+                for (let pt of particles) {
+                    pt.x += pt.vx * timeFactor;
+                    pt.y += pt.vy * timeFactor;
+                    if (pt.x < 0) pt.x = width;
+                    if (pt.x > width) pt.x = 0;
+                    if (pt.y < 0) pt.y = height;
+                    if (pt.y > height) pt.y = 0;
+
+                    ctx.fillStyle = `rgba(255, 255, 255, ${pt.alpha * 0.4})`;
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // 2. Draw Quantum Laser Tether (Rezonans Bağı)
+                ctx.save();
+                let tetherGrad = ctx.createLinearGradient(p1.x, p1.y, p2.x, p2.y);
+                if (timeFactor > 3.0) {
+                    tetherGrad.addColorStop(0, '#38bdf8');
+                    tetherGrad.addColorStop(0.5, '#fde68a');
+                    tetherGrad.addColorStop(1, '#f43f5e');
+                    ctx.shadowColor = '#f59e0b';
+                    ctx.shadowBlur = 22;
+                    ctx.lineWidth = 3.8;
+                } else if (timeFactor < 0.4) {
+                    tetherGrad.addColorStop(0, '#38bdf8');
+                    tetherGrad.addColorStop(0.5, '#64748b');
+                    tetherGrad.addColorStop(1, '#f43f5e');
+                    ctx.shadowColor = '#38bdf8';
+                    ctx.shadowBlur = 8;
+                    ctx.lineWidth = 1.6;
+                } else {
+                    tetherGrad.addColorStop(0, '#38bdf8');
+                    tetherGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.9)');
+                    tetherGrad.addColorStop(1, '#f43f5e');
+                    ctx.shadowColor = 'rgba(255, 255, 255, 0.6)';
+                    ctx.shadowBlur = 14;
+                    ctx.lineWidth = 2.4;
+                }
+
+                // Dynamic sine-wave fluctuation along the tether
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y);
+                const steps = 24;
+                for (let s = 1; s < steps; s++) {
+                    const ratio = s / steps;
+                    const curX = p1.x + dx * ratio;
+                    const curY = p1.y + dy * ratio;
+                    const normalX = -dy / distance;
+                    const normalY = dx / distance;
+                    const waveAmp = Math.sin(ratio * Math.PI) * Math.sin(tick * 4 + ratio * 8) * (timeFactor * 4);
+                    ctx.lineTo(curX + normalX * waveAmp, curY + normalY * waveAmp);
+                }
+                ctx.lineTo(p2.x, p2.y);
+                ctx.strokeStyle = tetherGrad;
+                ctx.stroke();
+                ctx.restore();
+
+                // 5. Draw Soul 1: Chronos (Mavi Ruh - Geçmiş & Yalnızlık)
+                ctx.save();
+                ctx.shadowColor = '#38bdf8';
+                ctx.shadowBlur = 25;
+                ctx.fillStyle = '#38bdf8';
+                ctx.beginPath();
+                ctx.arc(p1.x, p1.y, p1.radius, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Inner white core
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(p1.x, p1.y, p1.radius * 0.45, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Label
+                ctx.font = '11px "Space Grotesk", sans-serif';
+                ctx.fillStyle = '#94a3b8';
+                ctx.textAlign = 'center';
+                ctx.fillText(cvT('landing.sim.canvas_chronos', 'CHRONOS (Mavi)'), p1.x, p1.y - 22);
+                ctx.restore();
+
+                // 6. Draw Soul 2: Psyche (Gül Kurusu Ruh - Gelecek & Arzu)
+                ctx.save();
+                ctx.shadowColor = '#f43f5e';
+                ctx.shadowBlur = 25;
+                ctx.fillStyle = '#f43f5e';
+                ctx.beginPath();
+                ctx.arc(p2.x, p2.y, p2.radius, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Inner white core
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(p2.x, p2.y, p2.radius * 0.45, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Label
+                ctx.font = '11px "Space Grotesk", sans-serif';
+                ctx.fillStyle = '#94a3b8';
+                ctx.textAlign = 'center';
+                ctx.fillText(cvT('landing.sim.canvas_psyche', 'PSYCHE (Gül)'), p2.x, p2.y - 22);
+                ctx.restore();
+
+                requestAnimationFrame(render);
+            }
+
+            requestAnimationFrame(render);
+        })();
+    </script>
+</body>
+</html>
