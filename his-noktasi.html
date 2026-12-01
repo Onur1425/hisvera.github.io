@@ -1,0 +1,2939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#060811">
+    <title>His | HisVera</title>
+    <link rel="icon" type="image/jpeg" href="assets/images/HisVera.jpg">
+    <link rel="apple-touch-icon" href="assets/images/his-logo.png">
+    <meta name="description" content="Explore how places actually feel before you arrive. 20 real emotions, 3 privacy modes, Emotion Mirror, Path of Lanterns, Kuytu poetry & Dark Midnight Portal on iOS & Android.">
+    <meta name="keywords" content="his, his noktası, his app, emotion map, hisvera, emotion mirror, path of lanterns, kuytu, mobile app, duygu haritası">
+    <link rel="canonical" href="https://hisvera.com/his-noktasi">
+    <link rel="alternate" hreflang="en" href="https://hisvera.com/his-noktasi?lang=en">
+    <link rel="alternate" hreflang="tr" href="https://hisvera.com/his-noktasi?lang=tr">
+    <link rel="alternate" hreflang="x-default" href="https://hisvera.com/his-noktasi">
+
+    <!-- Open Graph / Social Link Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HisVera">
+    <meta property="og:url" content="https://hisvera.com/his-noktasi">
+    <meta property="og:title" content="His — Bir Yer, Bir His, Bir İz | A Place, A Feeling, A Trace">
+    <meta property="og:description" content="Bir yere gitmeden önce nasıl hissettirdiğini keşfet. · Sense how a place truly feels before you arrive. (iOS & Android)">
+    <meta property="og:image" content="https://hisvera.com/assets/images/his-og-share.jpg">
+    <meta property="og:image:secure_url" content="https://hisvera.com/assets/images/his-og-share.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="His — Gece gökyüzüne süzülen fenerler | A place, a feeling, a trace">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="tr_TR">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://hisvera.com/his-noktasi">
+    <meta name="twitter:title" content="His — Bir Yer, Bir His, Bir İz | A Place, A Feeling, A Trace">
+    <meta name="twitter:description" content="Bir yere gitmeden önce nasıl hissettirdiğini keşfet. · Sense how a place truly feels before you arrive. (iOS & Android)">
+    <meta name="twitter:image" content="https://hisvera.com/assets/images/his-og-share.jpg">
+    <meta name="twitter:image:alt" content="His — Gece gökyüzüne süzülen fenerler | A place, a feeling, a trace">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --his-obsidian: #060811;
+            --his-surface: rgba(17, 22, 38, 0.78);
+            --his-card: rgba(18, 24, 43, 0.68);
+            --his-border: rgba(255, 255, 255, 0.09);
+            --his-amber: #f59e0b;
+            --his-amber-soft: #fde68a;
+            --his-violet: #8b5cf6;
+            --his-violet-soft: #c4b5fd;
+            --his-emerald: #10b981;
+            --his-teal: #14b8a6;
+            --his-text: #f8fafc;
+            --his-muted: #94a3b8;
+        }
+
+        html {
+            background-color: var(--his-obsidian);
+        }
+
+        html, body {
+            color: var(--his-text);
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            max-width: 100%;
+            overflow-x: hidden;
+            overflow-x: clip;
+        }
+
+        body {
+            background-color: transparent !important;
+        }
+
+        main, .his-section, .his-hero {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+
+        main, footer {
+            position: relative;
+            z-index: 2;
+        }
+
+        .his-hero-grid > *,
+        .his-map-scene > *,
+        .his-what-card > *,
+        .his-bento-card {
+            min-width: 0;
+        }
+
+        /* Ambient Nebula + Subtle Ember Canvas */
+        .his-backdrop {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 70% 50% at 14% 12%, rgba(139, 92, 246, 0.22), transparent 62%),
+                radial-gradient(ellipse 58% 46% at 86% 18%, rgba(245, 158, 11, 0.16), transparent 60%),
+                radial-gradient(ellipse 62% 46% at 50% 62%, rgba(20, 184, 166, 0.1), transparent 64%),
+                radial-gradient(ellipse 58% 46% at 50% 94%, rgba(16, 185, 129, 0.11), transparent 64%),
+                linear-gradient(180deg, #05070f 0%, #090d1b 45%, #070a15 100%);
+        }
+
+        #hisEmberCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.92;
+        }
+
+        .his-wrap {
+            width: 100%;
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 5%;
+            box-sizing: border-box;
+        }
+
+        /* Typography & Section Heads */
+        .his-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--his-amber-soft);
+            margin-bottom: 0.9rem;
+        }
+
+        .his-section {
+            padding: 4.5rem 0;
+            position: relative;
+        }
+
+        .his-section-head {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 2.8rem;
+        }
+
+        .his-h2 {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(2.15rem, 4.4vw, 3.25rem);
+            font-weight: 400;
+            line-height: 1.12;
+            letter-spacing: -0.01em;
+            color: #fff;
+            margin-bottom: 0.95rem;
+        }
+
+        .his-sub {
+            font-size: 1.04rem;
+            line-height: 1.68;
+            color: var(--his-muted);
+        }
+
+        /* HERO */
+        .his-hero {
+            padding: 7.4rem 0 3.2rem;
+            position: relative;
+        }
+
+        .his-hero-grid {
+            display: grid;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 3.2rem;
+            align-items: center;
+        }
+
+        .his-brand-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-bottom: 1.4rem;
+            flex-wrap: wrap;
+        }
+
+        .his-app-icon {
+            width: 68px;
+            height: 68px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 14px 36px rgba(139, 92, 246, 0.35), 0 0 22px rgba(245, 158, 11, 0.22);
+        }
+
+        .his-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.32);
+            color: var(--his-amber-soft);
+            font-size: 0.84rem;
+            font-weight: 600;
+        }
+
+        .his-title {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(3.6rem, 7.6vw, 5.8rem);
+            font-weight: 400;
+            line-height: 0.96;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.85rem;
+            background: linear-gradient(135deg, #ffffff 10%, #e9d5ff 55%, #fde68a 96%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .his-tagline {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1.45rem, 2.7vw, 2.05rem);
+            color: #e2e8f0;
+            margin-bottom: 1.25rem;
+        }
+
+        .his-lead {
+            font-size: 1.07rem;
+            line-height: 1.75;
+            color: var(--his-muted);
+            max-width: 560px;
+            margin-bottom: 2rem;
+            padding-left: 1.15rem;
+            border-left: 2px solid rgba(245, 158, 11, 0.52);
+        }
+
+        .his-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            align-items: center;
+            margin-bottom: 1.45rem;
+        }
+
+        .his-store-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.88rem 1.45rem;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.94rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+            border: 1px solid var(--his-border);
+            color: #fff;
+            font-family: inherit;
+        }
+
+        .his-store-btn.apple {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.92), rgba(109, 40, 217, 0.92));
+            border-color: rgba(196, 181, 253, 0.36);
+            box-shadow: 0 10px 28px rgba(109, 40, 217, 0.35);
+        }
+
+        .his-store-btn.play {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.9), rgba(5, 150, 105, 0.92));
+            border-color: rgba(110, 231, 183, 0.35);
+            box-shadow: 0 10px 28px rgba(16, 185, 129, 0.28);
+        }
+
+        .his-store-btn.qr {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+
+        .his-store-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+        }
+
+        .his-hero-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .his-socials {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .his-socials a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--his-border);
+            color: var(--his-muted);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .his-socials a:hover {
+            color: #fff;
+            border-color: rgba(245, 158, 11, 0.5);
+            background: rgba(245, 158, 11, 0.14);
+        }
+
+        .his-mail-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.48rem;
+            padding: 0.48rem 0.95rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.83rem;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .his-mail-pill:hover {
+            color: var(--his-amber-soft);
+            border-color: rgba(245, 158, 11, 0.4);
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        /* Realistic Glass iPhone Frame in Hero */
+        .his-phone-stage {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .his-phone-halo {
+            position: absolute;
+            width: 340px;
+            max-width: 90vw;
+            height: 340px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.3), rgba(245, 158, 11, 0.14) 55%, transparent 72%);
+            filter: blur(42px);
+            pointer-events: none;
+        }
+
+        .his-phone-frame {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            background: linear-gradient(160deg, rgba(22, 28, 52, 0.94), rgba(10, 14, 26, 0.96));
+            border: 1.5px solid rgba(255, 255, 255, 0.16);
+            border-radius: 36px;
+            padding: 1.1rem 1.35rem 1.45rem;
+            box-shadow:
+                0 30px 75px rgba(0, 0, 0, 0.62),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+        }
+
+        .his-phone-statusbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.78);
+            margin-bottom: 1rem;
+        }
+
+        .his-dynamic-island {
+            width: 92px;
+            height: 22px;
+            border-radius: 999px;
+            background: #03050a;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .his-dynamic-island span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        .his-preview-aura {
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            top: -70px;
+            right: -60px;
+            background: radial-gradient(circle, rgba(20, 184, 166, 0.38), transparent 70%);
+            filter: blur(28px);
+            transition: background 0.45s ease;
+            pointer-events: none;
+        }
+
+        .his-preview-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .his-preview-kicker {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--his-muted);
+        }
+
+        .his-preview-zone {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(20, 184, 166, 0.16);
+            color: #5eead4;
+            border: 1px solid rgba(94, 234, 212, 0.28);
+            transition: all 0.3s ease;
+        }
+
+        .his-mood-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 1.05rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .his-mood-chip {
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.04);
+            color: #cbd5e1;
+            padding: 0.4rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .his-mood-chip:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .his-mood-chip.active {
+            background: color-mix(in srgb, var(--chip-color, #14b8a6) 24%, transparent);
+            border-color: var(--chip-color, #14b8a6);
+            color: #fff;
+            box-shadow: 0 0 18px color-mix(in srgb, var(--chip-color, #14b8a6) 35%, transparent);
+        }
+
+        .his-trace-card {
+            background: rgba(7, 10, 20, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 22px;
+            padding: 1.15rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .his-trace-head {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .his-trace-orb {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            background: rgba(20, 184, 166, 0.18);
+            border: 1px solid rgba(94, 234, 212, 0.35);
+            flex-shrink: 0;
+        }
+
+        .his-trace-place {
+            font-size: 0.8rem;
+            color: var(--his-muted);
+        }
+
+        .his-trace-note {
+            font-size: 0.93rem;
+            line-height: 1.56;
+            color: #e2e8f0;
+            margin-bottom: 0.95rem;
+        }
+
+        .his-mirror-box {
+            padding: 0.82rem 0.95rem;
+            border-radius: 14px;
+            background: rgba(139, 92, 246, 0.12);
+            border: 1px solid rgba(167, 139, 250, 0.25);
+            font-size: 0.84rem;
+            line-height: 1.52;
+            color: #ddd6fe;
+        }
+
+        .his-mirror-label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #c4b5fd;
+            margin-bottom: 0.24rem;
+        }
+
+        .his-preview-caption {
+            margin-top: 0.85rem;
+            font-size: 0.78rem;
+            color: var(--his-muted);
+            text-align: center;
+        }
+
+        /* 5-Column Universe Stats Strip */
+        .his-stats-strip {
+            margin-top: 3.2rem;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+        }
+
+        .his-stat-item {
+            background: var(--his-card);
+            border: 1px solid var(--his-border);
+            border-radius: 20px;
+            padding: 1.15rem 1rem;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .his-stat-item:hover {
+            transform: translateY(-3px);
+            border-color: rgba(245, 158, 11, 0.34);
+        }
+
+        .his-stat-num {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 2rem;
+            line-height: 1;
+            color: #fff;
+            background: linear-gradient(135deg, #fff, #fde68a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.3rem;
+        }
+
+        .his-stat-label {
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: var(--his-muted);
+        }
+
+        /* Real App Screenshots Showcase */
+        .his-gallery-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .his-gallery-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.86rem;
+            color: var(--his-muted);
+        }
+
+        .his-gallery-arrows {
+            display: inline-flex;
+            gap: 0.6rem;
+        }
+
+        .his-arrow-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--his-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .his-arrow-btn:hover {
+            background: rgba(245, 158, 11, 0.16);
+            border-color: rgba(245, 158, 11, 0.45);
+        }
+
+        .his-screens-track {
+            display: flex;
+            gap: 1.25rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding: 0.4rem 0.2rem 1.2rem;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(139, 92, 246, 0.45) rgba(255, 255, 255, 0.04);
+        }
+
+        .his-screens-track::-webkit-scrollbar {
+            height: 7px;
+        }
+
+        .his-screens-track::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 999px;
+        }
+
+        .his-screens-track::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.45);
+            border-radius: 999px;
+        }
+
+        .his-screen-card {
+            flex: 0 0 258px;
+            scroll-snap-align: start;
+            background: var(--his-card);
+            border: 1px solid var(--his-border);
+            border-radius: 24px;
+            padding: 0.7rem;
+            cursor: zoom-in;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            position: relative;
+        }
+
+        .his-screen-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(167, 139, 250, 0.45);
+            box-shadow: 0 22px 46px rgba(0, 0, 0, 0.48);
+        }
+
+        .his-screen-img-wrap {
+            border-radius: 18px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 1206 / 2622;
+            background: #0a0f1f;
+        }
+
+        .his-screen-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .his-screen-card:hover .his-screen-img-wrap img {
+            transform: scale(1.025);
+        }
+
+        .his-screen-zoom-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(6, 8, 17, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .his-screen-card:hover .his-screen-zoom-badge {
+            opacity: 1;
+        }
+
+        .his-screen-caption {
+            margin-top: 0.72rem;
+            padding: 0 0.35rem 0.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .his-screen-index {
+            font-size: 0.74rem;
+            color: var(--his-amber-soft);
+            opacity: 0.8;
+        }
+
+        /* Lightbox Modal */
+        .his-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 2200;
+            background: rgba(4, 6, 14, 0.9);
+            backdrop-filter: blur(12px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .his-lightbox.open {
+            display: flex;
+        }
+
+        .his-lightbox-inner {
+            position: relative;
+            max-width: 440px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .his-lightbox-img {
+            max-height: 82vh;
+            width: auto;
+            max-width: 100%;
+            border-radius: 26px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+        }
+
+        .his-lightbox-caption {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .his-lightbox-close {
+            position: fixed;
+            top: 1.4rem;
+            right: 1.6rem;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(15, 23, 42, 0.85);
+            color: #fff;
+            font-size: 1.15rem;
+            cursor: pointer;
+        }
+
+        .his-lightbox-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(15, 23, 42, 0.85);
+            color: #fff;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .his-lightbox-nav.prev { left: 1.4rem; }
+        .his-lightbox-nav.next { right: 1.4rem; }
+
+        /* Interactive Emotion Map Scene */
+        .his-map-scene {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 1.6rem;
+            background: linear-gradient(155deg, rgba(16, 21, 39, 0.9), rgba(10, 14, 26, 0.94));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 1.5rem;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+        }
+
+        .his-map-canvas-box {
+            position: relative;
+            min-height: 360px;
+            border-radius: 22px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 26% 35%, rgba(20, 184, 166, 0.15), transparent 40%),
+                radial-gradient(circle at 74% 62%, rgba(245, 158, 11, 0.16), transparent 42%),
+                linear-gradient(145deg, #070b18, #0c1226);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .his-map-grid-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.34;
+            pointer-events: none;
+        }
+
+        .his-map-pin {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            border: none;
+            background: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+            z-index: 2;
+            font-family: inherit;
+        }
+
+        .his-pin-core {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            background: rgba(10, 14, 28, 0.9);
+            border: 2px solid var(--pin-color, #14b8a6);
+            box-shadow: 0 0 22px color-mix(in srgb, var(--pin-color, #14b8a6) 45%, transparent);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            position: relative;
+        }
+
+        .his-pin-core::after {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 1.5px solid var(--pin-color, #14b8a6);
+            opacity: 0;
+            animation: pinPulse 2.4s infinite ease-out;
+        }
+
+        @keyframes pinPulse {
+            0% { transform: scale(0.85); opacity: 0.7; }
+            100% { transform: scale(1.55); opacity: 0; }
+        }
+
+        .his-map-pin.active .his-pin-core {
+            transform: scale(1.18);
+            box-shadow: 0 0 32px color-mix(in srgb, var(--pin-color, #14b8a6) 72%, transparent);
+        }
+
+        .his-pin-tag {
+            font-size: 0.73rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            background: rgba(6, 9, 19, 0.86);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 0.22rem 0.62rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .his-map-pin.active .his-pin-tag {
+            border-color: var(--pin-color, #14b8a6);
+            color: #fff;
+        }
+
+        .his-map-hud {
+            background: rgba(8, 12, 24, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 22px;
+            padding: 1.65rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.2rem;
+        }
+
+        .his-hud-place {
+            font-size: 0.84rem;
+            color: var(--his-amber-soft);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .his-hud-mood {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .his-hud-quote {
+            font-size: 1rem;
+            line-height: 1.68;
+            color: #e2e8f0;
+            margin-bottom: 1rem;
+        }
+
+        .his-hud-meta {
+            font-size: 0.8rem;
+            color: var(--his-muted);
+        }
+
+        .his-echo-btn {
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.72rem 1.2rem;
+            border-radius: 999px;
+            border: 1px solid rgba(245, 158, 11, 0.42);
+            background: rgba(245, 158, 11, 0.14);
+            color: #fde68a;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .his-echo-btn:hover {
+            background: rgba(245, 158, 11, 0.24);
+            transform: translateY(-1px);
+        }
+
+        .his-echo-count {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.14rem 0.55rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            color: #fff;
+        }
+
+        /* What is His */
+        .his-what-card {
+            display: grid;
+            grid-template-columns: 1.18fr 0.82fr;
+            gap: 3rem;
+            align-items: center;
+            background: var(--his-surface);
+            border: 1px solid var(--his-border);
+            border-radius: 30px;
+            padding: 3rem;
+            backdrop-filter: blur(18px);
+        }
+
+        .his-what-copy p {
+            font-size: 1.04rem;
+            line-height: 1.78;
+            color: #cbd5e1;
+            margin-bottom: 1.15rem;
+        }
+
+        .his-what-copy p:last-child {
+            margin-bottom: 0;
+        }
+
+        .his-what-art img {
+            width: 100%;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 22px 52px rgba(0, 0, 0, 0.48);
+            display: block;
+        }
+
+        /* 3 Pillars */
+        .his-pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.35rem;
+            margin-top: 2rem;
+        }
+
+        .his-pillar-card {
+            background: var(--his-card);
+            border: 1px solid var(--his-border);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+
+        .his-pillar-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(139, 92, 246, 0.42);
+        }
+
+        .his-icon-badge {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.18rem;
+            margin-bottom: 1.1rem;
+            background: rgba(139, 92, 246, 0.14);
+            border: 1px solid rgba(167, 139, 250, 0.28);
+            color: #c4b5fd;
+        }
+
+        .his-icon-badge.amber {
+            background: rgba(245, 158, 11, 0.14);
+            border-color: rgba(245, 158, 11, 0.3);
+            color: #fcd34d;
+        }
+
+        .his-icon-badge.emerald {
+            background: rgba(16, 185, 129, 0.14);
+            border-color: rgba(52, 211, 153, 0.3);
+            color: #6ee7b7;
+        }
+
+        .his-icon-badge.rose {
+            background: rgba(244, 63, 94, 0.14);
+            border-color: rgba(251, 113, 133, 0.3);
+            color: #fda4af;
+        }
+
+        .his-card-title {
+            font-size: 1.16rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.6rem;
+        }
+
+        .his-card-desc {
+            font-size: 0.94rem;
+            line-height: 1.66;
+            color: var(--his-muted);
+        }
+
+        /* Rich All-Visible Bento Feature Grid */
+        .his-bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.3rem;
+        }
+
+        .his-bento-card {
+            grid-column: span 4;
+            background: var(--his-card);
+            border: 1px solid var(--his-border);
+            border-radius: 26px;
+            padding: 1.85rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.15rem;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .his-bento-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36);
+        }
+
+        .his-bento-card.wide {
+            grid-column: span 6;
+        }
+
+        /* Live Mini Widgets inside Bento Cards */
+        .his-breathe-widget {
+            display: flex;
+            align-items: center;
+            gap: 1.15rem;
+            padding: 0.95rem 1.1rem;
+            border-radius: 18px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(167, 139, 250, 0.24);
+        }
+
+        .his-breathe-orb {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #e9d5ff, #8b5cf6 65%, #4c1d95);
+            box-shadow: 0 0 26px rgba(139, 92, 246, 0.55);
+            flex-shrink: 0;
+            animation: breatheOrb 8s ease-in-out infinite;
+        }
+
+        @keyframes breatheOrb {
+            0%, 100% { transform: scale(0.84); opacity: 0.78; }
+            50% { transform: scale(1.12); opacity: 1; }
+        }
+
+        .his-breathe-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #ddd6fe;
+        }
+
+        .his-lantern-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+        }
+
+        .his-lantern-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            padding: 0.42rem 0.8rem;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.28);
+            color: #fde68a;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .his-mini-poll {
+            background: rgba(8, 12, 24, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .his-poll-q {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 0.2rem;
+        }
+
+        .his-poll-opt {
+            position: relative;
+            text-align: left;
+            padding: 0.48rem 0.72rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            color: #cbd5e1;
+            font-family: inherit;
+            font-size: 0.79rem;
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .his-poll-opt .fill {
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 0%;
+            background: rgba(16, 185, 129, 0.22);
+            z-index: -1;
+            transition: width 0.35s ease;
+        }
+
+        .his-poll-opt.voted {
+            border-color: rgba(52, 211, 153, 0.55);
+            color: #fff;
+        }
+
+        .his-kuytu-paper {
+            background: linear-gradient(145deg, rgba(253, 230, 138, 0.1), rgba(245, 158, 11, 0.04));
+            border: 1px dashed rgba(253, 230, 138, 0.28);
+            border-radius: 16px;
+            padding: 0.9rem 1rem;
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: #fef3c7;
+        }
+
+        .his-sister-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-top: 0.7rem;
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: var(--his-amber-soft);
+            text-decoration: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .his-sister-link:hover {
+            opacity: 0.9;
+            transform: translateX(2px);
+        }
+
+        .his-cal-strip {
+            background: rgba(8, 12, 24, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 0.85rem;
+        }
+
+        .his-cal-dots {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.4rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .his-cal-dot {
+            height: 24px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .his-theme-swatches {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .his-swatch {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .his-swatch.active, .his-swatch:hover {
+            transform: scale(1.18);
+            border-color: #fff;
+        }
+
+        /* Privacy, Plans, FAQ */
+        .his-tri-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.35rem;
+        }
+
+        .his-feature-card,
+        .his-privacy-card,
+        .his-plan-card {
+            background: var(--his-card);
+            border: 1px solid var(--his-border);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+
+        .his-privacy-card:hover,
+        .his-plan-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+
+        .his-plan-card.highlight {
+            background: linear-gradient(160deg, rgba(139, 92, 246, 0.16), rgba(20, 26, 46, 0.85));
+            border-color: rgba(167, 139, 250, 0.38);
+        }
+
+        .his-plan-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            padding: 0.28rem 0.72rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #e2e8f0;
+            margin-bottom: 1rem;
+        }
+
+        .his-plan-card.highlight .his-plan-badge {
+            background: rgba(245, 158, 11, 0.18);
+            color: var(--his-amber-soft);
+        }
+
+        /* FAQ Accordion */
+        .his-faq-list {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .his-faq-item {
+            background: var(--his-card);
+            border: 1px solid var(--his-border);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .his-faq-q {
+            width: 100%;
+            text-align: left;
+            padding: 1.2rem 1.45rem;
+            background: none;
+            border: none;
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .his-faq-q i {
+            color: var(--his-amber-soft);
+            transition: transform 0.24s ease;
+        }
+
+        .his-faq-item.open .his-faq-q i {
+            transform: rotate(45deg);
+        }
+
+        .his-faq-a {
+            display: none;
+            padding: 0 1.45rem 1.25rem;
+            color: var(--his-muted);
+            font-size: 0.94rem;
+            line-height: 1.66;
+        }
+
+        .his-faq-item.open .his-faq-a {
+            display: block;
+        }
+
+        /* Support Contact Card */
+        .his-support-card {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(139, 92, 246, 0.12), rgba(14, 19, 34, 0.92));
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 28px;
+            padding: 2.5rem 2.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .his-support-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            flex-wrap: wrap;
+        }
+
+        .his-support-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.58rem;
+            padding: 0.88rem 1.4rem;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 0.94rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .his-support-btn.primary {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #060811;
+            border: none;
+        }
+
+        .his-support-btn.secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .his-support-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Poetic Why His + Closing */
+        .his-why-box {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(139, 92, 246, 0.1), rgba(14, 19, 34, 0.86));
+            border: 1px solid rgba(167, 139, 250, 0.25);
+            border-radius: 34px;
+            padding: 3.8rem 2.5rem;
+        }
+
+        .his-why-lines p {
+            font-size: 1.07rem;
+            line-height: 1.8;
+            color: #cbd5e1;
+            margin-bottom: 1.05rem;
+        }
+
+        .his-why-lines p.strong {
+            color: #fff;
+            font-weight: 600;
+            margin-top: 1.35rem;
+        }
+
+        .his-why-quote {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(2rem, 4vw, 2.95rem);
+            color: var(--his-amber-soft);
+            margin: 2rem 0 0.7rem;
+        }
+
+        /* HisVera Ecosystem Bottom Banner */
+        .his-eco-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+
+        .his-eco-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.15rem;
+            background: var(--his-card);
+            border: 1px solid var(--his-border);
+            border-radius: 24px;
+            padding: 1.65rem;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .his-eco-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(167, 139, 250, 0.42);
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.4);
+        }
+
+        .his-eco-card.gri:hover {
+            border-color: rgba(148, 163, 184, 0.48);
+        }
+
+        .his-eco-head {
+            display: flex;
+            align-items: center;
+            gap: 0.95rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .his-eco-logo {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            flex-shrink: 0;
+        }
+
+        .his-eco-emblem {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, rgba(100, 116, 139, 0.28), rgba(15, 23, 42, 0.92));
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            color: #cbd5e1;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .his-eco-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--his-amber-soft);
+        }
+
+        /* Subtle Reveal */
+        .his-reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .his-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .his-reveal { opacity: 1; transform: none; transition: none; }
+            .his-breathe-orb { animation: none; }
+            .his-pin-core::after { animation: none; }
+        }
+
+        /* Responsive */
+        @media (max-width: 1020px) {
+            .his-hero-grid,
+            .his-what-card,
+            .his-map-scene {
+                grid-template-columns: 1fr;
+            }
+            .his-stats-strip {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .his-bento-card,
+            .his-bento-card.wide {
+                grid-column: span 6;
+            }
+            .his-pillars,
+            .his-tri-grid,
+            .his-eco-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .his-hero { padding-top: 6.4rem; }
+            .his-brand-row {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                text-align: center;
+            }
+            .his-app-icon {
+                margin: 0 auto;
+            }
+            .his-title,
+            .his-tagline {
+                text-align: center;
+            }
+            .his-cta-row,
+            .his-hero-meta {
+                justify-content: center;
+            }
+            .his-section-head {
+                padding: 0 0.25rem;
+            }
+            .his-h2 {
+                font-size: clamp(1.85rem, 8vw, 2.4rem);
+                word-break: break-word;
+            }
+            .his-screen-card {
+                flex: 0 0 min(235px, 76vw);
+            }
+            .his-what-card { padding: 1.85rem; }
+            .his-stats-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .his-bento-card,
+            .his-bento-card.wide {
+                grid-column: span 12;
+            }
+            .his-support-card {
+                padding: 1.85rem;
+            }
+            .his-why-box {
+                padding: 2.6rem 1.4rem;
+            }
+            .his-lightbox-nav.prev { left: 0.6rem; }
+            .his-lightbox-nav.next { right: 0.6rem; }
+        }
+    </style>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D0DRJXGNWT"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-D0DRJXGNWT');
+    </script>
+</head>
+<body>
+    <div class="his-backdrop"></div>
+    <canvas id="hisEmberCanvas" aria-hidden="true"></canvas>
+
+    <nav class="navbar scrolled">
+        <div class="logo">HisVera</div>
+        <div class="mobile-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('active')">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/#ana-sayfa" class="btn secondary" style="padding: 0.5rem 1.2rem;" data-i18n="nav.back_to_home"><i class="fa-solid fa-arrow-left"></i> Ana Sayfaya Dön</a></li>
+            <li class="lang-switcher" style="display: flex; align-items: center; margin-left: 1rem;">
+                <a href="#" data-lang-switch="tr" class="active-lang" style="font-weight:600; font-size: 0.9rem;">TR</a>
+                <span style="color:var(--text-muted); font-size: 0.9rem; margin: 0 0.5rem;">|</span>
+                <a href="#" data-lang-switch="en" style="font-size: 0.9rem;">EN</a>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- HERO + GLASS PHONE + UNIVERSE STATS -->
+        <section class="his-hero">
+            <div class="his-wrap">
+                <div class="his-hero-grid">
+                    <div>
+                        <div class="his-brand-row">
+                            <img src="assets/images/his-noktas%C4%B1-logo.png" alt="His Logo" class="his-app-icon">
+                            <span class="his-pill"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="his.hero.pill">iOS & Android · Ücretsiz Başla</span></span>
+                        </div>
+
+                        <h1 class="his-title">His</h1>
+                        <p class="his-tagline" data-i18n="his.hero.tagline">Bir yer, bir his, bir iz.</p>
+
+                        <p class="his-lead" data-i18n="his.quote">
+                            Hiç bir yere gidip "burada bir şey var" diye hissettin mi?<br>
+                            Ya da bazı yerlerde sebepsizce huzurlu… bazılarında ise tedirgin?
+                        </p>
+
+                        <div class="his-cta-row">
+                            <a href="https://apps.apple.com/app/id6800705124" target="_blank" class="his-store-btn apple">
+                                <i class="fa-brands fa-apple"></i>
+                                <span data-i18n="his.store.appstore">App Store</span>
+                            </a>
+                            <a href="https://play.google.com/store/apps/details?id=com.hisvera.hisnoktasi.app" target="_blank" class="his-store-btn play">
+                                <i class="fa-brands fa-google-play"></i>
+                                <span data-i18n="his.store.googleplay">Google Play</span>
+                            </a>
+                            <button type="button" class="his-store-btn qr btn-qr-trigger" data-app="his">
+                                <i class="fa-solid fa-qrcode"></i>
+                                <span data-i18n="index.apps.btn_qr">QR ile İndir</span>
+                            </button>
+                        </div>
+
+                        <div class="his-hero-meta">
+                            <div class="his-socials">
+                                <a href="https://www.linkedin.com/company/hisvera-studio" target="_blank" title="Hisvera Studio LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                                <a href="https://www.instagram.com/hisvera.studio" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="https://www.youtube.com/@hisvera" target="_blank" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                                <a href="https://www.tiktok.com/@hisvera.studio" target="_blank" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                            </div>
+                            <a href="mailto:his@hisvera.com" class="his-mail-pill">
+                                <i class="fa-regular fa-envelope"></i>
+                                <span>his@hisvera.com</span>
+                            </a>
+                            <button type="button" class="his-mail-pill" id="hisShareBtn">
+                                <i class="fa-solid fa-share-nodes"></i>
+                                <span id="hisShareLabel" data-i18n="his.hero.share_btn">Paylaş</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Realistic Glass iPhone Preview Widget -->
+                    <div class="his-phone-stage">
+                        <div class="his-phone-halo"></div>
+                        <div class="his-phone-frame">
+                            <div class="his-phone-statusbar">
+                                <span>23:42</span>
+                                <div class="his-dynamic-island"><span></span></div>
+                                <span>5G · 100%</span>
+                            </div>
+                            <div class="his-preview-aura" id="previewAura"></div>
+                            <div class="his-preview-top">
+                                <span class="his-preview-kicker" data-i18n="his.hero.preview_label">Canlı His Önizleme</span>
+                                <span class="his-preview-zone" id="previewZoneBadge">Aydınlık · Orta</span>
+                            </div>
+
+                            <div class="his-mood-chips" id="previewChips">
+                                <button type="button" class="his-mood-chip active" data-mood="peaceful" style="--chip-color: #14b8a6;">🌿 Huzurlu</button>
+                                <button type="button" class="his-mood-chip" data-mood="hopeful" style="--chip-color: #10b981;">🌱 Umutlu</button>
+                                <button type="button" class="his-mood-chip" data-mood="thoughtful" style="--chip-color: #6366f1;">💭 Düşünceli</button>
+                                <button type="button" class="his-mood-chip" data-mood="lonely" style="--chip-color: #64748b;">🌑 Yalnız</button>
+                                <button type="button" class="his-mood-chip" data-mood="nostalgic" style="--chip-color: #a855f7;">⏳ Özlemli</button>
+                            </div>
+
+                            <div class="his-trace-card">
+                                <div class="his-trace-head">
+                                    <div class="his-trace-orb" id="previewOrb">🌿</div>
+                                    <div>
+                                        <div style="font-weight: 700; color: #fff; font-size: 1.04rem;" id="previewMoodTitle">Huzurlu</div>
+                                        <div class="his-trace-place" id="previewPlace">Moda Sahili · Anonim İz</div>
+                                    </div>
+                                </div>
+                                <p class="his-trace-note" id="previewNote">
+                                    Denizin sesini dinlerken günün bütün gürültüsü kendiliğinden çekildi.
+                                </p>
+                                <div class="his-mirror-box">
+                                    <span class="his-mirror-label" id="previewMirrorLabel">Duygu Aynası Yansıması</span>
+                                    <span id="previewMirrorText">İçindeki telaş biraz dinmiş gibi; bu sakinliği acele etmeden olduğu gibi bırakabilirsin.</span>
+                                </div>
+                            </div>
+
+                            <p class="his-preview-caption" data-i18n="his.hero.preview_caption">Bir duygu seç, mekândaki yankısını hisset</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5-Column Universe Stats Strip -->
+                <div class="his-stats-strip">
+                    <div class="his-stat-item">
+                        <div class="his-stat-num" data-i18n="his.stats.s1_num">20+</div>
+                        <div class="his-stat-label" data-i18n="his.stats.s1_label">Gerçek Duygu</div>
+                    </div>
+                    <div class="his-stat-item">
+                        <div class="his-stat-num" data-i18n="his.stats.s2_num">3</div>
+                        <div class="his-stat-label" data-i18n="his.stats.s2_label">Gizlilik Modu</div>
+                    </div>
+                    <div class="his-stat-item">
+                        <div class="his-stat-num" data-i18n="his.stats.s3_num">8</div>
+                        <div class="his-stat-label" data-i18n="his.stats.s3_label">Atmosfer Teması</div>
+                    </div>
+                    <div class="his-stat-item">
+                        <div class="his-stat-num" data-i18n="his.stats.s4_num">14</div>
+                        <div class="his-stat-label" data-i18n="his.stats.s4_label">Dil Desteği</div>
+                    </div>
+                    <div class="his-stat-item">
+                        <div class="his-stat-num" data-i18n="his.stats.s5_num">Ücretsiz</div>
+                        <div class="his-stat-label" data-i18n="his.stats.s5_label">Başla & Keşfet</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REAL APP SCREENSHOTS SHOWCASE -->
+        <section class="his-section his-reveal">
+            <div class="his-wrap">
+                <div class="his-section-head">
+                    <span class="his-eyebrow" data-i18n="his.gallery.eyebrow">GERÇEK EKRANLARDAN</span>
+                    <h2 class="his-h2" data-i18n="his.gallery.title">Uygulamadan Kareler</h2>
+                    <p class="his-sub" data-i18n="his.gallery.subtitle">Duygu Haritası’ndan Kuytu şiir duvarına, Fener Yolu’ndan Gece Geçidi’ne kadar uygulamanın gerçek atmosferi.</p>
+                </div>
+
+                <div class="his-gallery-controls">
+                    <span class="his-gallery-hint">
+                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+                        <span data-i18n="his.gallery.zoom_hint">Yakından incelemek için bir kareye tıkla</span>
+                    </span>
+                    <div class="his-gallery-arrows">
+                        <button type="button" class="his-arrow-btn" id="screensPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button type="button" class="his-arrow-btn" id="screensNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="his-screens-track" id="hisScreensTrack">
+                    <div class="his-screen-card" data-screen-idx="0">
+                        <div class="his-screen-img-wrap">
+                            <img src="assets/images/his-screens/tr-01.jpg" data-screen-num="01" alt="Duygu Haritası" loading="lazy">
+                            <span class="his-screen-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                        <div class="his-screen-caption"><span data-i18n="his.gallery.cap1">Duygu Haritası</span><span class="his-screen-index">01</span></div>
+                    </div>
+                    <div class="his-screen-card" data-screen-idx="1">
+                        <div class="his-screen-img-wrap">
+                            <img src="assets/images/his-screens/tr-02.jpg" data-screen-num="02" alt="Duygu Duvarı" loading="lazy">
+                            <span class="his-screen-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                        <div class="his-screen-caption"><span data-i18n="his.gallery.cap2">Duygu Duvarı</span><span class="his-screen-index">02</span></div>
+                    </div>
+                    <div class="his-screen-card" data-screen-idx="2">
+                        <div class="his-screen-img-wrap">
+                            <img src="assets/images/his-screens/tr-03.jpg" data-screen-num="03" alt="Fener Yolu" loading="lazy">
+                            <span class="his-screen-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                        <div class="his-screen-caption"><span data-i18n="his.gallery.cap3">Fener Yolu</span><span class="his-screen-index">03</span></div>
+                    </div>
+                    <div class="his-screen-card" data-screen-idx="3">
+                        <div class="his-screen-img-wrap">
+                            <img src="assets/images/his-screens/tr-04.jpg" data-screen-num="04" alt="Ruh Hali Ekle" loading="lazy">
+                            <span class="his-screen-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                        <div class="his-screen-caption"><span data-i18n="his.gallery.cap4">Ruh Hali Ekle</span><span class="his-screen-index">04</span></div>
+                    </div>
+                    <div class="his-screen-card" data-screen-idx="4">
+                        <div class="his-screen-img-wrap">
+                            <img src="assets/images/his-screens/tr-05.jpg" data-screen-num="05" alt="Rezonans & Aura" loading="lazy">
+                            <span class="his-screen-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                        <div class="his-screen-caption"><span data-i18n="his.gallery.cap5">Rezonans & Aura</span><span class="his-screen-index">05</span></div>
+                    </div>
+                    <div class="his-screen-card" data-screen-idx="5">
+                        <div class="his-screen-img-wrap">
+                            <img src="assets/images/his-screens/tr-06.jpg" data-screen-num="06" alt="Kuytu Şiir Duvarı" loading="lazy">
+                            <span class="his-screen-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                        <div class="his-screen-caption"><span data-i18n="his.gallery.cap6">Kuytu Şiir Duvarı</span><span class="his-screen-index">06</span></div>
+                    </div>
+                    <div class="his-screen-card" data-screen-idx="6">
+                        <div class="his-screen-img-wrap">
+                            <img src="assets/images/his-screens/tr-07.jpg" data-screen-num="07" alt="Gece Geçidi" loading="lazy">
+                            <span class="his-screen-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                        <div class="his-screen-caption"><span data-i18n="his.gallery.cap7">Gece Geçidi</span><span class="his-screen-index">07</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE NIGHT EMOTION MAP SCENE -->
+        <section class="his-section his-reveal">
+            <div class="his-wrap">
+                <div class="his-section-head">
+                    <span class="his-eyebrow" data-i18n="his.map_scene.eyebrow">CANLI ATMOSFER ÖNİZLEMESİ</span>
+                    <h2 class="his-h2" data-i18n="his.map_scene.title">Bir Mekâna Girmeden Önce Hissini Gör</h2>
+                    <p class="his-sub" data-i18n="his.map_scene.subtitle">Gece haritasındaki parlayan izlere dokun; şehirdeki sessiz hisleri, yankıları ve süzülen fenerleri deneyimle.</p>
+                </div>
+
+                <div class="his-map-scene">
+                    <div class="his-map-canvas-box">
+                        <svg class="his-map-grid-svg" viewBox="0 0 600 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M0 90 Q180 65 360 115 T600 95" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+                            <path d="M0 190 Q170 235 330 175 T600 215" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+                            <path d="M0 285 Q240 250 420 300 T600 275" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+                            <path d="M130 0 Q155 150 110 360" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+                            <path d="M315 0 Q290 170 345 360" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                            <path d="M480 0 Q450 190 505 360" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+                            <circle cx="310" cy="180" r="110" stroke="rgba(139,92,246,0.28)" stroke-dasharray="4 6"/>
+                            <circle cx="310" cy="180" r="170" stroke="rgba(245,158,11,0.18)" stroke-dasharray="4 8"/>
+                        </svg>
+
+                        <button type="button" class="his-map-pin active" data-pin="0" style="left: 24%; top: 32%; --pin-color: #14b8a6;">
+                            <span class="his-pin-core">🌿</span>
+                            <span class="his-pin-tag" data-i18n="his.map_scene.pin1_mood">Huzur</span>
+                        </button>
+                        <button type="button" class="his-map-pin" data-pin="1" style="left: 62%; top: 26%; --pin-color: #8b5cf6;">
+                            <span class="his-pin-core">✨</span>
+                            <span class="his-pin-tag" data-i18n="his.map_scene.pin2_mood">Merak</span>
+                        </button>
+                        <button type="button" class="his-map-pin" data-pin="2" style="left: 38%; top: 70%; --pin-color: #64748b;">
+                            <span class="his-pin-core">🌑</span>
+                            <span class="his-pin-tag" data-i18n="his.map_scene.pin3_mood">Yalnızlık</span>
+                        </button>
+                        <button type="button" class="his-map-pin" data-pin="3" style="left: 78%; top: 64%; --pin-color: #f59e0b;">
+                            <span class="his-pin-core">🏮</span>
+                            <span class="his-pin-tag" data-i18n="his.map_scene.pin4_mood">Umut</span>
+                        </button>
+                    </div>
+
+                    <div class="his-map-hud">
+                        <div>
+                            <div class="his-hud-place">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span id="mapHudPlace">Moda Sahili · Kadıköy</span>
+                            </div>
+                            <div class="his-hud-mood">
+                                <span id="mapHudEmoji">🌿</span>
+                                <span id="mapHudMood">Huzur</span>
+                            </div>
+                            <p class="his-hud-quote" id="mapHudText">"Deniz rüzgarıyla bütün yorgunluğum dağıldı. Akşam saatlerinde burada nefes almak gerçekten iyi geliyor."</p>
+                            <div class="his-hud-meta" data-i18n="his.map_scene.anon_badge">Anonim İz · Az önce</div>
+                        </div>
+
+                        <button type="button" class="his-echo-btn" id="mapEchoBtn">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                            <span data-i18n="his.map_scene.echo_btn">Seni Anlıyorum</span>
+                            <span class="his-echo-count" id="mapEchoCount">24</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHAT IS HIS + 3 PILLARS -->
+        <section class="his-section his-reveal">
+            <div class="his-wrap">
+                <div class="his-what-card">
+                    <div class="his-what-copy">
+                        <span class="his-eyebrow" data-i18n="his.what.title">His Nedir?</span>
+                        <p data-i18n="his.what.p1">His, insanların yaşadıkları yerlerle ilgili gerçek duygularını paylaştığı bir dünyadır. Artık bir yere gitmeden önce sadece nasıl göründüğünü değil, nasıl hissettirdiğini de bilebilirsin.</p>
+                        <p data-i18n="his.what.p2">Bir parkta huzur, bir sokakta merak, bir kafede yalnızlık… Her duygu burada bir iz bırakır.</p>
+                        <p data-i18n="his.what.p3">Şimdi daha mistik bir evrene kapı aralıyor. Kendi kimliğinle ruh halini özgürce paylaşabilir, istersen Kuytu’ya çekilip anonim fısıltılar bırakabilir veya telepatik fenerlerle ruhunu evrene açabilirsin.</p>
+                    </div>
+                    <div class="his-what-art">
+                        <img src="assets/images/his-noktasi-%C3%96zellik%20grafik.png" data-i18n-src="his.bg_image" alt="His Uygulama Görseli">
+                    </div>
+                </div>
+
+                <div class="his-pillars">
+                    <div class="his-pillar-card">
+                        <div class="his-icon-badge amber"><i class="fa-solid fa-location-dot"></i></div>
+                        <h3 class="his-card-title" data-i18n="his.pillars.p1_title">Haritada İz Bırak</h3>
+                        <p class="his-card-desc" data-i18n="his.pillars.p1_desc">Aydınlık, Arada ve Ağır bölgelerinden 20 gerçek duygu seç; yoğunluğunu belirle, sözsüz SAF his ya da fotoğraf, video ve sesle paylaş.</p>
+                    </div>
+                    <div class="his-pillar-card">
+                        <div class="his-icon-badge"><i class="fa-solid fa-user-shield"></i></div>
+                        <h3 class="his-card-title" data-i18n="his.pillars.p2_title">Kendi Gizliliğinde</h3>
+                        <p class="his-card-desc" data-i18n="his.pillars.p2_desc">İstersen Herkese Açık, istersen adın tamamen gizli Anonim İz olarak, istersen sadece senin görebileceğin Bana Özel günlüğüne bırak.</p>
+                    </div>
+                    <div class="his-pillar-card">
+                        <div class="his-icon-badge emerald"><i class="fa-solid fa-heart-pulse"></i></div>
+                        <h3 class="his-card-title" data-i18n="his.pillars.p3_title">Yalnız Olmadığını Hisset</h3>
+                        <p class="his-card-desc" data-i18n="his.pillars.p3_desc">Paylaşımın ardından seninle aynı duygudan geçen izleri gör, Fener Yolu’nda destek ol ve 3 günde bir yenilenen Ortak Nabız’a katıl.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FULL RICH BENTO SHOWCASE (ALL FEATURES VISIBLE AT ONCE) -->
+        <section class="his-section his-reveal">
+            <div class="his-wrap">
+                <div class="his-section-head">
+                    <span class="his-eyebrow" data-i18n="his.showcase.eyebrow">TÜM UYGULAMA TEK ÇATIDA</span>
+                    <h2 class="his-h2" data-i18n="his.showcase.title">His Evrenini Keşfet</h2>
+                    <p class="his-sub" data-i18n="his.showcase.subtitle">Duygu haritasından gece fenerlerine, Duygu Aynası’ndan Kuytu şiirlerine kadar her detay.</p>
+                </div>
+
+                <div class="his-bento-grid">
+                    <!-- Wide 1: Duygu Aynası & Breathing Orb -->
+                    <div class="his-bento-card wide">
+                        <div>
+                            <div class="his-icon-badge"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                            <h3 class="his-card-title" data-i18n="his.features.mirror_title">Duygu Aynası & Senkron Nefes</h3>
+                            <p class="his-card-desc" data-i18n="his.features.mirror_desc">Ne hissettiğini adlandırmakta zorlandığında 3 turluk nefes rehberi ve 3 sakin soruyla hissine en yakın adı bul; paylaş ya da kendine özel sakla.</p>
+                        </div>
+                        <div class="his-breathe-widget">
+                            <div class="his-breathe-orb" aria-hidden="true"></div>
+                            <span class="his-breathe-label" data-i18n="his.bento.breathe_ready">Derin Nefes · 4 sn</span>
+                        </div>
+                    </div>
+
+                    <!-- Wide 2: Fener Yolu -->
+                    <div class="his-bento-card wide">
+                        <div>
+                            <div class="his-icon-badge amber"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                            <h3 class="his-card-title" data-i18n="his.features.fener_yolu_title">Fener Yolu</h3>
+                            <p class="his-card-desc" data-i18n="his.features.fener_yolu_desc">Dert fenerini yazılı veya sesli kayıtla gökyüzüne (ve istersen haritaya) bırak; Tümü, Işıksız ve Sesli filtreleriyle süzülen fenerleri keşfet. Huzur, Sıcaklık veya Cesaret ışığı göndererek sönmüş fenerleri aydınlat, derdin hafiflediğinde fenerini huzurla söndür.</p>
+                        </div>
+                        <div class="his-lantern-strip">
+                            <span class="his-lantern-pill" data-i18n="his.bento.lantern_p1">✨ Huzur Işığı</span>
+                            <span class="his-lantern-pill" data-i18n="his.bento.lantern_p2">🔥 Sıcaklık Işığı</span>
+                            <span class="his-lantern-pill" data-i18n="his.bento.lantern_p3">🦁 Cesaret Işığı</span>
+                            <span class="his-lantern-pill" data-i18n="his.bento.lantern_p4">🎙️ Sesli & Haritada</span>
+                        </div>
+                    </div>
+
+                    <!-- Bento Row 2 Left: Karanlık Gece Geçidi -->
+                    <div class="his-bento-card">
+                        <div>
+                            <div class="his-icon-badge"><i class="fa-solid fa-moon"></i></div>
+                            <h3 class="his-card-title" data-i18n="his.features.midnight_title">Karanlık Gece Geçidi</h3>
+                            <p class="his-card-desc" data-i18n="his.features.midnight_desc">Her gece yalnızca 00:00 – 04:00 arasında kapılarını açan anonim gece sığınağı. Gece mahlasınla yazılı veya sesli fısıltı bırak, diğer yolculara mum yak; tüm fısıltılar sabah 06:00’da rüya gibi silinir. İstersen 1 yıl sonraki gece yarısına açılacak Gece Zaman Kapsülü mühürle.</p>
+                        </div>
+                        <div class="his-lantern-strip">
+                            <span class="his-lantern-pill" data-i18n="his.bento.night_p1">00:00 – 04:00</span>
+                            <span class="his-lantern-pill" data-i18n="his.bento.night_p2">🕯️ Mum Yak</span>
+                            <span class="his-lantern-pill" data-i18n="his.bento.night_p3">06:00’da Silinir</span>
+                        </div>
+                    </div>
+
+                    <!-- Bento Row 2 Center: Mistik Fener (DM) -->
+                    <div class="his-bento-card">
+                        <div>
+                            <div class="his-icon-badge amber"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                            <h3 class="his-card-title" data-i18n="his.features.mistik_title">Mistik Fener (DM)</h3>
+                            <p class="his-card-desc" data-i18n="his.features.mistik_desc">İki kişi arasında yakılan geçici ve telepatik özel fısıldaşma odası. Canlı fısıltılar 3 saniye içinde silinir, özel fener 12 saat yanıp kül olur; fenere dokunarak karşı tarafa ışık dalgası gönderebilirsin.</p>
+                        </div>
+                        <div class="his-lantern-strip">
+                            <span class="his-lantern-pill" data-i18n="his.bento.dm_p1">3sn Silinen Fısıltı</span>
+                            <span class="his-lantern-pill" data-i18n="his.bento.dm_p2">12s Özel Fener</span>
+                            <span class="his-lantern-pill" data-i18n="his.bento.dm_p3">Telepatik Dokunuş</span>
+                        </div>
+                    </div>
+
+                    <!-- Bento Row 2 Right: Kuytu Menüsü -->
+                    <div class="his-bento-card">
+                        <div>
+                            <div class="his-icon-badge amber"><i class="fa-solid fa-feather-pointed"></i></div>
+                            <h3 class="his-card-title" data-i18n="his.features.kuytu_title">Kuytu Menüsü</h3>
+                            <p class="his-card-desc" data-i18n="his.features.kuytu_desc">Kardeş uygulamamız Kuytu’dan gelen şiirleri ve derin mısraları His evreninde paylaşmak ve okumak için özel şiir duvarı. Kağıt ve yazı tipi temalarıyla anonim paylaş, kaydet, edebi analizini incele ve hislerinin yankısını dinle.</p>
+                        </div>
+                        <div>
+                            <div class="his-kuytu-paper" data-i18n="his.bento.kuytu_line">
+                                "Karanlık bile bazen sadece dinlenmek için bekler…”
+                            </div>
+                            <a href="kuytu" class="his-sister-link">
+                                <span data-i18n="his.bento.kuytu_sister_link">Kardeş Uygulama: Kuytu’yu Keşfet</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Bento 3: Ortak Nabız Mini Poll + Yalnız Değilsin -->
+                    <div class="his-bento-card">
+                        <div>
+                            <div class="his-icon-badge emerald"><i class="fa-solid fa-wave-square"></i></div>
+                            <h3 class="his-card-title" data-i18n="his.features.echo_title">Yalnız Değilsin & Ortak Nabız</h3>
+                            <p class="his-card-desc" data-i18n="his.features.echo_desc">His bıraktıktan sonra mesafeden bağımsız benzer hisleri gör, tek dokunuşla yankı gönder; ana sayfadaki 3 günlük Ortak Nabız anketine katıl.</p>
+                        </div>
+                        <div class="his-mini-poll" id="bentoMiniPoll">
+                            <div class="his-poll-q" data-i18n="his.bento.poll_q">Bugün kalbinden geçen sessiz cümle hangisi?</div>
+                            <button type="button" class="his-poll-opt" data-pct="48"><span class="fill"></span><span data-i18n="his.bento.poll_o1">Sadece biraz nefes almak</span><span class="pct"></span></button>
+                            <button type="button" class="his-poll-opt" data-pct="31"><span class="fill"></span><span data-i18n="his.bento.poll_o2">Birine içimi dökmek</span><span class="pct"></span></button>
+                            <button type="button" class="his-poll-opt" data-pct="21"><span class="fill"></span><span data-i18n="his.bento.poll_o3">Yeniden yolumu bulmak</span><span class="pct"></span></button>
+                            <div style="font-size:0.71rem; color:var(--his-muted); margin-top:0.2rem;" data-i18n="his.bento.poll_note">Ortak Nabız · 3 günde bir yenilenir</div>
+                        </div>
+                    </div>
+
+                    <!-- Bento 5: Duygu Takvimi & 7 Gün Önceki Sen -->
+                    <div class="his-bento-card">
+                        <div>
+                            <div class="his-icon-badge"><i class="fa-solid fa-calendar-days"></i></div>
+                            <h3 class="his-card-title" data-i18n="his.features.calendar_title">Duygu Takvimi & 7 Gün Önceki Sen</h3>
+                            <p class="his-card-desc" data-i18n="his.features.calendar_desc">Profilinde son 7 günün renkli iz şeridi, açılır aylık takvimle güne göre filtreleme ve tam 1 hafta önce bugünkü hissini hatırlatan hatıra bandı.</p>
+                        </div>
+                        <div class="his-cal-strip">
+                            <div class="his-cal-dots">
+                                <span class="his-cal-dot" style="background:#14b8a6;">🌿</span>
+                                <span class="his-cal-dot" style="background:#10b981;">🌱</span>
+                                <span class="his-cal-dot" style="background:#6366f1;">💭</span>
+                                <span class="his-cal-dot" style="background:#a855f7;">⏳</span>
+                                <span class="his-cal-dot" style="background:#f59e0b;">✨</span>
+                                <span class="his-cal-dot" style="background:#64748b;">🌑</span>
+                                <span class="his-cal-dot" style="background:#14b8a6;">🕊️</span>
+                            </div>
+                            <div style="font-size:0.75rem; color:#cbd5e1;" data-i18n="his.bento.cal_label">7 Gün Önceki Sen · Huzur</div>
+                        </div>
+                    </div>
+
+                    <!-- Bento 6: 8 Tema (Interactive Swatches), 14 Dil & Hatırlatıcı -->
+                    <div class="his-bento-card" id="bentoThemesCard">
+                        <div>
+                            <div class="his-icon-badge amber"><i class="fa-solid fa-palette"></i></div>
+                            <h3 class="his-card-title" data-i18n="his.features.custom_title">14 Dil, 8 Tema & Saatli Hatırlatıcı</h3>
+                            <p class="his-card-desc" data-i18n="his.features.custom_desc">14 dil desteği, Destekçilere özel Kehribar Fener dahil 8 tema ve Ayarlar’dan saati seçilebilen (20:00–23:00) nazik akşam hatırlatıcısı.</p>
+                        </div>
+                        <div>
+                            <div class="his-theme-swatches" id="bentoSwatches">
+                                <button type="button" class="his-swatch active" data-glow="rgba(245, 158, 11, 0.42)" style="background:#f59e0b;" title="Kehribar Fener"></button>
+                                <button type="button" class="his-swatch" data-glow="rgba(139, 92, 246, 0.42)" style="background:#8b5cf6;" title="Gece Moru"></button>
+                                <button type="button" class="his-swatch" data-glow="rgba(20, 184, 166, 0.42)" style="background:#14b8a6;" title="Zümrüt Vadi"></button>
+                                <button type="button" class="his-swatch" data-glow="rgba(59, 130, 246, 0.42)" style="background:#3b82f6;" title="Gece Mavisi"></button>
+                                <button type="button" class="his-swatch" data-glow="rgba(244, 63, 94, 0.42)" style="background:#f43f5e;" title="Gül Kuvars"></button>
+                                <button type="button" class="his-swatch" data-glow="rgba(16, 185, 129, 0.42)" style="background:#10b981;" title="Orman"></button>
+                                <button type="button" class="his-swatch" data-glow="rgba(99, 102, 241, 0.42)" style="background:#6366f1;" title="İndigo"></button>
+                                <button type="button" class="his-swatch" data-glow="rgba(148, 163, 184, 0.36)" style="background:#64748b;" title="Kül Obsidyen"></button>
+                            </div>
+                            <div style="font-size:0.75rem; color:var(--his-amber-soft); margin-top:0.55rem;" data-i18n="his.bento.themes_active">Öne Çıkan Tema: Kehribar Fener</div>
+                        </div>
+                    </div>
+
+                    <!-- Remaining Feature Bento Cards -->
+                    <div class="his-bento-card">
+                        <div>
+                            <div class="his-icon-badge"><i class="fa-solid fa-feather"></i></div>
+                            <h3 class="his-card-title" data-i18n="his.features.ruh_hali_title">Ruh Hali Paylaş (20 Duygu & SAF)</h3>
+                            <p class="his-card-desc" data-i18n="his.features.ruh_hali_desc">3 bölgeden 20 duygu, Hafif·Orta·Derin yoğunluk, tek dokunuşlu sözsüz SAF mod, 3 kademeli gizlilik, fotoğraf, video veya 15 sn ses fısıltısı.</p>
+                        </div>
+                    </div>
+
+                    <div class="his-bento-card">
+                        <div>
+                            <div class="his-icon-badge amber"><i class="fa-solid fa-tower-broadcast"></i></div>
+                            <h3 class="his-card-title" data-i18n="his.features.rezonans_title">Aura Alanı & Mekan Odaları</h3>
+                            <p class="his-card-desc" data-i18n="his.features.rezonans_desc">500m çevrendeki canlı his odalarına katıl, bölgenin kolektif aura analizini ve o mekânın gerçek duygu nabzını keşfet.</p>
+                        </div>
+                    </div>
+
+                    <div class="his-bento-card">
+                        <div>
+                            <div class="his-icon-badge amber"><i class="fa-solid fa-compass"></i></div>
+                            <h3 class="his-card-title" data-i18n="his.features.ruhani_geyik_title">Ruhani Geyik</h3>
+                            <p class="his-card-desc" data-i18n="his.features.ruhani_geyik_desc">Mistik rehber ile dertleş, içini dök ve sana o güne özel yol gösterecek günlük kehanet kartını çek.</p>
+                        </div>
+                    </div>
+
+                    <div class="his-bento-card">
+                        <div>
+                            <div class="his-icon-badge emerald"><i class="fa-solid fa-seedling"></i></div>
+                            <h3 class="his-card-title" data-i18n="his.features.bahcem_title">Bahçem & Dilek Ağacı</h3>
+                            <p class="his-card-desc" data-i18n="his.features.bahcem_desc">Destek istatistiklerini gör, Dilek Ağacı’na parlayan şeritlerle dileklerini as ve Aura Bahçesi’nin huzurunu hisset.</p>
+                        </div>
+                    </div>
+
+                    <div class="his-bento-card">
+                        <div>
+                            <div class="his-icon-badge"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                            <h3 class="his-card-title" data-i18n="his.features.capsule_title">Zaman Kapsülü & His Radarı</h3>
+                            <p class="his-card-desc" data-i18n="his.features.capsule_desc">Gelecekteki kendine tarihli bir duygu mektubu mühürle; profilini inceleyen gizemli ruhları ve derin Ruh Uyumu puanını keşfet.</p>
+                        </div>
+                    </div>
+
+                    <div class="his-bento-card">
+                        <div>
+                            <div class="his-icon-badge rose"><i class="fa-solid fa-music"></i></div>
+                            <h3 class="his-card-title" data-i18n="his.features.soul_title">Ruh Şarkısı & Ruhun Haritası</h3>
+                            <p class="his-card-desc" data-i18n="his.features.soul_desc">Profiline o anki ruhunu anlatan şarkını sabitle, Jung ekolünden esinlenen arketip testinle iç dünyanı keşfet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRUST & PRIVACY -->
+        <section class="his-section his-reveal">
+            <div class="his-wrap">
+                <div class="his-section-head">
+                    <span class="his-eyebrow" data-i18n="his.privacy.eyebrow">GÜVEN & MAHREMİYET</span>
+                    <h2 class="his-h2" data-i18n="his.privacy.title">Önce İç Huzurun, Sonra Paylaşım</h2>
+                    <p class="his-sub" data-i18n="his.privacy.subtitle">His, sosyal medya baskısı olmadan kendini duyabildiğin güvenli bir alan olarak tasarlandı.</p>
+                </div>
+
+                <div class="his-tri-grid">
+                    <div class="his-privacy-card">
+                        <div class="his-icon-badge"><i class="fa-solid fa-eye-slash"></i></div>
+                        <h3 class="his-card-title" data-i18n="his.privacy.card1_title">3 Kademeli Görünürlük</h3>
+                        <p class="his-card-desc" data-i18n="his.privacy.card1_desc">Her paylaşımda kontrol sende: Herkese Açık, tamamen Anonim İz ya da yalnızca kendi günlüğünde duran Sadece Bana Özel.</p>
+                    </div>
+                    <div class="his-privacy-card">
+                        <div class="his-icon-badge amber"><i class="fa-solid fa-lock"></i></div>
+                        <h3 class="his-card-title" data-i18n="his.privacy.card2_title">Duygu Aynası Sözümüz</h3>
+                        <p class="his-card-desc" data-i18n="his.privacy.card2_desc">Duygu Aynası’na yazdıkların hiç kimseyle paylaşılmaz, kimliğinle eşleştirilmez ve yapay zeka eğitimi için kullanılmaz.</p>
+                    </div>
+                    <div class="his-privacy-card">
+                        <div class="his-icon-badge emerald"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3 class="his-card-title" data-i18n="his.privacy.card3_title">7/24 Akıllı Topluluk Güvenliği</h3>
+                        <p class="his-card-desc" data-i18n="his.privacy.card3_desc">Metin, görsel ve ses moderasyonu ile akışta ve Duygu Haritası’ndaki tüm pin ve fenerlerde tek dokunuşla şikayet, gizleme ve engelleme.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALM PLANS -->
+        <section class="his-section his-reveal">
+            <div class="his-wrap">
+                <div class="his-section-head">
+                    <span class="his-eyebrow" data-i18n="his.plans.eyebrow">ŞEFFAF DENEYİM</span>
+                    <h2 class="his-h2" data-i18n="his.plans.title">Ücretsiz Başla, İstersen Genişlet</h2>
+                    <p class="his-sub" data-i18n="his.plans.subtitle">His’i indirmek ve temel deneyimini kullanmak tamamen ücretsizdir. İhtiyaç duyanlar için ek seçenekler sunar.</p>
+                </div>
+
+                <div class="his-tri-grid">
+                    <div class="his-plan-card">
+                        <span class="his-plan-badge" data-i18n="his.plans.free_badge">HERKES İÇİN</span>
+                        <h3 class="his-card-title" data-i18n="his.plans.free_title">Ücretsiz His</h3>
+                        <p class="his-card-desc" data-i18n="his.plans.free_desc">Duygu Haritası, 20 duygu & SAF mod, Duygu Aynası, Fener Yolu, Duygu Takvimi, Ortak Nabız ve Yalnız Değilsin yankıları dahil tüm çekirdek deneyim.</p>
+                    </div>
+                    <div class="his-plan-card highlight">
+                        <span class="his-plan-badge" data-i18n="his.plans.pluspro_badge">İSTEĞE BAĞLI ÜYELİK</span>
+                        <h3 class="his-card-title" data-i18n="his.plans.pluspro_title">HİS Plus & HİS PRO</h3>
+                        <p class="his-card-desc" data-i18n="his.plans.pluspro_desc">Reklamsız akış, özel fener modelleri, Dilek Ağacı, canlı AI Derin Ruh Analizi, sınırsız parlatma, Zaman Kapsülü ve Profil Radarı. Yıllık planlarda yeni kullanıcılar için 3 günlük deneme ve aboneliksiz HİS PRO Ömürlük seçeneği de yer alır.</p>
+                    </div>
+                    <div class="his-plan-card">
+                        <span class="his-plan-badge" data-i18n="his.plans.packs_badge">ABONELİKSİZ DESTEK</span>
+                        <h3 class="his-card-title" data-i18n="his.plans.packs_title">Mini Paket & Destekçi</h3>
+                        <p class="his-card-desc" data-i18n="his.plans.packs_desc">Abonelik istemeyenler için süresi dolmayan Mini Parlatma Paketi (2 Hak) ve kalıcı Destekçi rozetiyle (Ayarlar’dan gizlenebilir) özel Kehribar Fener temasını açan “His’e Bir Fener Yak” paketi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="his-section his-reveal">
+            <div class="his-wrap">
+                <div class="his-section-head">
+                    <h2 class="his-h2" data-i18n="his.faq.title">Merak Edilenler</h2>
+                </div>
+
+                <div class="his-faq-list">
+                    <div class="his-faq-item open">
+                        <button type="button" class="his-faq-q">
+                            <span data-i18n="his.faq.q1">His uygulaması ücretsiz mi?</span>
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <div class="his-faq-a" data-i18n="his.faq.a1">Evet. Harita, 20 duygu, 3 gizlilik modu, Duygu Aynası, Fener Yolu, Ortak Nabız ve Duygu Takvimi dahil tüm temel deneyim ücretsizdir.</div>
+                    </div>
+                    <div class="his-faq-item">
+                        <button type="button" class="his-faq-q">
+                            <span data-i18n="his.faq.q2">Duygu Aynası’na yazdıklarım başkalarıyla paylaşılır mı?</span>
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <div class="his-faq-a" data-i18n="his.faq.a2">Hayır. Yazdıkların kimseyle paylaşılmaz, kimliğinle eşleştirilmez ve yapay zeka eğitimi için kullanılmaz. Yalnızca senin onayınla kendi günlüğüne kaydedilir.</div>
+                    </div>
+                    <div class="his-faq-item">
+                        <button type="button" class="his-faq-q">
+                            <span data-i18n="his.faq.q3">Anonim İz ve Sadece Bana Özel arasındaki fark nedir?</span>
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <div class="his-faq-a" data-i18n="his.faq.a3">Anonim İz harita ve akışta adını/fotoğrafını gizleyerek paylaşım yapar. Sadece Bana Özel ise akış ve haritada hiç yayınlanmaz; sadece kendi profilinde görünür.</div>
+                    </div>
+                    <div class="his-faq-item">
+                        <button type="button" class="his-faq-q">
+                            <span data-i18n="his.faq.q4">Abonelik alırsam istemediğimde nasıl iptal ederim?</span>
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <div class="his-faq-a" data-i18n="his.faq.a4">Tüm abonelikler App Store veya Google Play hesabın üzerinden yönetilir. Yıllık planlardaki 3 günlük deneme dahil dilediğin an tek dokunuşla iptal edebilirsin.</div>
+                    </div>
+                    <div class="his-faq-item">
+                        <button type="button" class="his-faq-q">
+                            <span data-i18n="his.faq.q5">Destekçi rozetini profilimde gizleyebilir miyim?</span>
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <div class="his-faq-a" data-i18n="his.faq.a5">Evet. Ayarlar → Abonelik altındaki “Destekçi Rozetini Göster” anahtarıyla rozeti istediğin an gizleyebilir, Kehribar Fener temasını kullanmaya devam edebilirsin.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUPPORT CONTACT CARD -->
+        <section class="his-section his-reveal" style="padding-top: 2rem; padding-bottom: 2.5rem;">
+            <div class="his-wrap">
+                <div class="his-support-card">
+                    <div style="max-width: 600px;">
+                        <span class="his-eyebrow" data-i18n="his.support.eyebrow">DESTEK & İLETİŞİM</span>
+                        <h2 class="his-h2" style="margin-bottom: 0.65rem;" data-i18n="his.support.title">Bir Sorun ya da Önerin mi Var?</h2>
+                        <p class="his-sub" data-i18n="his.support.subtitle">Uygulama hakkındaki tüm soruların, geri bildirimlerin ve hesap desteğin için bize doğrudan yazabilirsin.</p>
+                    </div>
+                    <div class="his-support-actions">
+                        <a href="mailto:his@hisvera.com" class="his-support-btn primary">
+                            <i class="fa-regular fa-envelope"></i>
+                            <span data-i18n="his.support.btn">his@hisvera.com’a Yaz</span>
+                        </a>
+                        <button type="button" class="his-support-btn secondary" id="copySupportMailBtn">
+                            <i class="fa-regular fa-copy"></i>
+                            <span id="copySupportMailLabel" data-i18n="his.support.copy_btn">E-postayı Kopyala</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY HIS & CLOSING CTA -->
+        <section class="his-section his-reveal" style="padding-bottom: 3rem;">
+            <div class="his-wrap">
+                <div class="his-why-box">
+                    <h2 class="his-h2" style="margin-bottom: 2rem;" data-i18n="his.why.title">Neden His?</h2>
+                    <div class="his-why-lines">
+                        <p data-i18n="his.why.p1">Çünkü içimizde sakladığımız sırlar, ancak doğru karanlıkta aydınlanır.</p>
+                        <p data-i18n="his.why.p2">Çünkü her fısıltı, kendisiyle aynı frekansta titreşen başka bir ruhu bekler.</p>
+                        <p data-i18n="his.why.p3">Çünkü bazen karanlıkta kaybolduğumuzda, yolumuzu bir yabancının yaktığı dert feneri aydınlatır.</p>
+                        <p class="strong" data-i18n="his.why.p4">His, sadece dijital bir alan değil... ruhların kelimelerle birbirine dokunduğu mistik bir deneyimdir.</p>
+                    </div>
+
+                    <h3 class="his-why-quote" data-i18n="his.why.quote">Bir yer, bir his, bir iz.</h3>
+                    <p class="his-sub" style="margin-bottom: 2.2rem;" data-i18n="his.why.cta_sub">Şimdi ücretsiz indir, bulunduğun yerin gerçek hissini keşfet.</p>
+
+                    <div class="his-cta-row" style="justify-content: center; margin-bottom: 0;">
+                        <a href="https://apps.apple.com/app/id6800705124" target="_blank" class="his-store-btn apple">
+                            <i class="fa-brands fa-apple"></i>
+                            <span data-i18n="his.store.appstore">App Store</span>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.hisvera.hisnoktasi.app" target="_blank" class="his-store-btn play">
+                            <i class="fa-brands fa-google-play"></i>
+                            <span data-i18n="his.store.googleplay">Google Play</span>
+                        </a>
+                        <button type="button" class="his-store-btn qr btn-qr-trigger" data-app="his">
+                            <i class="fa-solid fa-qrcode"></i>
+                            <span data-i18n="index.apps.btn_qr">QR ile İndir</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HISVERA UNIVERSE BOTTOM BANNER -->
+        <section class="his-section his-reveal" style="padding-top: 1rem; padding-bottom: 3.5rem;">
+            <div class="his-wrap">
+                <div class="his-section-head" style="margin-bottom: 2rem;">
+                    <span class="his-eyebrow" data-i18n="his.ecosystem.eyebrow">HİSVERA EVRENİ</span>
+                    <h2 class="his-h2" style="font-size: clamp(1.75rem, 3.4vw, 2.5rem);" data-i18n="his.ecosystem.title">HisVera Studio’nun Diğer Projeleri</h2>
+                    <p class="his-sub" data-i18n="his.ecosystem.subtitle">His ile aynı ruhu paylaşan diğer uygulama ve projelerimizi keşfet.</p>
+                </div>
+
+                <div class="his-eco-grid">
+                    <a href="kuytu" class="his-eco-card">
+                        <div>
+                            <div class="his-eco-head">
+                                <img src="assets/images/kuytu%20logo.png" alt="Kuytu" class="his-eco-logo" loading="lazy">
+                                <h3 class="his-card-title" style="margin-bottom: 0;" data-i18n="his.ecosystem.kuytu_title">Kuytu</h3>
+                            </div>
+                            <p class="his-card-desc" data-i18n="his.ecosystem.kuytu_desc">Fısıltıların Sığınağı. Dünya susar, Kuytu seni dinler.</p>
+                        </div>
+                        <span class="his-eco-cta"><span data-i18n="his.ecosystem.cta">Keşfet</span> <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+
+                    <a href="chronovera" class="his-eco-card">
+                        <div>
+                            <div class="his-eco-head">
+                                <img src="assets/images/chronovera_logo.png" alt="ChronoVera" class="his-eco-logo" loading="lazy">
+                                <h3 class="his-card-title" style="margin-bottom: 0;" data-i18n="his.ecosystem.chrono_title">ChronoVera</h3>
+                            </div>
+                            <p class="his-card-desc" data-i18n="his.ecosystem.chrono_desc">Zamanın Hakikati. Yeni nesil atmosferik rezonans deneyimi.</p>
+                        </div>
+                        <span class="his-eco-cta"><span data-i18n="his.ecosystem.cta">Keşfet</span> <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+
+                    <a href="proje-gri" class="his-eco-card gri">
+                        <div>
+                            <div class="his-eco-head">
+                                <span class="his-eco-emblem" aria-hidden="true"><i class="fa-solid fa-eye"></i></span>
+                                <h3 class="his-card-title" style="margin-bottom: 0;" data-i18n="his.ecosystem.gri_title">Proje: Gri</h3>
+                            </div>
+                            <p class="his-card-desc" data-i18n="his.ecosystem.gri_desc">Tam olarak ne olduğundan biz de emin değiliz… Ama daha önce burada olmuş olabilirsin.</p>
+                        </div>
+                        <span class="his-eco-cta"><span data-i18n="his.ecosystem.cta">Keşfet</span> <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox Modal for App Screenshots -->
+    <div id="screenLightbox" class="his-lightbox" aria-hidden="true">
+        <button type="button" class="his-lightbox-close" id="lightboxClose" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" class="his-lightbox-nav prev" id="lightboxPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="his-lightbox-inner">
+            <img id="lightboxImg" class="his-lightbox-img" src="" alt="">
+            <div id="lightboxCaption" class="his-lightbox-caption"></div>
+        </div>
+        <button type="button" class="his-lightbox-nav next" id="lightboxNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <!-- 📱 QR Code Download Modal -->
+    <div id="qrModal" class="qr-modal">
+        <div class="qr-card">
+            <button class="qr-close-btn" id="qrCloseBtn" aria-label="Kapat">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="qrAppLogo" class="qr-app-logo" src="assets/images/his-noktas%C4%B1-logo.png" alt="App Logo">
+            <h3 id="qrAppTitle">HİS</h3>
+            <p data-i18n="index.apps.qr_modal_subtitle_his">Telefonunuzun kamerasını ekrana tutarak uygulamayı hemen App Store veya Google Play'den indirebilirsiniz.</p>
+
+            <!-- Platform Seçim Butonları -->
+            <div class="qr-platform-switch">
+                <button type="button" class="qr-switch-btn active" id="qrTabPlay" data-platform="playstore">
+                    <i class="fa-brands fa-google-play"></i>
+                    <span data-i18n="index.apps.tab_playstore">Google Play</span>
+                </button>
+                <button type="button" class="qr-switch-btn" id="qrTabApple" data-platform="appstore">
+                    <i class="fa-brands fa-apple"></i>
+                    <span data-i18n="index.apps.tab_appstore">App Store</span>
+                </button>
+            </div>
+
+            <div class="qr-image-frame">
+                <img id="qrCodeImage" src="assets/images/qr_his.png" alt="QR Kod">
+            </div>
+
+            <!-- Mağaza Bağlantıları -->
+            <div class="qr-store-links-row">
+                <a id="qrDirectLink" href="https://play.google.com/store/apps/details?id=com.hisvera.hisnoktasi.app" target="_blank" class="qr-store-btn playstore">
+                    <i class="fa-brands fa-google-play"></i>
+                    <span data-i18n="index.apps.btn_open_store">Google Play'den İndir</span>
+                </a>
+                <a id="qrAppleLink" href="https://apps.apple.com/app/id6800705124" target="_blank" class="qr-store-btn appstore">
+                    <i class="fa-brands fa-apple"></i>
+                    <span data-i18n="index.apps.btn_apple_soon">App Store</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer style="margin-top: 2rem; padding: 3rem 0; border-top: 1px solid var(--glass-border); text-align: center; background: rgba(10, 14, 26, 0.72);">
+        <div style="margin-bottom: 1.5rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
+            <a href="gizlilik-politikasi" style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'" data-i18n="footer.privacy">Gizlilik Politikası</a>
+            <span style="color: rgba(255,255,255,0.1);">|</span>
+            <a href="kullanim-sartlari" style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'" data-i18n="footer.terms">Kullanım Şartları</a>
+            <span style="color: rgba(255,255,255,0.1);">|</span>
+            <a href="hesap-silme" style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'" data-i18n="footer.delete_account">Hesap Silme</a>
+            <span style="color: rgba(255,255,255,0.1);">|</span>
+            <a href="mailto:his@hisvera.com" style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--his-amber-soft)'" onmouseout="this.style.color='var(--text-muted)'">his@hisvera.com</a>
+        </div>
+        <p style="color: var(--text-muted);" data-i18n="footer.copyright">&copy; 2026 HisVera. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+        // His-only automatic device language detection (default: en, Turkish devices: tr)
+        (function () {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const qLang = (params.get('lang') || '').toLowerCase();
+                if (qLang === 'tr' || qLang === 'en') {
+                    localStorage.setItem('site_lang', qLang);
+                    localStorage.setItem('his_lang_manual', '1');
+                } else if (localStorage.getItem('his_lang_manual') !== '1') {
+                    const deviceLang = (
+                        (navigator.languages && navigator.languages[0]) ||
+                        navigator.language ||
+                        navigator.userLanguage ||
+                        ''
+                    ).toLowerCase();
+                    const detected = deviceLang.startsWith('tr') ? 'tr' : 'en';
+                    localStorage.setItem('site_lang', detected);
+                }
+                const resolved = localStorage.getItem('site_lang') || 'en';
+                document.documentElement.lang = resolved;
+
+                document.addEventListener('click', (e) => {
+                    const btn = e.target && e.target.closest ? e.target.closest('[data-lang-switch]') : null;
+                    if (btn) {
+                        localStorage.setItem('his_lang_manual', '1');
+                    }
+                }, true);
+            } catch (_) {
+                // fallback safely if storage is restricted
+            }
+        })();
+    </script>
+    <script src="i18n.js"></script>
+    <script src="script.js"></script>
+    <script>
+        (function () {
+            const PREVIEW_DATA = {
+                tr: {
+                    mirrorLabel: 'Duygu Aynası Yansıması',
+                    items: {
+                        peaceful: {
+                            chip: '🌿 Huzurlu',
+                            color: '#14b8a6',
+                            emoji: '🌿',
+                            title: 'Huzurlu',
+                            zone: 'Aydınlık · Orta',
+                            place: 'Moda Sahili · Anonim İz',
+                            note: 'Denizin sesini dinlerken günün bütün gürültüsü kendiliğinden çekildi.',
+                            mirror: 'İçindeki telaş biraz dinmiş gibi; bu sakinliği acele etmeden olduğu gibi bırakabilirsin.'
+                        },
+                        hopeful: {
+                            chip: '🌱 Umutlu',
+                            color: '#10b981',
+                            emoji: '🌱',
+                            title: 'Umutlu',
+                            zone: 'Aydınlık · Hafif',
+                            place: 'Sabah Vapuru · Herkese Açık',
+                            note: 'Hava serin ama içimde yeni bir başlangıca benzeyen sıcak bir kıpırtı var.',
+                            mirror: 'Henüz adı tam koyulmamış olsa da içinde taze bir kıpırtı ve açılan bir alan var.'
+                        },
+                        thoughtful: {
+                            chip: '💭 Düşünceli',
+                            color: '#6366f1',
+                            emoji: '💭',
+                            title: 'Düşünceli',
+                            zone: 'Arada · Orta',
+                            place: 'Sessiz Kütüphane · Sadece Bana Özel',
+                            note: 'Ne tamamen iyiyim ne de kötü; sanki içimde sessizce tarttığım şeyler var.',
+                            mirror: 'Her şeyi bugün netleştirmek zorunda değilsin; bazen sadece durup fark etmek yeter.'
+                        },
+                        lonely: {
+                            chip: '🌑 Yalnız',
+                            color: '#64748b',
+                            emoji: '🌑',
+                            title: 'Yalnız',
+                            zone: 'Ağır · Derin',
+                            place: 'Akşam Durağı · Anonim İz',
+                            note: 'Kalabalığın ortasında durup kimseyle aynı yerden bakamıyormuş gibi hissettim.',
+                            mirror: 'Kalabalık içinde duyulmamış hissetmek yorucu olabilir; şu an hissettiğin şey gerçek.'
+                        },
+                        nostalgic: {
+                            chip: '⏳ Özlemli',
+                            color: '#a855f7',
+                            emoji: '⏳',
+                            title: 'Özlemli',
+                            zone: 'Arada · Derin',
+                            place: 'Eski Sokak · Anonim İz',
+                            note: 'Bu köşeden her geçişimde geçmişten yarım kalmış güzel bir anı gözümün önüne geliyor.',
+                            mirror: 'Bazı mekânlar insanın hafızasında sadece görüntüyü değil, o günkü hissini de saklar.'
+                        }
+                    }
+                },
+                en: {
+                    mirrorLabel: 'Emotion Mirror Reflection',
+                    items: {
+                        peaceful: {
+                            chip: '🌿 Calm',
+                            color: '#14b8a6',
+                            emoji: '🌿',
+                            title: 'Calm',
+                            zone: 'Bright · Medium',
+                            place: 'Moda Seaside · Anonymous Trace',
+                            note: 'Listening to the sea made all the noise of the day gently fade back.',
+                            mirror: 'The rush inside seems to have quieted down; let this stillness stay as it is.'
+                        },
+                        hopeful: {
+                            chip: '🌱 Hopeful',
+                            color: '#10b981',
+                            emoji: '🌱',
+                            title: 'Hopeful',
+                            zone: 'Bright · Light',
+                            place: 'Morning Ferry · Public',
+                            note: 'The morning air is cool, yet there is a warm spark inside like a fresh start.',
+                            mirror: 'Even before giving it a name, there is a quiet openness unfolding within you.'
+                        },
+                        thoughtful: {
+                            chip: '💭 Thoughtful',
+                            color: '#6366f1',
+                            emoji: '💭',
+                            title: 'Thoughtful',
+                            zone: 'Between · Medium',
+                            place: 'Quiet Library · Only Me',
+                            note: 'Neither fully bright nor heavy—just holding a few quiet thoughts side by side.',
+                            mirror: 'You do not have to solve everything today; simply noticing where you are is enough.'
+                        },
+                        lonely: {
+                            chip: '🌑 Lonely',
+                            color: '#64748b',
+                            emoji: '🌑',
+                            title: 'Lonely',
+                            zone: 'Heavy · Deep',
+                            place: 'Evening Stop · Anonymous Trace',
+                            note: 'Standing inside a crowded square yet feeling unseen from where I stand.',
+                            mirror: 'Feeling unheard inside a crowd can weigh heavily; what you feel right now is real.'
+                        },
+                        nostalgic: {
+                            chip: '⏳ Nostalgic',
+                            color: '#a855f7',
+                            emoji: '⏳',
+                            title: 'Nostalgic',
+                            zone: 'Between · Deep',
+                            place: 'Old Cobblestone Street · Anonymous',
+                            note: 'Every time I walk past this corner, a warm unfinished memory surfaces silently.',
+                            mirror: 'Some places preserve not just how things looked, but how they felt that day.'
+                        }
+                    }
+                }
+            };
+
+            const MAP_PINS_DATA = {
+                tr: [
+                    { emoji: '🌿', place: 'Moda Sahili · Kadıköy', mood: 'Huzur', text: '"Deniz rüzgarıyla bütün yorgunluğum dağıldı. Akşam saatlerinde burada nefes almak gerçekten iyi geliyor."', count: 24 },
+                    { emoji: '✨', place: 'Taş Sokak · Galata', mood: 'Merak', text: '"Eski duvarların arasında garip bir dinginlik var. Kim bilir kaç hikâye sessizce geçti buradan."', count: 19 },
+                    { emoji: '🌑', place: 'Köşe Kafe · Beşiktaş', mood: 'Yalnızlık', text: '"Kalabalığın ortasında kendi dünyamda oturuyorum. Bugün biraz sessizliğe ihtiyacım vardı."', count: 31 },
+                    { emoji: '🏮', place: 'Gece Parkı · Ankara', mood: 'Umut', text: '"Gökyüzüne bir dert feneri bıraktım. Aynı göğün altında yalnız olmadığımı bilmek yetiyor."', count: 42 }
+                ],
+                en: [
+                    { emoji: '🌿', place: 'Seaside Walk · Kadıköy', mood: 'Calm', text: '"The evening sea breeze washed all my exhaustion away. Easy to breathe right here."', count: 24 },
+                    { emoji: '✨', place: 'Cobblestone Alley · Galata', mood: 'Curiosity', text: '"There is a quiet stillness between these old stone walls. Wonder how many stories passed through."', count: 19 },
+                    { emoji: '🌑', place: 'Corner Café · Beşiktaş', mood: 'Solitude', text: '"Sitting inside my own quiet world in the middle of a busy street. Needed a gentle pause today."', count: 31 },
+                    { emoji: '🏮', place: 'Night Park · Ankara', mood: 'Hope', text: '"Released a lantern into the night sky. Knowing someone else looks up too makes it lighter."', count: 42 }
+                ]
+            };
+
+            let currentMood = 'peaceful';
+            let currentLang = localStorage.getItem('site_lang') || 'en';
+            let activePinIdx = 0;
+            let lightboxIdx = 0;
+
+            function renderPreview(lang, moodKey) {
+                const pack = PREVIEW_DATA[lang] || PREVIEW_DATA.tr;
+                const item = pack.items[moodKey] || pack.items.peaceful;
+                const chips = document.querySelectorAll('#previewChips .his-mood-chip');
+                chips.forEach(btn => {
+                    const key = btn.getAttribute('data-mood');
+                    const cfg = pack.items[key];
+                    if (cfg) {
+                        btn.textContent = cfg.chip;
+                        btn.style.setProperty('--chip-color', cfg.color);
+                    }
+                    btn.classList.toggle('active', key === moodKey);
+                });
+                const aura = document.getElementById('previewAura');
+                const zone = document.getElementById('previewZoneBadge');
+                const orb = document.getElementById('previewOrb');
+                const title = document.getElementById('previewMoodTitle');
+                const place = document.getElementById('previewPlace');
+                const note = document.getElementById('previewNote');
+                const mirrorLabel = document.getElementById('previewMirrorLabel');
+                const mirrorText = document.getElementById('previewMirrorText');
+                if (aura) aura.style.background = 'radial-gradient(circle, ' + item.color + '66, transparent 70%)';
+                if (zone) {
+                    zone.textContent = item.zone;
+                    zone.style.color = '#fff';
+                    zone.style.borderColor = item.color + '88';
+                    zone.style.background = item.color + '28';
+                }
+                if (orb) {
+                    orb.textContent = item.emoji;
+                    orb.style.borderColor = item.color + '88';
+                    orb.style.background = item.color + '26';
+                }
+                if (title) title.textContent = item.title;
+                if (place) place.textContent = item.place;
+                if (note) note.textContent = item.note;
+                if (mirrorLabel) mirrorLabel.textContent = pack.mirrorLabel;
+                if (mirrorText) mirrorText.textContent = item.mirror;
+            }
+
+            function renderMapPin(lang, idx) {
+                const list = MAP_PINS_DATA[lang] || MAP_PINS_DATA.tr;
+                const pin = list[idx] || list[0];
+                document.querySelectorAll('.his-map-pin').forEach((el, i) => {
+                    el.classList.toggle('active', i === idx);
+                });
+                const placeEl = document.getElementById('mapHudPlace');
+                const emojiEl = document.getElementById('mapHudEmoji');
+                const moodEl = document.getElementById('mapHudMood');
+                const textEl = document.getElementById('mapHudText');
+                const countEl = document.getElementById('mapEchoCount');
+                if (placeEl) placeEl.textContent = pin.place;
+                if (emojiEl) emojiEl.textContent = pin.emoji;
+                if (moodEl) moodEl.textContent = pin.mood;
+                if (textEl) textEl.textContent = pin.text;
+                if (countEl) countEl.textContent = String(pin.count);
+            }
+
+            function syncScreenshotsLang(lang) {
+                const prefix = (lang === 'en') ? 'en' : 'tr';
+                document.querySelectorAll('#hisScreensTrack img[data-screen-num]').forEach(img => {
+                    const num = img.getAttribute('data-screen-num');
+                    img.src = 'assets/images/his-screens/' + prefix + '-' + num + '.jpg';
+                });
+            }
+
+            // Hero preview chip clicks
+            document.querySelectorAll('#previewChips .his-mood-chip').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentMood = btn.getAttribute('data-mood');
+                    renderPreview(currentLang, currentMood);
+                });
+            });
+
+            // Map pins & Echo button
+            document.querySelectorAll('.his-map-pin').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activePinIdx = parseInt(btn.getAttribute('data-pin') || '0', 10);
+                    renderMapPin(currentLang, activePinIdx);
+                });
+            });
+            const mapEchoBtn = document.getElementById('mapEchoBtn');
+            if (mapEchoBtn) {
+                mapEchoBtn.addEventListener('click', () => {
+                    const list = MAP_PINS_DATA[currentLang] || MAP_PINS_DATA.tr;
+                    list[activePinIdx].count += 1;
+                    MAP_PINS_DATA[currentLang === 'tr' ? 'en' : 'tr'][activePinIdx].count = list[activePinIdx].count;
+                    renderMapPin(currentLang, activePinIdx);
+                });
+            }
+
+            // Screenshots gallery scroll & Lightbox
+            const track = document.getElementById('hisScreensTrack');
+            const prevBtn = document.getElementById('screensPrev');
+            const nextBtn = document.getElementById('screensNext');
+            if (track && prevBtn && nextBtn) {
+                prevBtn.addEventListener('click', () => track.scrollBy({ left: -300, behavior: 'smooth' }));
+                nextBtn.addEventListener('click', () => track.scrollBy({ left: 300, behavior: 'smooth' }));
+            }
+
+            const lightbox = document.getElementById('screenLightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            const screenCards = Array.from(document.querySelectorAll('.his-screen-card'));
+
+            function openLightbox(idx) {
+                if (!lightbox || screenCards.length === 0) return;
+                lightboxIdx = (idx + screenCards.length) % screenCards.length;
+                const card = screenCards[lightboxIdx];
+                const img = card.querySelector('img');
+                const capEl = card.querySelector('.his-screen-caption span:first-child');
+                if (lightboxImg && img) lightboxImg.src = img.src;
+                if (lightboxCaption && capEl) lightboxCaption.textContent = capEl.textContent;
+                lightbox.classList.add('open');
+                lightbox.setAttribute('aria-hidden', 'false');
+            }
+
+            function closeLightbox() {
+                if (!lightbox) return;
+                lightbox.classList.remove('open');
+                lightbox.setAttribute('aria-hidden', 'true');
+            }
+
+            screenCards.forEach((card, i) => {
+                card.addEventListener('click', () => openLightbox(i));
+            });
+            const lbClose = document.getElementById('lightboxClose');
+            const lbPrev = document.getElementById('lightboxPrev');
+            const lbNext = document.getElementById('lightboxNext');
+            if (lbClose) lbClose.addEventListener('click', closeLightbox);
+            if (lbPrev) lbPrev.addEventListener('click', () => openLightbox(lightboxIdx - 1));
+            if (lbNext) lbNext.addEventListener('click', () => openLightbox(lightboxIdx + 1));
+            if (lightbox) {
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox) closeLightbox();
+                });
+            }
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox || !lightbox.classList.contains('open')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') openLightbox(lightboxIdx - 1);
+                if (e.key === 'ArrowRight') openLightbox(lightboxIdx + 1);
+            });
+
+            // Bento Mini Poll
+            document.querySelectorAll('#bentoMiniPoll .his-poll-opt').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    document.querySelectorAll('#bentoMiniPoll .his-poll-opt').forEach(row => {
+                        const pct = row.getAttribute('data-pct') || '33';
+                        const fill = row.querySelector('.fill');
+                        const pctLabel = row.querySelector('.pct');
+                        if (fill) fill.style.width = pct + '%';
+                        if (pctLabel) pctLabel.textContent = pct + '%';
+                        row.classList.toggle('voted', row === opt);
+                    });
+                });
+            });
+
+            // Bento Theme Swatches
+            const themesCard = document.getElementById('bentoThemesCard');
+            document.querySelectorAll('#bentoSwatches .his-swatch').forEach(sw => {
+                sw.addEventListener('click', () => {
+                    document.querySelectorAll('#bentoSwatches .his-swatch').forEach(x => x.classList.remove('active'));
+                    sw.classList.add('active');
+                    if (themesCard) {
+                        const glow = sw.getAttribute('data-glow') || 'rgba(245, 158, 11, 0.42)';
+                        themesCard.style.borderColor = glow;
+                        themesCard.style.boxShadow = '0 14px 34px ' + glow;
+                    }
+                });
+            });
+
+            // Copy support email button
+            const copyBtn = document.getElementById('copySupportMailBtn');
+            const copyLabel = document.getElementById('copySupportMailLabel');
+            if (copyBtn && copyLabel) {
+                copyBtn.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText('his@hisvera.com');
+                    } catch (_) {
+                        // fallback ignored safely
+                    }
+                    const copiedText = currentLang === 'en' ? 'Copied: his@hisvera.com' : 'Kopyalandı: his@hisvera.com';
+                    const restoreText = currentLang === 'en' ? 'Copy Email' : 'E-postayı Kopyala';
+                    copyLabel.textContent = copiedText;
+                    setTimeout(() => {
+                        copyLabel.textContent = restoreText;
+                    }, 2400);
+                });
+            }
+
+            // Hero Share button (native share on mobile + clipboard fallback)
+            const shareBtn = document.getElementById('hisShareBtn');
+            const shareLabel = document.getElementById('hisShareLabel');
+            if (shareBtn && shareLabel) {
+                shareBtn.addEventListener('click', async () => {
+                    const shareUrl = 'https://hisvera.com/his-noktasi';
+                    const shareTitle = currentLang === 'tr'
+                        ? 'His | Bir Yer, Bir His, Bir İz'
+                        : 'His | A Place, A Feeling, A Trace';
+                    const shareText = currentLang === 'tr'
+                        ? 'Bir mekâna gitmeden önce nasıl hissettirdiğini keşfet.'
+                        : 'Sense how a place truly feels before you arrive.';
+                    if (navigator.share) {
+                        try {
+                            await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+                            return;
+                        } catch (err) {
+                            if (err && err.name === 'AbortError') return;
+                        }
+                    }
+                    try {
+                        await navigator.clipboard.writeText(shareUrl);
+                    } catch (_) {
+                        // clipboard fallback ignored safely
+                    }
+                    const copiedText = currentLang === 'tr' ? 'Bağlantı kopyalandı' : 'Link copied';
+                    const restoreText = currentLang === 'tr' ? 'Paylaş' : 'Share';
+                    shareLabel.textContent = copiedText;
+                    setTimeout(() => {
+                        shareLabel.textContent = restoreText;
+                    }, 2400);
+                });
+            }
+
+            // FAQ Accordion
+            document.querySelectorAll('.his-faq-q').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const item = btn.closest('.his-faq-item');
+                    if (item) item.classList.toggle('open');
+                });
+            });
+
+            // Reveal on scroll
+            const reveals = document.querySelectorAll('.his-reveal');
+            if ('IntersectionObserver' in window) {
+                const io = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            io.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08 });
+                reveals.forEach(el => io.observe(el));
+            } else {
+                reveals.forEach(el => el.classList.add('visible'));
+            }
+
+            // Floating Warm Lantern Ember Canvas
+            (function initLanternCanvas() {
+                const canvas = document.getElementById('hisEmberCanvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+
+                const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+                let w = 0, h = 0, dpr = 1;
+                const particles = [];
+                const COUNT = 42;
+
+                function resize() {
+                    dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    w = window.innerWidth;
+                    h = window.innerHeight;
+                    canvas.width = Math.floor(w * dpr);
+                    canvas.height = Math.floor(h * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+                resize();
+                window.addEventListener('resize', resize);
+
+                for (let i = 0; i < COUNT; i++) {
+                    const isStar = i < 14;
+                    const warm = !isStar && i % 4 !== 0;
+                    particles.push({
+                        kind: isStar ? 'star' : 'ember',
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        r: isStar ? (0.8 + Math.random() * 1.1) : (1.8 + Math.random() * 2.6),
+                        vy: isStar ? (0.04 + Math.random() * 0.08) : (0.28 + Math.random() * 0.48),
+                        vx: (Math.random() - 0.5) * 0.16,
+                        phase: Math.random() * Math.PI * 2,
+                        alpha: isStar ? (0.22 + Math.random() * 0.28) : (0.32 + Math.random() * 0.36),
+                        color: isStar ? '226, 232, 240' : (warm ? '245, 158, 11' : '167, 139, 250'),
+                        coreColor: warm ? '254, 240, 138' : '233, 213, 255'
+                    });
+                }
+
+                let t = 0;
+                function drawFrame() {
+                    ctx.clearRect(0, 0, w, h);
+                    t += 0.016;
+                    for (const p of particles) {
+                        if (!reduceMotion) {
+                            p.y -= p.vy;
+                            p.x += p.vx + Math.sin(t + p.phase) * 0.14;
+                            if (p.y < -18) {
+                                p.y = h + 18;
+                                p.x = Math.random() * w;
+                            }
+                            if (p.x < -18) p.x = w + 18;
+                            if (p.x > w + 18) p.x = -18;
+                        }
+
+                        if (p.kind === 'star') {
+                            const twinkle = 0.72 + Math.sin(t * 1.6 + p.phase) * 0.28;
+                            ctx.fillStyle = 'rgba(' + p.color + ',' + (p.alpha * twinkle) + ')';
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                            ctx.fill();
+                        } else {
+                            const haloRadius = p.r * 5.8;
+                            const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, haloRadius);
+                            grad.addColorStop(0, 'rgba(' + p.coreColor + ',' + Math.min(p.alpha + 0.18, 0.85) + ')');
+                            grad.addColorStop(0.32, 'rgba(' + p.color + ',' + p.alpha + ')');
+                            grad.addColorStop(1, 'rgba(' + p.color + ',0)');
+                            ctx.fillStyle = grad;
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, haloRadius, 0, Math.PI * 2);
+                            ctx.fill();
+
+                            ctx.fillStyle = 'rgba(' + p.coreColor + ',' + Math.min(p.alpha + 0.28, 0.92) + ')';
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.r * 0.65, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                    }
+                    if (!reduceMotion) {
+                        requestAnimationFrame(drawFrame);
+                    }
+                }
+                drawFrame();
+            })();
+
+            // Sync with i18n language switches
+            document.addEventListener('i18n:updated', (e) => {
+                if (e.detail && e.detail.lang) {
+                    currentLang = e.detail.lang;
+                    document.documentElement.lang = currentLang;
+                    document.title = 'His | HisVera';
+                    renderPreview(currentLang, currentMood);
+                    renderMapPin(currentLang, activePinIdx);
+                    syncScreenshotsLang(currentLang);
+                }
+            });
+
+            renderPreview(currentLang, currentMood);
+            renderMapPin(currentLang, activePinIdx);
+            syncScreenshotsLang(currentLang);
+        })();
+    </script>
+</body>
+</html>
