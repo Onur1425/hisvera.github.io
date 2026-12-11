@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erişilebilirlik | His &amp; HisVera</title>
+    <meta name="description" content="Accessibility commitment, iOS & Android support matrix, in-app Accessibility Center, adaptive iPad/Android tablet/foldable layouts, and contact channel for the His mobile app.">
+    <link rel="canonical" href="https://hisvera.com/accessibility">
+    <meta property="og:title" content="His Accessibility Statement &amp; Support | HisVera">
+    <meta property="og:description" content="VoiceOver &amp; TalkBack guidance, Reduce Motion sync, Reduce Transparency &amp; High Contrast, Dark Interface, and adaptive iPhone/iPad/Android/foldable layouts.">
+    <meta property="og:url" content="https://hisvera.com/accessibility">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/jpeg" href="assets/images/HisVera.jpg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --acc-bg: #070d1a;
+            --acc-surface: #0f172a;
+            --acc-surface-elevated: #111c32;
+            --acc-surface-soft: #16223b;
+            --acc-border: rgba(148, 163, 184, 0.24);
+            --acc-border-strong: rgba(167, 139, 250, 0.48);
+            --acc-text: #f8fafc;
+            --acc-muted: #cbd5e1;
+            --acc-accent: #a78bfa;
+            --acc-accent-strong: #7c3aed;
+            --acc-cyan: #38bdf8;
+            --acc-emerald: #34d399;
+            --acc-amber: #fbbf24;
+            --acc-focus: #38bdf8;
+            --acc-scale: 1;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--acc-bg);
+            color: var(--acc-text);
+        }
+
+        /* Tone down ambient background glows so text contrast remains AAA-comfortable */
+        .background-effects .glow {
+            opacity: 0.22;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--acc-focus);
+            outline-offset: 3px;
+            border-radius: 8px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -120px;
+            left: 1rem;
+            z-index: 9999;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            padding: 0.75rem 1.25rem;
+            border-radius: 12px;
+            background: var(--acc-accent-strong);
+            color: #ffffff;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+            transition: top 0.2s ease;
+        }
+
+        .skip-link:focus {
+            top: 1rem;
+        }
+
+        .acc-page {
+            max-width: 1080px;
+            margin: 6.75rem auto 4rem;
+            padding: 0 1.5rem;
+            font-size: calc(1rem * var(--acc-scale));
+            color: var(--acc-text);
+        }
+
+        /* Override global style.css full-viewport section rule inside Accessibility page */
+        .acc-page section {
+            min-height: auto;
+            display: block;
+            flex-direction: initial;
+            justify-content: initial;
+            padding: 0;
+        }
+
+        /* Editorial Hero Header */
+        .acc-hero {
+            background: linear-gradient(155deg, rgba(22, 34, 59, 0.96) 0%, rgba(15, 23, 42, 0.98) 100%);
+            border: 1px solid var(--acc-border);
+            border-radius: 28px;
+            padding: 2.6rem 2.8rem;
+            box-shadow: 0 24px 56px -18px rgba(0, 0, 0, 0.65);
+            margin-bottom: 1.5rem;
+        }
+
+        .acc-hero-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.35rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .acc-hero-emblem {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            background: rgba(124, 58, 237, 0.24);
+            border: 1px solid var(--acc-border-strong);
+            color: #ede9fe;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .acc-pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .acc-badge,
+        .acc-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 0.35em 0.9em;
+            border-radius: 999px;
+            font-size: 0.86em;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .acc-badge {
+            color: #f3e8ff;
+            background: rgba(124, 58, 237, 0.28);
+            border: 1px solid rgba(167, 139, 250, 0.55);
+        }
+
+        .acc-date {
+            color: #e0f2fe;
+            background: rgba(14, 116, 144, 0.3);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+        }
+
+        .acc-hero h1 {
+            color: #ffffff;
+            margin: 0 0 0.85rem;
+            font-size: clamp(1.75em, 3vw, 2.55em);
+            font-weight: 800;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+        }
+
+        .acc-intro {
+            max-width: 70ch;
+            font-size: 1.06em;
+            line-height: 1.75;
+            color: var(--acc-muted);
+            margin: 0;
+        }
+
+        .acc-intro strong {
+            color: #ffffff;
+        }
+
+        /* At-a-Glance Summary Strip */
+        .acc-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .acc-summary-card {
+            background: var(--acc-surface-elevated);
+            border: 1px solid var(--acc-border);
+            border-radius: 18px;
+            padding: 1.15rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .acc-summary-value {
+            font-size: 1.45em;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .acc-summary-label {
+            font-size: 0.88em;
+            color: var(--acc-muted);
+            line-height: 1.45;
+            font-weight: 500;
+        }
+
+        /* Interactive Reading & Accessibility Toolbar */
+        .acc-page .acc-toolbar {
+            background: var(--acc-surface);
+            border: 1px solid var(--acc-border);
+            border-radius: 20px;
+            padding: 1rem 1.35rem;
+            margin-bottom: 1.35rem;
+            min-height: auto;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .acc-toolbar-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.95em;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .acc-toolbar-title i {
+            color: var(--acc-cyan);
+        }
+
+        .acc-toolbar-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .acc-control-group {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.25rem;
+            background: var(--acc-surface-elevated);
+            border: 1px solid var(--acc-border);
+            border-radius: 14px;
+        }
+
+        .acc-control-label {
+            font-size: 0.84em;
+            font-weight: 600;
+            color: var(--acc-muted);
+            padding: 0 0.55rem;
+        }
+
+        .acc-ctrl-btn {
+            min-height: 44px;
+            min-width: 44px;
+            padding: 0.45rem 0.9rem;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--acc-text);
+            font-family: inherit;
+            font-size: 0.88em;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+        }
+
+        .acc-ctrl-btn:hover {
+            background: rgba(167, 139, 250, 0.18);
+            border-color: var(--acc-border-strong);
+        }
+
+        .acc-ctrl-btn[aria-pressed="true"] {
+            background: var(--acc-accent-strong);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .acc-ctrl-btn.acc-toggle-pill {
+            background: var(--acc-surface-elevated);
+            border: 1px solid var(--acc-border);
+            border-radius: 14px;
+            padding: 0.45rem 1rem;
+        }
+
+        .acc-ctrl-btn.acc-toggle-pill[aria-pressed="true"] {
+            background: var(--acc-accent-strong);
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .acc-ctrl-btn.acc-reset-btn {
+            background: transparent;
+            border: 1px solid var(--acc-border);
+            border-radius: 14px;
+            color: var(--acc-muted);
+        }
+
+        .acc-ctrl-btn.acc-reset-btn:hover {
+            color: #ffffff;
+        }
+
+        /* Quick Navigation Anchor Bar */
+        .acc-toc {
+            background: var(--acc-surface);
+            border: 1px solid var(--acc-border);
+            border-radius: 20px;
+            padding: 1.25rem 1.45rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .acc-toc-title {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.98em;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.85rem;
+        }
+
+        .acc-toc-title i {
+            color: var(--acc-cyan);
+        }
+
+        .acc-toc-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .acc-toc-links a {
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            color: var(--acc-text);
+            text-decoration: none;
+            font-size: 0.9em;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            background: var(--acc-surface-elevated);
+            border: 1px solid var(--acc-border);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .acc-toc-links a:hover {
+            background: rgba(124, 58, 237, 0.28);
+            border-color: var(--acc-border-strong);
+            color: #ffffff;
+        }
+
+        /* Sections */
+        .acc-section {
+            margin-bottom: 3rem;
+            scroll-margin-top: 6rem;
+        }
+
+        .acc-section-header {
+            margin-bottom: 1.35rem;
+        }
+
+        .acc-section h2 {
+            font-size: clamp(1.35em, 2.2vw, 1.75em);
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0 0 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            line-height: 1.25;
+        }
+
+        .acc-section h2 i {
+            color: var(--acc-accent);
+        }
+
+        .acc-section-lead {
+            max-width: 70ch;
+            color: var(--acc-muted);
+            font-size: 1em;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* 1. App Store Accessibility Matrix Grid */
+        .acc-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .acc-card {
+            background: var(--acc-surface-elevated);
+            border: 1px solid var(--acc-border);
+            border-top: 3px solid var(--acc-emerald);
+            border-radius: 20px;
+            padding: 1.55rem 1.6rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .acc-card.is-progress {
+            border-top-color: var(--acc-amber);
+        }
+
+        .acc-card:hover {
+            border-color: var(--acc-border-strong);
+            transform: translateY(-2px);
+        }
+
+        .acc-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .acc-icon-box {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(124, 58, 237, 0.24);
+            border: 1px solid var(--acc-border-strong);
+            color: #ede9fe;
+            font-size: 1.2em;
+            flex-shrink: 0;
+        }
+
+        .acc-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.32em 0.8em;
+            border-radius: 999px;
+            font-size: 0.8em;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+        }
+
+        .acc-status.supported {
+            color: #bbf7d0;
+            background: rgba(16, 185, 129, 0.18);
+            border: 1px solid rgba(52, 211, 153, 0.48);
+        }
+
+        .acc-status.progress {
+            color: #fef08a;
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid rgba(251, 191, 36, 0.5);
+        }
+
+        .acc-card h3 {
+            color: #ffffff;
+            font-size: 1.14em;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.35;
+        }
+
+        .acc-card p {
+            color: var(--acc-muted);
+            font-size: 0.96em;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .acc-card p strong {
+            color: #ffffff;
+        }
+
+        /* 2. Adaptive Screens 3-Column Card Grid */
+        .acc-adaptive-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.2rem;
+        }
+
+        .acc-feature-card {
+            background: var(--acc-surface-elevated);
+            border: 1px solid var(--acc-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .acc-feature-card p {
+            color: var(--acc-muted);
+            font-size: 0.96em;
+            line-height: 1.72;
+            margin: 0;
+        }
+
+        .acc-feature-card p strong {
+            color: #ffffff;
+            display: block;
+            margin-bottom: 0.25rem;
+            font-size: 1.03em;
+        }
+
+        .acc-feature-card code {
+            background: var(--acc-bg);
+            color: #7dd3fc;
+            padding: 2px 7px;
+            border-radius: 6px;
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            font-size: 0.9em;
+        }
+
+        /* In-App Accessibility Center 2-Column Grid */
+        .acc-inapp-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.15rem;
+        }
+
+        .acc-inapp-card {
+            background: var(--acc-surface-elevated);
+            border: 1px solid var(--acc-border);
+            border-top: 3px solid var(--acc-cyan);
+            border-radius: 20px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .acc-inapp-card p {
+            color: var(--acc-muted);
+            font-size: 0.95em;
+            line-height: 1.72;
+            margin: 0;
+        }
+
+        .acc-inapp-card p strong {
+            color: #ffffff;
+            display: block;
+            margin-bottom: 0.28rem;
+            font-size: 1.03em;
+        }
+
+        .acc-inapp-card code {
+            background: var(--acc-bg);
+            color: #7dd3fc;
+            padding: 2px 7px;
+            border-radius: 6px;
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            font-size: 0.88em;
+        }
+
+        /* 3. How to Enable — Numbered Steps */
+        .acc-steps-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.2rem;
+        }
+
+        .acc-step-card {
+            background: var(--acc-surface-elevated);
+            border: 1px solid var(--acc-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .acc-step-num {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(56, 189, 248, 0.16);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #bae6fd;
+            font-weight: 800;
+            font-size: 0.95em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .acc-step-text {
+            color: var(--acc-muted);
+            font-size: 0.96em;
+            line-height: 1.72;
+            margin: 0;
+        }
+
+        .acc-step-text strong {
+            color: #ffffff;
+            display: block;
+            margin-bottom: 0.25rem;
+            font-size: 1.02em;
+        }
+
+        /* 4. Known Limitations — Amber Transparency Cards */
+        .acc-limits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.2rem;
+        }
+
+        .acc-limit-card {
+            background: rgba(34, 28, 18, 0.78);
+            border: 1px solid rgba(251, 191, 36, 0.42);
+            border-left: 4px solid var(--acc-amber);
+            border-radius: 18px;
+            padding: 1.45rem 1.55rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.9rem;
+        }
+
+        .acc-limit-icon {
+            color: var(--acc-amber);
+            font-size: 1.25em;
+            margin-top: 0.15rem;
+            flex-shrink: 0;
+        }
+
+        .acc-limit-card p {
+            color: var(--acc-text);
+            font-size: 0.96em;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .acc-limit-card p strong {
+            color: #fef08a;
+        }
+
+        /* 5. Feedback & Support Card */
+        .acc-contact-card {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.22) 0%, rgba(17, 28, 50, 0.98) 100%);
+            border: 1px solid var(--acc-border-strong);
+            border-radius: 24px;
+            padding: 2rem 2.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .acc-contact-card p {
+            max-width: 68ch;
+            color: var(--acc-text);
+            font-size: 1.02em;
+            line-height: 1.72;
+            margin: 0;
+        }
+
+        .acc-contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .acc-cta-btn {
+            min-height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 0.85rem 1.5rem;
+            border-radius: 14px;
+            background: var(--acc-accent-strong);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.96em;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: 0 10px 24px rgba(124, 58, 237, 0.35);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .acc-cta-btn:hover {
+            background: #6d28d9;
+            transform: translateY(-1px);
+        }
+
+        .acc-copy-btn {
+            min-height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0.85rem 1.3rem;
+            border-radius: 14px;
+            background: var(--acc-surface-elevated);
+            color: #ffffff;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.95em;
+            border: 1px solid var(--acc-border);
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .acc-copy-btn:hover {
+            background: rgba(56, 189, 248, 0.16);
+            border-color: var(--acc-cyan);
+        }
+
+        .acc-contact-note {
+            color: var(--acc-muted);
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .back-to-top-wrap {
+            text-align: center;
+            margin-top: 2.25rem;
+        }
+
+        .back-to-top {
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.7rem 1.45rem;
+            border-radius: 14px;
+            background: var(--acc-surface-elevated);
+            border: 1px solid var(--acc-border-strong);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.94em;
+            transition: background-color 0.2s ease;
+        }
+
+        .back-to-top:hover {
+            background: rgba(124, 58, 237, 0.35);
+        }
+
+        /* High Contrast Theme Override */
+        body.acc-high-contrast {
+            background-color: #000000 !important;
+            --acc-bg: #000000;
+            --acc-surface: #0a0a0a;
+            --acc-surface-elevated: #0a0a0a;
+            --acc-surface-soft: #111111;
+            --acc-border: #ffffff;
+            --acc-border-strong: #facc15;
+            --acc-text: #ffffff;
+            --acc-muted: #ffffff;
+            --acc-focus: #facc15;
+        }
+
+        body.acc-high-contrast .background-effects {
+            display: none !important;
+        }
+
+        body.acc-high-contrast .navbar.scrolled {
+            background: #000000 !important;
+            backdrop-filter: none !important;
+            border-bottom: 2px solid #ffffff;
+        }
+
+        body.acc-high-contrast .acc-hero,
+        body.acc-high-contrast .acc-summary-card,
+        body.acc-high-contrast .acc-toolbar,
+        body.acc-high-contrast .acc-toc,
+        body.acc-high-contrast .acc-card,
+        body.acc-high-contrast .acc-feature-card,
+        body.acc-high-contrast .acc-step-card,
+        body.acc-high-contrast .acc-limit-card,
+        body.acc-high-contrast .acc-contact-card {
+            background: #0a0a0a !important;
+            border: 2px solid #ffffff !important;
+            box-shadow: none !important;
+        }
+
+        body.acc-high-contrast .acc-card.is-progress,
+        body.acc-high-contrast .acc-limit-card {
+            border-color: #facc15 !important;
+        }
+
+        body.acc-high-contrast .acc-status.supported {
+            background: #052e16;
+            color: #ffffff;
+            border: 2px solid #4ade80;
+        }
+
+        body.acc-high-contrast .acc-status.progress {
+            background: #422006;
+            color: #facc15;
+            border: 2px solid #facc15;
+        }
+
+        body.acc-high-contrast .acc-cta-btn,
+        body.acc-high-contrast .acc-ctrl-btn[aria-pressed="true"] {
+            background: #facc15 !important;
+            color: #000000 !important;
+            border-color: #facc15 !important;
+        }
+
+        /* Reduced Motion Class + OS Media Query */
+        body.acc-reduced-motion,
+        body.acc-reduced-motion * {
+            scroll-behavior: auto !important;
+            animation: none !important;
+            transition: none !important;
+        }
+
+        body.acc-reduced-motion .acc-card:hover,
+        body.acc-reduced-motion .acc-cta-btn:hover {
+            transform: none !important;
+        }
+
+        body.acc-reduced-motion .background-effects .glow {
+            animation: none !important;
+        }
+
+        body.acc-scale-200 .acc-grid,
+        body.acc-scale-200 .acc-inapp-grid,
+        body.acc-scale-200 .acc-adaptive-grid,
+        body.acc-scale-200 .acc-steps-list,
+        body.acc-scale-200 .acc-limits-grid,
+        body.acc-scale-200 .acc-summary-grid {
+            grid-template-columns: 1fr;
+        }
+
+        body.acc-scale-200 .acc-hero-top {
+            flex-direction: column;
+        }
+
+        body.acc-scale-200 .acc-page {
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 920px) {
+            .acc-summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .acc-adaptive-grid,
+            .acc-steps-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 780px) {
+            .acc-page {
+                margin: 5.5rem auto 3rem;
+                padding: 0 1rem;
+            }
+            .acc-hero {
+                padding: 1.75rem 1.35rem;
+                border-radius: 22px;
+            }
+            .acc-hero-top {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .acc-grid,
+            .acc-inapp-grid,
+            .acc-limits-grid,
+            .acc-summary-grid {
+                grid-template-columns: 1fr;
+            }
+            .acc-page .acc-toolbar {
+                padding: 1rem;
+                flex-direction: column;
+                align-items: stretch;
+                justify-content: flex-start;
+                gap: 0.85rem;
+            }
+            .acc-toolbar-controls {
+                width: 100%;
+            }
+            .acc-control-group {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .acc-contact-card {
+                padding: 1.5rem 1.3rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .background-effects {
+                display: none;
+            }
+            .acc-card,
+            .acc-cta-btn,
+            .acc-copy-btn,
+            .acc-ctrl-btn,
+            .acc-toc-links a,
+            .back-to-top {
+                transition: none !important;
+            }
+            .acc-card:hover,
+            .acc-cta-btn:hover {
+                transform: none !important;
+            }
+        }
+    </style>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D0DRJXGNWT"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-D0DRJXGNWT');
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link" data-i18n="accessibility_page.skip_to_content">Ana içeriğe atla</a>
+
+    <div class="background-effects" aria-hidden="true">
+        <div class="glow blob-1"></div>
+        <div class="glow blob-2"></div>
+    </div>
+
+    <nav class="navbar scrolled" aria-label="Primary Navigation">
+        <a href="/" class="logo" style="text-decoration:none; color:#f8fafc;">HisVera</a>
+        <button
+            type="button"
+            class="mobile-menu-btn"
+            aria-label="Menu"
+            aria-expanded="false"
+            onclick="const nav=document.querySelector('.nav-links'); const isOpen=nav.classList.toggle('active'); this.setAttribute('aria-expanded', String(isOpen));"
+            style="background:transparent; border:0; color:inherit; cursor:pointer;"
+        >
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <ul class="nav-links">
+            <li>
+                <a href="/" class="btn secondary" style="padding: 0.5rem 1.2rem;">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    <span data-i18n="nav.back_to_home">Ana Sayfaya Dön</span>
+                </a>
+            </li>
+            <li class="lang-switcher" style="display: flex; align-items: center; margin-left: 1rem;">
+                <a href="#" data-lang-switch="tr" class="active-lang" style="font-weight:600; font-size: 0.9rem;">TR</a>
+                <span aria-hidden="true" style="color:var(--text-muted); font-size: 0.9rem; margin: 0 0.5rem;">|</span>
+                <a href="#" data-lang-switch="en" style="font-size: 0.9rem;">EN</a>
+            </li>
+        </ul>
+    </nav>
+
+    <main id="main-content" class="acc-page">
+        <!-- Editorial Hero + Summary Strip -->
+        <header class="acc-hero" id="top">
+            <div class="acc-hero-top">
+                <div class="acc-hero-emblem" aria-hidden="true">
+                    <i class="fa-solid fa-universal-access"></i>
+                </div>
+                <div>
+                    <div class="acc-pill-row">
+                        <span class="acc-badge">
+                            <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+                            <span data-i18n="accessibility_page.badge">His v2.6.0 • iOS &amp; Android</span>
+                        </span>
+                        <span class="acc-date">
+                            <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                            <span data-i18n="accessibility_page.last_update">Son Güncelleme: 11 Aralık 2026</span>
+                        </span>
+                    </div>
+                    <h1 data-i18n="accessibility_page.title">His Erişilebilirlik Bildirimi &amp; Destek Merkezi</h1>
+                    <p class="acc-intro" data-i18n="accessibility_page.intro"></p>
+                </div>
+            </div>
+
+            <div class="acc-summary-grid" aria-label="Accessibility Highlights">
+                <div class="acc-summary-card">
+                    <span class="acc-summary-value" data-i18n="accessibility_page.summary_labels_num">6/6</span>
+                    <span class="acc-summary-label" data-i18n="accessibility_page.summary_labels_text">Erişilebilirlik Standardı</span>
+                </div>
+                <div class="acc-summary-card">
+                    <span class="acc-summary-value" data-i18n="accessibility_page.summary_devices_num">iOS &amp; Android</span>
+                    <span class="acc-summary-label" data-i18n="accessibility_page.summary_devices_text">iPhone, iPad, Android &amp; Katlanabilir</span>
+                </div>
+                <div class="acc-summary-card">
+                    <span class="acc-summary-value" data-i18n="accessibility_page.summary_haptics_num">Özel</span>
+                    <span class="acc-summary-label" data-i18n="accessibility_page.summary_haptics_text">Duyguya Özel Haptik İmzalar</span>
+                </div>
+                <div class="acc-summary-card">
+                    <span class="acc-summary-value" data-i18n="accessibility_page.summary_response_num">&lt; 48 saat</span>
+                    <span class="acc-summary-label" data-i18n="accessibility_page.summary_response_text">Erişilebilirlik Yanıt Hedefi</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Interactive Accessibility Reading Controls -->
+        <section class="acc-toolbar" aria-labelledby="toolbar-heading">
+            <div class="acc-toolbar-title" id="toolbar-heading">
+                <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                <span data-i18n="accessibility_page.toolbar_label">Okuma ve Erişilebilirlik Kontrolleri</span>
+            </div>
+            <div class="acc-toolbar-controls">
+                <div class="acc-control-group" role="group" aria-labelledby="text-size-label">
+                    <span class="acc-control-label" id="text-size-label" data-i18n="accessibility_page.toolbar_text_size">Metin Boyutu</span>
+                    <button type="button" class="acc-ctrl-btn" data-acc-scale="1" aria-pressed="true">100%</button>
+                    <button type="button" class="acc-ctrl-btn" data-acc-scale="1.25" aria-pressed="false">125%</button>
+                    <button type="button" class="acc-ctrl-btn" data-acc-scale="1.5" aria-pressed="false">150%</button>
+                    <button type="button" class="acc-ctrl-btn" data-acc-scale="2" aria-pressed="false">200%</button>
+                </div>
+
+                <button type="button" class="acc-ctrl-btn acc-toggle-pill" id="acc-contrast-toggle" aria-pressed="false">
+                    <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+                    <span data-i18n="accessibility_page.toolbar_high_contrast">Yüksek Kontrast</span>
+                </button>
+
+                <button type="button" class="acc-ctrl-btn acc-toggle-pill" id="acc-motion-toggle" aria-pressed="false">
+                    <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i>
+                    <span data-i18n="accessibility_page.toolbar_reduce_motion">Hareketi Azalt</span>
+                </button>
+
+                <button type="button" class="acc-ctrl-btn acc-reset-btn" id="acc-reset-btn">
+                    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                    <span data-i18n="accessibility_page.toolbar_reset">Sıfırla</span>
+                </button>
+            </div>
+            <div id="acc-live-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+        </section>
+
+        <!-- Quick Navigation -->
+        <nav class="acc-toc" aria-labelledby="toc-heading">
+            <div class="acc-toc-title" id="toc-heading">
+                <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                <span data-i18n="accessibility_page.toc_title">Hızlı Gezinme</span>
+            </div>
+            <div class="acc-toc-links">
+                <a href="#matrix" data-i18n="accessibility_page.toc_matrix">Platform Erişilebilirlik Matrisi</a>
+                <a href="#inapp" data-i18n="accessibility_page.toc_inapp">Uygulama İçi Erişilebilirlik Merkezi</a>
+                <a href="#adaptive" data-i18n="accessibility_page.toc_adaptive">Uyarlanabilir Ekranlar &amp; Katlanabilir Desteği</a>
+                <a href="#guide" data-i18n="accessibility_page.toc_guide">His, iOS &amp; Android İçinde Nasıl Açılır?</a>
+                <a href="#limitations" data-i18n="accessibility_page.toc_limits">Bilinen Sınırlar &amp; Şeffaflık Taahhüdümüz</a>
+                <a href="#feedback" data-i18n="accessibility_page.toc_contact">Erişilebilirlik Geri Bildirimi &amp; İletişim</a>
+            </div>
+        </nav>
+
+        <!-- 1. App Store Accessibility Matrix -->
+        <section class="acc-section" id="matrix" aria-labelledby="matrix-heading">
+            <div class="acc-section-header">
+                <h2 id="matrix-heading">
+                    <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                    <span data-i18n="accessibility_page.matrix_title">App Store Erişilebilirlik Destek Matrisi</span>
+                </h2>
+                <p class="acc-section-lead" data-i18n="accessibility_page.matrix_subtitle"></p>
+            </div>
+
+            <div class="acc-grid">
+                <article class="acc-card">
+                    <div class="acc-card-top">
+                        <div class="acc-icon-box" aria-hidden="true"><i class="fa-solid fa-moon"></i></div>
+                        <span class="acc-status supported">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span data-i18n="accessibility_page.status_supported">Destekleniyor • iOS &amp; Android</span>
+                        </span>
+                    </div>
+                    <h3 data-i18n="accessibility_page.cards.dark_title">Karanlık Arayüz</h3>
+                    <p data-i18n="accessibility_page.cards.dark_desc"></p>
+                </article>
+
+                <article class="acc-card">
+                    <div class="acc-card-top">
+                        <div class="acc-icon-box" aria-hidden="true"><i class="fa-solid fa-feather-pointed"></i></div>
+                        <span class="acc-status supported">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span data-i18n="accessibility_page.status_supported">Destekleniyor • iOS &amp; Android</span>
+                        </span>
+                    </div>
+                    <h3 data-i18n="accessibility_page.cards.motion_title">Azaltılmış Hareket (Sakin Mod)</h3>
+                    <p data-i18n="accessibility_page.cards.motion_desc"></p>
+                </article>
+
+                <article class="acc-card">
+                    <div class="acc-card-top">
+                        <div class="acc-icon-box" aria-hidden="true"><i class="fa-solid fa-circle-half-stroke"></i></div>
+                        <span class="acc-status supported">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span data-i18n="accessibility_page.status_supported">Destekleniyor • iOS &amp; Android</span>
+                        </span>
+                    </div>
+                    <h3 data-i18n="accessibility_page.cards.contrast_title">Yeterli Kontrast &amp; Saydamlığı Azalt</h3>
+                    <p data-i18n="accessibility_page.cards.contrast_desc"></p>
+                </article>
+
+                <article class="acc-card">
+                    <div class="acc-card-top">
+                        <div class="acc-icon-box" aria-hidden="true"><i class="fa-solid fa-shapes"></i></div>
+                        <span class="acc-status supported">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span data-i18n="accessibility_page.status_supported">Destekleniyor • iOS &amp; Android</span>
+                        </span>
+                    </div>
+                    <h3 data-i18n="accessibility_page.cards.color_title">Sadece Renk Olmadan Ayırt Et</h3>
+                    <p data-i18n="accessibility_page.cards.color_desc"></p>
+                </article>
+
+                <article class="acc-card">
+                    <div class="acc-card-top">
+                        <div class="acc-icon-box" aria-hidden="true"><i class="fa-solid fa-audio-description"></i></div>
+                        <span class="acc-status supported">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span data-i18n="accessibility_page.status_supported">Destekleniyor • iOS &amp; Android</span>
+                        </span>
+                    </div>
+                    <h3 data-i18n="accessibility_page.cards.voiceover_title">VoiceOver / TalkBack &amp; Haptik Rehberlik</h3>
+                    <p data-i18n="accessibility_page.cards.voiceover_desc"></p>
+                </article>
+
+                <article class="acc-card">
+                    <div class="acc-card-top">
+                        <div class="acc-icon-box" aria-hidden="true"><i class="fa-solid fa-text-height"></i></div>
+                        <span class="acc-status supported">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span data-i18n="accessibility_page.status_supported">Destekleniyor • iOS &amp; Android</span>
+                        </span>
+                    </div>
+                    <h3 data-i18n="accessibility_page.cards.text_title">Daha Büyük Metin (Dynamic Type &amp; Android Yazı Boyutu)</h3>
+                    <p data-i18n="accessibility_page.cards.text_desc"></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 2. In-App Accessibility Center (Profile -> Settings -> Accessibility) -->
+        <section class="acc-section" id="inapp" aria-labelledby="inapp-heading">
+            <div class="acc-section-header">
+                <h2 id="inapp-heading">
+                    <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                    <span data-i18n="accessibility_page.inapp_title">Uygulama İçi Erişilebilirlik Merkezi (Profil → Ayarlar → Erişilebilirlik)</span>
+                </h2>
+                <p class="acc-section-lead" data-i18n="accessibility_page.inapp_desc"></p>
+            </div>
+            <div class="acc-inapp-grid">
+                <article class="acc-inapp-card">
+                    <div class="acc-icon-box" aria-hidden="true"><i class="fa-solid fa-gauge-high"></i></div>
+                    <p data-i18n="accessibility_page.inapp_items.0"></p>
+                </article>
+                <article class="acc-inapp-card">
+                    <div class="acc-icon-box" aria-hidden="true"><i class="fa-solid fa-toggle-on"></i></div>
+                    <p data-i18n="accessibility_page.inapp_items.1"></p>
+                </article>
+                <article class="acc-inapp-card">
+                    <div class="acc-icon-box" aria-hidden="true"><i class="fa-solid fa-rotate"></i></div>
+                    <p data-i18n="accessibility_page.inapp_items.2"></p>
+                </article>
+                <article class="acc-inapp-card">
+                    <div class="acc-icon-box" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                    <p data-i18n="accessibility_page.inapp_items.3"></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. Adaptive Screens -->
+        <section class="acc-section" id="adaptive" aria-labelledby="adaptive-heading">
+            <div class="acc-section-header">
+                <h2 id="adaptive-heading">
+                    <i class="fa-solid fa-tablet-screen-button" aria-hidden="true"></i>
+                    <span data-i18n="accessibility_page.adaptive_title">Uyarlanabilir Ekranlar: iPad, Android Tablet &amp; Katlanabilir Telefonlar</span>
+                </h2>
+                <p class="acc-section-lead" data-i18n="accessibility_page.adaptive_desc"></p>
+            </div>
+            <div class="acc-adaptive-grid">
+                <article class="acc-feature-card">
+                    <div class="acc-icon-box" aria-hidden="true"><i class="fa-solid fa-tablet-screen-button"></i></div>
+                    <p data-i18n="accessibility_page.adaptive_items.0"></p>
+                </article>
+                <article class="acc-feature-card">
+                    <div class="acc-icon-box" aria-hidden="true"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    <p data-i18n="accessibility_page.adaptive_items.1"></p>
+                </article>
+                <article class="acc-feature-card">
+                    <div class="acc-icon-box" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></div>
+                    <p data-i18n="accessibility_page.adaptive_items.2"></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. How to Enable -->
+        <section class="acc-section" id="guide" aria-labelledby="guide-heading">
+            <div class="acc-section-header">
+                <h2 id="guide-heading">
+                    <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                    <span data-i18n="accessibility_page.guide_title">His, iOS ve Android İçinde Nasıl Açılır?</span>
+                </h2>
+            </div>
+            <ol class="acc-steps-list">
+                <li class="acc-step-card">
+                    <span class="acc-step-num" aria-hidden="true">01</span>
+                    <p class="acc-step-text" data-i18n="accessibility_page.guide_steps.0"></p>
+                </li>
+                <li class="acc-step-card">
+                    <span class="acc-step-num" aria-hidden="true">02</span>
+                    <p class="acc-step-text" data-i18n="accessibility_page.guide_steps.1"></p>
+                </li>
+                <li class="acc-step-card">
+                    <span class="acc-step-num" aria-hidden="true">03</span>
+                    <p class="acc-step-text" data-i18n="accessibility_page.guide_steps.2"></p>
+                </li>
+                <li class="acc-step-card">
+                    <span class="acc-step-num" aria-hidden="true">04</span>
+                    <p class="acc-step-text" data-i18n="accessibility_page.guide_steps.3"></p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- 4. Known Limitations -->
+        <section class="acc-section" id="limitations" aria-labelledby="limits-heading">
+            <div class="acc-section-header">
+                <h2 id="limits-heading">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <span data-i18n="accessibility_page.limits_title">Bilinen Sınırlar &amp; Şeffaflık Taahhüdümüz</span>
+                </h2>
+                <p class="acc-section-lead" data-i18n="accessibility_page.limits_desc"></p>
+            </div>
+            <div class="acc-limits-grid">
+                <article class="acc-limit-card">
+                    <i class="fa-solid fa-closed-captioning acc-limit-icon" aria-hidden="true"></i>
+                    <p data-i18n="accessibility_page.limits_items.0"></p>
+                </article>
+                <article class="acc-limit-card">
+                    <i class="fa-solid fa-microphone-lines acc-limit-icon" aria-hidden="true"></i>
+                    <p data-i18n="accessibility_page.limits_items.1"></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5. Contact & Feedback -->
+        <section class="acc-section" id="feedback" aria-labelledby="contact-heading" style="margin-bottom: 1rem;">
+            <div class="acc-section-header">
+                <h2 id="contact-heading">
+                    <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+                    <span data-i18n="accessibility_page.contact_title">Erişilebilirlik Geri Bildirimi &amp; Destek</span>
+                </h2>
+            </div>
+            <div class="acc-contact-card">
+                <p data-i18n="accessibility_page.contact_desc"></p>
+                <div class="acc-contact-actions">
+                    <a href="mailto:his@hisvera.com?subject=His%20Accessibility%20Feedback" class="acc-cta-btn">
+                        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                        <span data-i18n="accessibility_page.contact_btn">Erişilebilirlik Ekibine E-posta Gönder (his@hisvera.com)</span>
+                    </a>
+                    <button type="button" class="acc-copy-btn" id="acc-copy-email-btn">
+                        <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                        <span id="acc-copy-email-label" data-i18n="accessibility_page.contact_copy_btn">E-postayı Kopyala</span>
+                    </button>
+                </div>
+                <div class="acc-contact-note" data-i18n="accessibility_page.contact_note"></div>
+            </div>
+        </section>
+
+        <div class="back-to-top-wrap">
+            <a href="#top" class="back-to-top">
+                <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+                <span data-i18n="nav.back_to_top">Sayfa Başına Dön</span>
+            </a>
+        </div>
+    </main>
+
+    <footer style="margin-top: 2rem; padding: 3rem 0; border-top: 1px solid var(--glass-border); text-align: center; background: rgba(15, 23, 42, 0.7);">
+        <div style="margin-bottom: 1.5rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
+            <a href="accessibility" style="color: #bae6fd; text-decoration: none; transition: color 0.3s;" data-i18n="footer.accessibility">Erişilebilirlik</a>
+            <span aria-hidden="true" style="color: rgba(255,255,255,0.1);">|</span>
+            <a href="gizlilik-politikasi" style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'" data-i18n="footer.privacy">Gizlilik Politikası</a>
+            <span aria-hidden="true" style="color: rgba(255,255,255,0.1);">|</span>
+            <a href="kullanim-sartlari" style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'" data-i18n="footer.terms">Kullanım Şartları</a>
+            <span aria-hidden="true" style="color: rgba(255,255,255,0.1);">|</span>
+            <a href="hesap-silme" style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'" data-i18n="footer.delete_account">Hesap Silme</a>
+        </div>
+        <p style="color: var(--text-muted);" data-i18n="footer.copyright">&copy; 2026 HisVera. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+        (function () {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const qLang = (params.get('lang') || '').toLowerCase();
+                if (qLang === 'tr' || qLang === 'en') {
+                    localStorage.setItem('site_lang', qLang);
+                    localStorage.setItem('his_lang_manual', '1');
+                } else if (localStorage.getItem('his_lang_manual') !== '1') {
+                    const deviceLang = (
+                        (navigator.languages && navigator.languages[0]) ||
+                        navigator.language ||
+                        navigator.userLanguage ||
+                        ''
+                    ).toLowerCase();
+                    localStorage.setItem('site_lang', deviceLang.startsWith('tr') ? 'tr' : 'en');
+                }
+                const resolved = localStorage.getItem('site_lang') || 'en';
+                document.documentElement.lang = resolved;
+
+                document.addEventListener('i18n:updated', (e) => {
+                    const activeLang = (e.detail && e.detail.lang) || resolved;
+                    document.documentElement.lang = activeLang;
+                    document.title = activeLang === 'en'
+                        ? 'Accessibility | His & HisVera'
+                        : 'Erişilebilirlik | His & HisVera';
+                });
+
+                document.addEventListener('click', (e) => {
+                    const btn = e.target && e.target.closest ? e.target.closest('[data-lang-switch]') : null;
+                    if (btn) {
+                        localStorage.setItem('his_lang_manual', '1');
+                    }
+                }, true);
+            } catch (_) {}
+        })();
+
+        (function () {
+            const SCALE_KEY = 'his_acc_scale';
+            const CONTRAST_KEY = 'his_acc_contrast';
+            const MOTION_KEY = 'his_acc_motion';
+
+            const scaleBtns = document.querySelectorAll('[data-acc-scale]');
+            const contrastBtn = document.getElementById('acc-contrast-toggle');
+            const motionBtn = document.getElementById('acc-motion-toggle');
+            const resetBtn = document.getElementById('acc-reset-btn');
+            const liveStatus = document.getElementById('acc-live-status');
+            const copyBtn = document.getElementById('acc-copy-email-btn');
+            const copyLabel = document.getElementById('acc-copy-email-label');
+
+            function announce(trMsg, enMsg) {
+                if (!liveStatus) return;
+                const lang = (document.documentElement.lang || 'tr').toLowerCase();
+                liveStatus.textContent = lang.startsWith('en') ? enMsg : trMsg;
+            }
+
+            function applyScale(scaleStr, silent) {
+                const valid = ['1', '1.25', '1.5', '2'].includes(scaleStr) ? scaleStr : '1';
+                document.documentElement.style.setProperty('--acc-scale', valid);
+                document.body.classList.toggle('acc-scale-200', valid === '2');
+                scaleBtns.forEach((btn) => {
+                    btn.setAttribute('aria-pressed', String(btn.getAttribute('data-acc-scale') === valid));
+                });
+                try { localStorage.setItem(SCALE_KEY, valid); } catch (_) {}
+                if (!silent) {
+                    const pct = Math.round(parseFloat(valid) * 100) + '%';
+                    announce('Metin boyutu ' + pct + ' olarak ayarlandı.', 'Text size set to ' + pct + '.');
+                }
+            }
+
+            function applyContrast(enabled, silent) {
+                document.body.classList.toggle('acc-high-contrast', enabled);
+                if (contrastBtn) contrastBtn.setAttribute('aria-pressed', String(enabled));
+                try { localStorage.setItem(CONTRAST_KEY, enabled ? '1' : '0'); } catch (_) {}
+                if (!silent) {
+                    announce(
+                        enabled ? 'Yüksek kontrast açıldı.' : 'Yüksek kontrast kapatıldı.',
+                        enabled ? 'High contrast enabled.' : 'High contrast disabled.'
+                    );
+                }
+            }
+
+            function applyMotion(reduced, silent) {
+                document.body.classList.toggle('acc-reduced-motion', reduced);
+                if (motionBtn) motionBtn.setAttribute('aria-pressed', String(reduced));
+                try { localStorage.setItem(MOTION_KEY, reduced ? '1' : '0'); } catch (_) {}
+                if (!silent) {
+                    announce(
+                        reduced ? 'Azaltılmış hareket açıldı.' : 'Azaltılmış hareket kapatıldı.',
+                        reduced ? 'Reduced motion enabled.' : 'Reduced motion disabled.'
+                    );
+                }
+            }
+
+            // Initialize saved or OS-preferred settings
+            try {
+                const savedScale = localStorage.getItem(SCALE_KEY) || '1';
+                const savedContrast = localStorage.getItem(CONTRAST_KEY) === '1';
+                const savedMotionRaw = localStorage.getItem(MOTION_KEY);
+                const osReduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const initialMotion = savedMotionRaw !== null ? savedMotionRaw === '1' : Boolean(osReduceMotion);
+
+                applyScale(savedScale, true);
+                applyContrast(savedContrast, true);
+                applyMotion(initialMotion, true);
+            } catch (_) {}
+
+            scaleBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    applyScale(btn.getAttribute('data-acc-scale') || '1', false);
+                });
+            });
+
+            if (contrastBtn) {
+                contrastBtn.addEventListener('click', () => {
+                    const next = !document.body.classList.contains('acc-high-contrast');
+                    applyContrast(next, false);
+                });
+            }
+
+            if (motionBtn) {
+                motionBtn.addEventListener('click', () => {
+                    const next = !document.body.classList.contains('acc-reduced-motion');
+                    applyMotion(next, false);
+                });
+            }
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                    const osReduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    applyScale('1', true);
+                    applyContrast(false, true);
+                    applyMotion(Boolean(osReduceMotion), true);
+                    announce('Erişilebilirlik kontrolleri sıfırlandı.', 'Accessibility controls reset.');
+                });
+            }
+
+            if (copyBtn && copyLabel) {
+                let resetTimer = null;
+                copyBtn.addEventListener('click', async () => {
+                    const email = 'his@hisvera.com';
+                    try {
+                        if (navigator.clipboard && navigator.clipboard.writeText) {
+                            await navigator.clipboard.writeText(email);
+                        } else {
+                            const temp = document.createElement('textarea');
+                            temp.value = email;
+                            temp.setAttribute('readonly', '');
+                            temp.style.position = 'absolute';
+                            temp.style.left = '-9999px';
+                            document.body.appendChild(temp);
+                            temp.select();
+                            document.execCommand('copy');
+                            document.body.removeChild(temp);
+                        }
+                        const t = window.i18n && window.i18n.translations && window.i18n.translations.accessibility_page;
+                        const copiedText = (t && t.contact_copied) || 'Copied: his@hisvera.com';
+                        const defaultText = (t && t.contact_copy_btn) || 'Copy Email';
+                        copyLabel.textContent = copiedText;
+                        announce('E-posta adresi kopyalandı: his@hisvera.com', 'Email address copied: his@hisvera.com');
+                        clearTimeout(resetTimer);
+                        resetTimer = setTimeout(() => {
+                            const currentT = window.i18n && window.i18n.translations && window.i18n.translations.accessibility_page;
+                            copyLabel.textContent = (currentT && currentT.contact_copy_btn) || defaultText;
+                        }, 2400);
+                    } catch (_) {}
+                });
+            }
+        })();
+    </script>
+    <script src="i18n.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
