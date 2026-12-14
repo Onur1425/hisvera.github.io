@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onur Öztürk | Founder &amp; Indie Mobile Developer — HisVera</title>
+    <link rel="icon" type="image/jpeg" href="assets/images/HisVera.jpg">
+    <link rel="apple-touch-icon" href="assets/images/onur.jpg">
+    <meta name="description" content="Onur Öztürk — Founder &amp; Indie Mobile Developer @ HisVera Studio. Duygu Haritası His, şiir sığınağı Kuytu ve ChronoVera’nın geliştiricisi.">
+    <meta name="theme-color" content="#060811">
+    <link rel="canonical" href="https://hisvera.com/onur">
+    <link rel="alternate" hreflang="tr" href="https://hisvera.com/onur?lang=tr">
+    <link rel="alternate" hreflang="en" href="https://hisvera.com/onur?lang=en">
+    <link rel="alternate" hreflang="x-default" href="https://hisvera.com/onur">
+
+    <!-- Open Graph / Meta -->
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="HisVera">
+    <meta property="og:url" content="https://hisvera.com/onur">
+    <meta property="og:title" content="Onur Öztürk | Founder &amp; Indie Mobile Developer — HisVera">
+    <meta property="og:description" content="İnsan psikolojisini ve duygusal deneyimleri mobil dünyaya taşıyan bağımsız geliştirici. His, Kuytu &amp; ChronoVera.">
+    <meta property="og:image" content="https://hisvera.com/assets/images/onur.jpg">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Onur Öztürk | Founder &amp; Indie Mobile Developer — HisVera">
+    <meta name="twitter:description" content="İnsan psikolojisini ve duygusal deneyimleri mobil dünyaya taşıyan bağımsız geliştirici. His, Kuytu &amp; ChronoVera.">
+    <meta name="twitter:image" content="https://hisvera.com/assets/images/onur.jpg">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D0DRJXGNWT"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-D0DRJXGNWT');
+    </script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #060811;
+            --surface: rgba(16, 22, 38, 0.76);
+            --surface-hover: rgba(26, 36, 58, 0.9);
+            --border: rgba(255, 255, 255, 0.09);
+            --border-hover: rgba(167, 139, 250, 0.48);
+            --primary: #8b5cf6;
+            --primary-soft: #c4b5fd;
+            --primary-glow: rgba(139, 92, 246, 0.32);
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --accent-soft: #fde68a;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --radius-xl: 26px;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px 16px 64px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Glow Blobs */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse 65% 45% at 20% 8%, rgba(139, 92, 246, 0.2), transparent 62%),
+                radial-gradient(ellipse 55% 42% at 85% 22%, rgba(245, 158, 11, 0.14), transparent 60%),
+                radial-gradient(ellipse 60% 45% at 50% 90%, rgba(6, 182, 212, 0.12), transparent 62%),
+                linear-gradient(180deg, #05070f 0%, #090d1b 52%, #060913 100%);
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(95px);
+            opacity: 0.34;
+            animation: pulse-glow 11s ease-in-out infinite alternate;
+        }
+
+        .blob-1 {
+            width: 390px;
+            height: 390px;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+        }
+
+        .blob-2 {
+            width: 330px;
+            height: 330px;
+            bottom: 4%;
+            right: -70px;
+            background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+            animation-delay: -5s;
+        }
+
+        @keyframes pulse-glow {
+            0% { transform: scale(0.95) translate(0, 0); opacity: 0.28; }
+            100% { transform: scale(1.08) translate(16px, 12px); opacity: 0.42; }
+        }
+
+        /* Main Container */
+        .container {
+            width: 100%;
+            max-width: 520px;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Top Brand Bar */
+        .brand-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 2px;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 0.96rem;
+            letter-spacing: 0.3px;
+        }
+
+        .brand-badge img {
+            width: 28px;
+            height: 28px;
+            border-radius: 9px;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .top-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .lang-btn {
+            border: 0;
+            background: transparent;
+            color: var(--text-sub);
+            font-family: inherit;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: rgba(139, 92, 246, 0.28);
+            color: #fff;
+        }
+
+        .btn-my-qr {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.36);
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-soft);
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-my-qr:hover {
+            transform: translateY(-1px);
+            background: rgba(245, 158, 11, 0.24);
+        }
+
+        /* Profile Glass Card */
+        .profile-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 26px 22px 22px;
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            box-shadow: 0 24px 48px -15px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--accent), transparent);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 999px;
+            font-size: 0.73rem;
+            font-weight: 700;
+            color: #6ee7b7;
+            margin-bottom: 16px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #10b981;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
+        }
+
+        .avatar-wrap {
+            position: relative;
+            width: 98px;
+            height: 98px;
+            margin: 0 auto 14px;
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 28px;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+            background: #1e293b;
+        }
+
+        .avatar-badge {
+            position: absolute;
+            bottom: -4px;
+            right: -4px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            color: #fff;
+            border: 2px solid var(--bg);
+        }
+
+        .profile-name {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 2.35rem;
+            font-weight: 400;
+            letter-spacing: -0.015em;
+            line-height: 1.05;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, #ffffff 30%, #e9d5ff 75%, #fde68a 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .profile-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-soft);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .profile-bio {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            line-height: 1.58;
+            margin-bottom: 16px;
+            padding: 0 4px;
+        }
+
+        .profile-motto {
+            margin: 0 auto 18px;
+            padding: 10px 14px;
+            max-width: 340px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.13), rgba(245, 158, 11, 0.08));
+            border: 1px solid rgba(167, 139, 250, 0.28);
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-style: italic;
+            font-size: 1.06rem;
+            line-height: 1.38;
+            color: #f3e8ff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .meta-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .meta-pill {
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 0.72rem;
+            color: #cbd5e1;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Developer Story Card */
+        .story-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 20px 18px 18px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), var(--primary), transparent);
+        }
+
+        .story-p {
+            font-size: 0.85rem;
+            line-height: 1.66;
+            color: #cbd5e1;
+            margin-bottom: 11px;
+        }
+
+        .story-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin: 14px 0;
+        }
+
+        .story-stat-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 13px;
+            padding: 9px 6px;
+            text-align: center;
+        }
+
+        .story-stat-num {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 1.28rem;
+            color: var(--accent-soft);
+            line-height: 1.1;
+            margin-bottom: 2px;
+        }
+
+        .story-stat-lbl {
+            font-size: 0.68rem;
+            color: var(--text-sub);
+            font-weight: 600;
+        }
+
+        .story-timeline {
+            border-left: 1.5px solid rgba(167, 139, 250, 0.34);
+            padding-left: 15px;
+            margin: 14px 0 15px 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .story-ms {
+            position: relative;
+        }
+
+        .story-ms::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 4px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.7);
+        }
+
+        .story-ms-title {
+            font-size: 0.81rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 2px;
+        }
+
+        .story-ms-desc {
+            font-size: 0.76rem;
+            line-height: 1.48;
+            color: var(--text-sub);
+        }
+
+        .story-ms-gri {
+            display: block;
+            text-decoration: none;
+            border-radius: 12px;
+            padding: 9px 11px;
+            margin-left: -11px;
+            border: 1px dashed rgba(244, 63, 94, 0.34);
+            background: rgba(244, 63, 94, 0.055);
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .story-ms-gri:hover {
+            background: rgba(244, 63, 94, 0.11);
+            border-color: rgba(251, 113, 133, 0.55);
+            transform: translateX(2px);
+        }
+
+        .story-ms-gri::before {
+            left: -9px;
+            top: 14px;
+            background: #fb7185;
+            box-shadow: 0 0 12px rgba(244, 63, 94, 0.85);
+        }
+
+        .story-ms-gri .story-ms-title {
+            font-family: 'Space Grotesk', monospace;
+            color: #fda4af;
+            letter-spacing: 0.02em;
+        }
+
+        .story-ms-gri .story-ms-desc {
+            color: #cbd5e1;
+        }
+
+        .story-quote {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-style: italic;
+            font-size: 1.08rem;
+            line-height: 1.45;
+            color: #e9d5ff;
+            background: rgba(139, 92, 246, 0.09);
+            border: 1px solid rgba(167, 139, 250, 0.24);
+            border-radius: 14px;
+            padding: 12px 14px;
+            text-align: center;
+        }
+
+        /* Coffee / Networking Note */
+        .coffee-note {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(6, 182, 212, 0.08));
+            border: 1px dashed rgba(167, 139, 250, 0.35);
+            border-radius: var(--radius-lg);
+            padding: 15px 17px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            line-height: 1.54;
+        }
+
+        .coffee-note i {
+            font-size: 1.2rem;
+            color: var(--accent-soft);
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .coffee-note strong {
+            display: block;
+            color: #fff;
+            margin-bottom: 3px;
+            font-size: 0.86rem;
+        }
+
+        /* Action Buttons Grid */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-action {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 13px 14px;
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 700;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .btn-action:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary-linkedin {
+            grid-column: span 2;
+            background: linear-gradient(135deg, #0a66c2 0%, #004182 100%);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.22);
+            box-shadow: 0 8px 25px rgba(10, 102, 194, 0.38);
+        }
+
+        .btn-primary-linkedin:hover {
+            box-shadow: 0 12px 30px rgba(10, 102, 194, 0.56);
+            transform: translateY(-2px);
+        }
+
+        .btn-instagram-personal {
+            background: rgba(225, 48, 108, 0.14);
+            border-color: rgba(225, 48, 108, 0.35);
+            color: #f472b6;
+        }
+
+        .btn-instagram-personal:hover {
+            background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+            border-color: transparent;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .btn-studio-linkedin {
+            background: rgba(0, 119, 181, 0.15);
+            border-color: rgba(0, 119, 181, 0.35);
+            color: #60a5fa;
+        }
+
+        .btn-studio-linkedin:hover {
+            background: rgba(0, 119, 181, 0.25);
+            color: #fff;
+        }
+
+        .btn-instagram-studio {
+            background: rgba(139, 92, 246, 0.12);
+            border-color: rgba(139, 92, 246, 0.32);
+            color: #d8b4fe;
+        }
+
+        .btn-instagram-studio:hover {
+            background: rgba(139, 92, 246, 0.24);
+            color: #fff;
+        }
+
+        .btn-email {
+            background: rgba(6, 182, 212, 0.12);
+            border-color: rgba(6, 182, 212, 0.32);
+            color: #38bdf8;
+        }
+
+        .btn-email:hover {
+            background: rgba(6, 182, 212, 0.24);
+            color: #fff;
+        }
+
+        /* Compact Studio Channels Strip */
+        .channel-strip {
+            grid-column: span 2;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .channel-chip {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 10px 6px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 0.72rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .channel-chip:hover {
+            transform: translateY(-2px);
+            border-color: rgba(245, 158, 11, 0.45);
+            background: rgba(245, 158, 11, 0.12);
+            color: #fff;
+        }
+
+        /* Section Heading */
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 8px;
+            padding: 0 4px;
+        }
+
+        .section-title h3 {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title span {
+            font-size: 0.72rem;
+            color: var(--text-sub);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Project Cards */
+        .project-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .card-project {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(15px);
+        }
+
+        .card-project:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-hover);
+            background: var(--surface-hover);
+            box-shadow: 0 12px 24px -10px rgba(139, 92, 246, 0.25);
+        }
+
+        .project-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            flex-shrink: 0;
+            background: #141928;
+        }
+
+        .project-icon-badge {
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: rgba(148, 163, 184, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #cbd5e1;
+            font-size: 1.25rem;
+        }
+
+        .project-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .project-head {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 4px;
+        }
+
+        .project-title {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .project-tag {
+            font-size: 0.64rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(139, 92, 246, 0.16);
+            color: var(--primary-soft);
+            border: 1px solid rgba(167, 139, 250, 0.32);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .project-tag.amber {
+            background: rgba(245, 158, 11, 0.14);
+            color: var(--accent-soft);
+            border-color: rgba(245, 158, 11, 0.34);
+        }
+
+        .project-tag.emerald {
+            background: rgba(16, 185, 129, 0.14);
+            color: #6ee7b7;
+            border-color: rgba(16, 185, 129, 0.34);
+        }
+
+        .project-desc {
+            font-size: 0.79rem;
+            color: var(--text-sub);
+            line-height: 1.45;
+        }
+
+        .project-store-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .store-badge-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 9px;
+            border-radius: 8px;
+            font-size: 0.69rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .store-badge-btn.playstore:hover {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: rgba(16, 185, 129, 0.45);
+            color: #34d399;
+        }
+
+        .store-badge-btn.appstore {
+            background: rgba(56, 189, 248, 0.1);
+            border-color: rgba(56, 189, 248, 0.3);
+            color: #38bdf8;
+        }
+
+        .store-badge-btn.appstore:hover {
+            background: rgba(56, 189, 248, 0.2);
+            color: #7dd3fc;
+        }
+
+        .store-badge-btn.disabled {
+            opacity: 0.55;
+            cursor: default;
+        }
+
+        .btn-card-qr {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #cbd5e1;
+            border-radius: 10px;
+            padding: 7px 10px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .btn-card-qr:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: transparent;
+            color: #fff;
+        }
+
+        .project-arrow {
+            color: var(--text-sub);
+            font-size: 0.88rem;
+            transition: transform 0.2s;
+        }
+
+        .card-project:hover .project-arrow {
+            color: var(--primary-soft);
+            transform: translateX(3px);
+        }
+
+        /* Tech Stack */
+        .tech-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 15px;
+            backdrop-filter: blur(15px);
+        }
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .tech-item {
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 0.73rem;
+            color: #cbd5e1;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Footer */
+        .footer-bar {
+            text-align: center;
+            padding: 14px 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .copyright {
+            font-size: 0.76rem;
+            color: #64748b;
+        }
+
+        .copyright a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* QR Modal */
+        .qr-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .qr-modal.active {
+            display: flex;
+        }
+
+        .qr-card {
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 28px 22px 24px;
+            max-width: 380px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 30px var(--primary-glow);
+        }
+
+        .qr-close-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #fff;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-app-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            margin-bottom: 8px;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .qr-card h3 {
+            font-size: 1.25rem;
+            color: #fff;
+            margin-bottom: 4px;
+            font-weight: 800;
+        }
+
+        .qr-card p {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            line-height: 1.48;
+            margin-bottom: 14px;
+        }
+
+        .qr-platform-switch {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            padding: 4px;
+            margin-bottom: 14px;
+            gap: 4px;
+        }
+
+        .qr-switch-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-sub);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 6px 13px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: inherit;
+        }
+
+        .qr-switch-btn.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+        }
+
+        .badge-mini-soon, .badge-store-soon {
+            font-size: 0.62rem;
+            background: rgba(168, 85, 247, 0.25);
+            color: #d8b4fe;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            padding: 2px 6px;
+            border-radius: 999px;
+        }
+
+        .qr-image-frame {
+            background: #ffffff;
+            padding: 10px;
+            border-radius: 18px;
+            display: inline-block;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            margin-bottom: 14px;
+        }
+
+        .qr-image-frame img {
+            width: 170px;
+            height: 170px;
+            display: block;
+        }
+
+        .qr-store-links-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .qr-store-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 0;
+            font-family: inherit;
+        }
+
+        .qr-store-btn.playstore {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #fff;
+        }
+
+        .qr-store-btn.appstore {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #e2e8f0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ambient-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <!-- Top Bar -->
+        <div class="brand-bar">
+            <a href="/" class="brand-badge" title="HisVera">
+                <img src="assets/images/HisVera.jpg" alt="HisVera Logo">
+                <span>HisVera</span>
+            </a>
+            <div class="top-controls">
+                <div class="lang-pill" role="group" aria-label="Language">
+                    <button type="button" class="lang-btn active" data-onur-lang="tr">TR</button>
+                    <button type="button" class="lang-btn" data-onur-lang="en">EN</button>
+                </div>
+                <button type="button" class="btn-my-qr btn-qr-trigger" data-app="onur">
+                    <i class="fa-solid fa-qrcode"></i>
+                    <span id="txtBtnMyQr">Kartvizit QR</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Profile Glass Card -->
+        <div class="profile-card">
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                <span id="txtStatusBadge">İş Birliği &amp; Sohbete Açık</span>
+            </div>
+
+            <div class="avatar-wrap">
+                <img src="assets/images/onur.jpg" alt="Onur Öztürk" class="avatar-img">
+                <div class="avatar-badge" title="Indie Maker">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+            </div>
+
+            <h1 class="profile-name">Onur Öztürk</h1>
+            <p class="profile-title">
+                <span id="txtRoleTitle">Founder &amp; Indie Mobile Developer</span>
+                <i class="fa-solid fa-bolt" style="color: var(--accent); font-size: 0.82rem;"></i>
+            </p>
+            <p class="profile-bio" id="txtBio">
+                İnsan psikolojisi, duygusal derinlik ve dijital samimiyet üzerine mobil deneyimler geliştiren bağımsız geliştirici. His, Kuytu ve ChronoVera’nın kurucusu.
+            </p>
+
+            <div class="profile-motto">
+                <i class="fa-regular fa-compass" style="color: var(--accent-soft); font-size: 0.9rem; flex-shrink: 0;" aria-hidden="true"></i>
+                <span id="txtProfileMotto">“Arzı ölçmek kolay, zor olan ruhun haritası.”</span>
+            </div>
+
+            <div class="meta-tags">
+                <span class="meta-pill"><i class="fa-solid fa-location-dot" style="color: #f43f5e;"></i> Ankara, TR</span>
+                <span class="meta-pill"><i class="fa-solid fa-graduation-cap" style="color: #fbbf24;"></i> <span id="txtUni">Hacettepe Üniversitesi</span></span>
+                <span class="meta-pill"><i class="fa-solid fa-rocket" style="color: #c084fc;"></i> Indie Maker</span>
+                <span class="meta-pill"><i class="fa-brands fa-react" style="color: #38bdf8;"></i> React Native / Expo</span>
+                <span class="meta-pill"><i class="fa-brands fa-apple"></i> iOS &amp; Android</span>
+                <span class="meta-pill"><i class="fa-solid fa-universal-access" style="color: #34d399;"></i> <span id="txtA11yPill">Erişilebilirlik</span></span>
+            </div>
+        </div>
+
+        <!-- Developer Story -->
+        <div class="section-title" id="hikaye">
+            <h3><i class="fa-solid fa-feather-pointed" style="color: var(--accent-soft);"></i> <span id="txtStoryHeading">Geliştirici Hikayesi</span></h3>
+            <span id="txtStorySub">3+ Yıllık Emek</span>
+        </div>
+
+        <div class="story-card">
+            <p class="story-p" id="txtStoryP1">
+                HisVera, büyük reklam bütçeleriyle ya da kalabalık ekiplerle değil; gece geç saatlerde tek başına yazılan satırlarla ve tek bir inançla doğdu: teknoloji gürültü değil, insanın duygusunu, kelimelerini ve iç dünyasını yargılanmadan bırakabildiği samimi bir alan olabilir.
+            </p>
+            <p class="story-p" id="txtStoryP2">
+                Yaklaşık 3 yıl boyunca tasarımından arka plan altyapısına, hata ayıklamadan en küçük animasyona kadar her detayı gece gündüz tek başıma işledim. Özellikle iOS inceleme süreçlerinde defalarca red aldım ama her seferinde geri dönüp ürünü daha temiz ve sağlam hale getirdim. Böylece yalnızca <strong style="color:#f8fafc;">His</strong> değil; sunucusuz yerel gizlilik odaklı şiir sığınağı <strong style="color:#ddd6fe;">Kuytu</strong> ve zamanı felsefi bir atmosfere dönüştüren <strong style="color:#fde68a;">ChronoVera</strong> da aynı emeğin içinden doğdu.
+            </p>
+            <p class="story-p" id="txtStoryP3" style="margin-bottom: 0;">
+                Benim için “sadece çalışıyor olması” hiçbir zaman yetmedi. VoiceOver, %200+ metin ölçekleme ve Yüksek Kontrast gibi WCAG erişilebilirlik standartlarından iPad ve katlanabilir ekran uyumuna kadar her detayı herkes için özenle tasarlıyorum. Henüz haritasını benim bile tam çözemediğim dördüncü bir kapıyı ise şimdilik arşivlerin gölgesinde bırakıyorum.
+            </p>
+
+            <div class="story-stats">
+                <div class="story-stat-box">
+                    <div class="story-stat-num" id="txtStat1Num">3+ Yıl</div>
+                    <div class="story-stat-lbl" id="txtStat1Lbl">Bağımsız Emek</div>
+                </div>
+                <div class="story-stat-box">
+                    <div class="story-stat-num" id="txtStat2Num">iOS &amp; Android</div>
+                    <div class="story-stat-lbl" id="txtStat2Lbl">Çift Platform</div>
+                </div>
+                <div class="story-stat-box">
+                    <div class="story-stat-num" id="txtStat3Num">4 Dünya · WCAG</div>
+                    <div class="story-stat-lbl" id="txtStat3Lbl">Herkes İçin</div>
+                </div>
+            </div>
+
+            <div class="story-timeline">
+                <div class="story-ms">
+                    <div class="story-ms-title" id="txtMs1Title">Yolculuğun Başlangıcı · His</div>
+                    <div class="story-ms-desc" id="txtMs1Desc">Fikrin doğuşu, ilk satırlar ve insan psikolojisi odaklı duygu haritası temeli.</div>
+                </div>
+                <div class="story-ms">
+                    <div class="story-ms-title" id="txtMs2Title">14 Nisan · Google Play &amp; Android</div>
+                    <div class="story-ms-desc" id="txtMs2Desc">His’in Android’de ilk çıkışı ve ardından sunucusuz gizlilik odaklı Kuytu temelleri.</div>
+                </div>
+                <div class="story-ms">
+                    <div class="story-ms-title" id="txtMs3Title">1 Kasım · App Store &amp; Çoklu Evren</div>
+                    <div class="story-ms-desc" id="txtMs3Desc">Zorlu inceleme ve red süreçlerini sabırla aşarak His’in iOS’a çıkışı, Kuytu ve ChronoVera beta adımları.</div>
+                </div>
+                <div class="story-ms">
+                    <div class="story-ms-title" id="txtMs4Title">Bugün · v2.6 &amp; Kapsayıcı Tasarım</div>
+                    <div class="story-ms-desc" id="txtMs4Desc">His v2.6’da tam erişilebilirlik ve tablet/katlanabilir ekran uyumu; Kuytu iOS incelemesi ve ChronoVera kapalı betası.</div>
+                </div>
+                <a href="proje-gri" class="story-ms story-ms-gri">
+                    <div class="story-ms-title" id="txtMs5Title">?? · [Kayıt Kesildi // Proje: Gri]</div>
+                    <div class="story-ms-desc" id="txtMs5Desc">Arşivde tarih damgası her baktığımda değişen bir taslak. Kimisi hafızanın kör noktasında saklandığını söyler — açmaya cesaretin varsa dokun.</div>
+                </a>
+            </div>
+
+            <div class="story-quote" id="txtStoryQuote">
+                “Tek bir satırı bile yalnızca çalışsın diye değil; birinin sessiz bir gecesinde nefes alabildiği, yazabildiği ya da zamanı sorgulayabildiği samimi bir dünya olsun diye yazdım.”
+            </div>
+        </div>
+
+        <!-- Coffee / Networking Note -->
+        <div class="coffee-note">
+            <i class="fa-solid fa-mug-hot"></i>
+            <div>
+                <strong id="txtCoffeeTitle">Bir kahve sohbeti ya da ortak fikir mi? ☕</strong>
+                <span id="txtCoffeeDesc">Mobil uygulama geliştirme, bağımsız stüdyo yolculuğu, yapay zekâ veya ürün iş birlikleri üzerine konuşmak için LinkedIn, Instagram ya da hello@hisvera.com üzerinden her zaman yazabilirsin.</span>
+            </div>
+        </div>
+
+        <!-- Social & Contact Actions -->
+        <div class="actions-grid">
+            <a href="https://www.linkedin.com/in/onur-ozturk-hisvera" target="_blank" class="btn-action btn-primary-linkedin">
+                <i class="fa-brands fa-linkedin" style="font-size: 1.22rem;"></i>
+                <span id="txtLinkedinBtn">LinkedIn’de Bağlantı Kur</span>
+            </a>
+
+            <a href="https://www.instagram.com/onurozturk0614" target="_blank" class="btn-action btn-instagram-personal">
+                <i class="fa-brands fa-instagram" style="font-size: 1.12rem;"></i>
+                <span>@onurozturk0614</span>
+            </a>
+
+            <a href="https://www.linkedin.com/company/hisvera-studio" target="_blank" class="btn-action btn-studio-linkedin">
+                <i class="fa-brands fa-linkedin" style="font-size: 1rem;"></i>
+                <span>HisVera Studio</span>
+            </a>
+
+            <a href="https://www.instagram.com/hisvera.studio" target="_blank" class="btn-action btn-instagram-studio">
+                <i class="fa-brands fa-instagram" style="font-size: 1.08rem;"></i>
+                <span>@hisvera.studio</span>
+            </a>
+
+            <a href="mailto:hello@hisvera.com" class="btn-action btn-email">
+                <i class="fa-regular fa-envelope" style="font-size: 1rem;"></i>
+                <span>hello@hisvera.com</span>
+            </a>
+
+            <!-- Studio Channels Strip -->
+            <div class="channel-strip">
+                <a href="https://www.youtube.com/@hisvera" target="_blank" class="channel-chip">
+                    <i class="fa-brands fa-youtube" style="color:#ef4444; font-size:1rem;"></i>
+                    <span>YouTube</span>
+                </a>
+                <a href="https://www.tiktok.com/@hisvera.studio" target="_blank" class="channel-chip">
+                    <i class="fa-brands fa-tiktok" style="font-size:0.95rem;"></i>
+                    <span>TikTok</span>
+                </a>
+                <a href="https://www.reddit.com/user/HisVera" target="_blank" class="channel-chip">
+                    <i class="fa-brands fa-reddit-alien" style="color:#ff4500; font-size:0.98rem;"></i>
+                    <span>Reddit</span>
+                </a>
+                <a href="/" class="channel-chip">
+                    <i class="fa-solid fa-globe" style="color:#38bdf8; font-size:0.95rem;"></i>
+                    <span>hisvera.com</span>
+                </a>
+                <a href="gunun-hissi" class="channel-chip">
+                    <i class="fa-solid fa-wand-magic-sparkles" style="color:#fde68a; font-size:0.95rem;"></i>
+                    <span id="txtMoodCardChip">His Kartı</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Complete 4-Project Showcase -->
+        <div class="section-title">
+            <h3><i class="fa-solid fa-layer-group" style="color: var(--primary-soft);"></i> <span id="txtAppsHeading">HisVera Yapımları</span></h3>
+            <span id="txtAppsCount">04 Proje</span>
+        </div>
+
+        <div class="project-cards">
+            <!-- 1. His -->
+            <div class="card-project">
+                <div style="display: flex; align-items: flex-start; gap: 13px; flex: 1; min-width: 0;">
+                    <a href="his-noktasi" style="flex-shrink: 0;">
+                        <img src="assets/images/his-noktas%C4%B1-logo.png" alt="His" class="project-icon">
+                    </a>
+                    <div class="project-info">
+                        <div class="project-head">
+                            <a href="his-noktasi" style="text-decoration: none; color: inherit;">
+                                <span class="project-title">His</span>
+                            </a>
+                            <span class="project-tag emerald" id="txtHisTag">v2.6 · iOS &amp; Android</span>
+                        </div>
+                        <div class="project-desc" id="txtHisDesc">Duygu Haritası, özel ruh halleri, AI Duygu Aynası, Fener Yolu ve erişilebilirlik odaklı deneyim.</div>
+                        <div class="project-store-actions">
+                            <a href="https://apps.apple.com/app/id6800705124" target="_blank" class="store-badge-btn appstore">
+                                <i class="fa-brands fa-apple"></i> App Store
+                            </a>
+                            <a href="https://play.google.com/store/apps/details?id=com.hisvera.hisnoktasi.app" target="_blank" class="store-badge-btn playstore">
+                                <i class="fa-brands fa-google-play"></i> Google Play
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 7px; flex-shrink: 0;">
+                    <button type="button" class="btn-card-qr btn-qr-trigger" data-app="his" title="QR">
+                        <i class="fa-solid fa-qrcode"></i><span>QR</span>
+                    </button>
+                    <a href="his-noktasi" style="color: var(--text-sub); text-decoration: none; padding: 4px;">
+                        <i class="fa-solid fa-chevron-right project-arrow"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2. Kuytu -->
+            <div class="card-project">
+                <div style="display: flex; align-items: flex-start; gap: 13px; flex: 1; min-width: 0;">
+                    <a href="kuytu" style="flex-shrink: 0;">
+                        <img src="assets/images/kuytu%20logo.png" alt="Kuytu" class="project-icon">
+                    </a>
+                    <div class="project-info">
+                        <div class="project-head">
+                            <a href="kuytu" style="text-decoration: none; color: inherit;">
+                                <span class="project-title">Kuytu</span>
+                            </a>
+                            <span class="project-tag" id="txtKuytuTag">Android · iOS Yakında</span>
+                        </div>
+                        <div class="project-desc" id="txtKuytuDesc">Yapay zekâ şiir motoru, sesli fısıltılar ve sunucusuz yerel gizlilik.</div>
+                        <div class="project-store-actions">
+                            <a href="https://play.google.com/store/apps/details?id=com.hisvera.kuytu.app" target="_blank" class="store-badge-btn playstore">
+                                <i class="fa-brands fa-google-play"></i> Google Play
+                            </a>
+                            <span class="store-badge-btn disabled">
+                                <i class="fa-brands fa-apple"></i> <span id="txtIosSoon">iOS Yakında</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 7px; flex-shrink: 0;">
+                    <button type="button" class="btn-card-qr btn-qr-trigger" data-app="kuytu" title="QR">
+                        <i class="fa-solid fa-qrcode"></i><span>QR</span>
+                    </button>
+                    <a href="kuytu" style="color: var(--text-sub); text-decoration: none; padding: 4px;">
+                        <i class="fa-solid fa-chevron-right project-arrow"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. ChronoVera -->
+            <a href="chronovera" class="card-project">
+                <div style="display: flex; align-items: center; gap: 13px; flex: 1; min-width: 0;">
+                    <img src="assets/images/chronovera_logo.png" alt="ChronoVera" class="project-icon">
+                    <div class="project-info">
+                        <div class="project-head">
+                            <span class="project-title">ChronoVera</span>
+                            <span class="project-tag amber" id="txtChronoTag">Kapalı Beta</span>
+                        </div>
+                        <div class="project-desc" id="txtChronoDesc">Zamanın Hakikati — felsefi ve atmosferik zaman rezonansı deneyimi.</div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right project-arrow"></i>
+            </a>
+
+            <!-- 4. Proje: Gri -->
+            <a href="proje-gri" class="card-project">
+                <div style="display: flex; align-items: center; gap: 13px; flex: 1; min-width: 0;">
+                    <div class="project-icon-badge"><i class="fa-solid fa-eye"></i></div>
+                    <div class="project-info">
+                        <div class="project-head">
+                            <span class="project-title" id="txtGriTitle">Proje: Gri</span>
+                            <span class="project-tag" id="txtGriTag">Sinyal // Gri</span>
+                        </div>
+                        <div class="project-desc" id="txtGriDesc">Tam olarak ne olduğundan biz de emin değiliz… Ama daha önce burada olmuş olabilirsin.</div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right project-arrow"></i>
+            </a>
+        </div>
+
+        <!-- Tech Stack -->
+        <div class="section-title">
+            <h3><i class="fa-solid fa-laptop-code" style="color: var(--secondary);"></i> <span id="txtTechHeading">Teknoloji Yığını</span></h3>
+            <span>Tech Stack</span>
+        </div>
+
+        <div class="tech-card">
+            <div class="tech-list">
+                <span class="tech-item"><i class="fa-brands fa-react" style="color: #38bdf8;"></i> React Native</span>
+                <span class="tech-item"><i class="fa-solid fa-mobile-screen" style="color: #c084fc;"></i> Expo SDK</span>
+                <span class="tech-item"><i class="fa-brands fa-js" style="color: #38bdf8;"></i> TypeScript</span>
+                <span class="tech-item"><i class="fa-solid fa-database" style="color: #34d399;"></i> Supabase (PostgreSQL)</span>
+                <span class="tech-item"><i class="fa-solid fa-universal-access" style="color: #fde68a;"></i> iOS &amp; Android A11y</span>
+                <span class="tech-item"><i class="fa-brands fa-node-js" style="color: #4ade80;"></i> Node.js</span>
+                <span class="tech-item"><i class="fa-solid fa-wand-magic-sparkles" style="color: #c4b5fd;"></i> Gemini AI</span>
+                <span class="tech-item"><i class="fa-solid fa-palette" style="color: #f472b6;"></i> Mobile UI/UX</span>
+                <span class="tech-item"><i class="fa-solid fa-shield-halved" style="color: #a855f7;"></i> App Security</span>
+                <span class="tech-item"><i class="fa-solid fa-fire" style="color: #fb923c;"></i> Indie Hacking</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-bar">
+            <div class="copyright">
+                &copy; 2026 <a href="/">HisVera</a> &bull; Onur Öztürk
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Modal (Supports His, Kuytu & Onur Card QR) -->
+    <div id="qrModal" class="qr-modal">
+        <div class="qr-card">
+            <button class="qr-close-btn" id="qrCloseBtn" aria-label="Kapat">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="qrAppLogo" class="qr-app-logo" src="assets/images/his-noktas%C4%B1-logo.png" alt="Logo">
+            <h3 id="qrAppTitle">His</h3>
+            <p id="qrSubtitle">Telefonunuzun kamerasını ekrana tutarak uygulamayı hemen indirebilirsiniz.</p>
+
+            <div class="qr-platform-switch" id="qrPlatformSwitch">
+                <button type="button" class="qr-switch-btn active" id="qrTabPlay" data-platform="playstore">
+                    <i class="fa-brands fa-google-play"></i>
+                    <span>Google Play</span>
+                </button>
+                <button type="button" class="qr-switch-btn" id="qrTabApple" data-platform="appstore">
+                    <i class="fa-brands fa-apple"></i>
+                    <span>App Store</span>
+                    <span class="badge-mini-soon" id="qrMiniSoon">Yakında</span>
+                </button>
+            </div>
+
+            <div class="qr-image-frame">
+                <img id="qrCodeImage" src="assets/images/qr_his.png" alt="QR Kod">
+            </div>
+
+            <div class="qr-store-links-row" id="qrStoreLinksRow">
+                <a id="qrDirectLink" href="https://play.google.com/store/apps/details?id=com.hisvera.hisnoktasi.app" target="_blank" class="qr-store-btn playstore">
+                    <i class="fa-brands fa-google-play"></i>
+                    <span id="qrPlayBtnText">Google Play</span>
+                </a>
+                <a id="qrAppleLink" href="https://apps.apple.com/app/id6800705124" target="_blank" class="qr-store-btn appstore">
+                    <i class="fa-brands fa-apple"></i>
+                    <span>App Store</span>
+                    <span class="badge-store-soon" id="qrStoreSoon">Yakında</span>
+                </a>
+            </div>
+
+            <button type="button" class="qr-store-btn playstore" id="qrCopyProfileBtn" style="display: none; width: 100%; justify-content: center;">
+                <i class="fa-regular fa-copy"></i>
+                <span id="qrCopyProfileText">Kartvizit Linkini Kopyala</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const I18N_ONUR = {
+                tr: {
+                    pageTitle: 'Onur Öztürk | Founder & Indie Mobile Developer — HisVera',
+                    btnMyQr: 'Kartvizit QR',
+                    statusBadge: 'İş Birliği & Sohbete Açık',
+                    bio: 'İnsan psikolojisi, duygusal derinlik ve dijital samimiyet üzerine mobil deneyimler geliştiren bağımsız geliştirici. His, Kuytu ve ChronoVera’nın kurucusu.',
+                    profileMotto: '“Arzı ölçmek kolay, zor olan ruhun haritası.”',
+                    uni: 'Hacettepe Üniversitesi',
+                    a11yPill: 'Erişilebilirlik',
+                    storyHeading: 'Geliştirici Hikayesi',
+                    storySub: '3+ Yıllık Emek',
+                    storyP1: 'HisVera, büyük reklam bütçeleriyle ya da kalabalık ekiplerle değil; gece geç saatlerde tek başına yazılan satırlarla ve tek bir inançla doğdu: teknoloji gürültü değil, insanın duygusunu, kelimelerini ve iç dünyasını yargılanmadan bırakabildiği samimi bir alan olabilir.',
+                    storyP2: 'Yaklaşık 3 yıl boyunca tasarımından arka plan altyapısına, hata ayıklamadan en küçük animasyona kadar her detayı gece gündüz tek başıma işledim. Özellikle iOS inceleme süreçlerinde defalarca red aldım ama her seferinde geri dönüp ürünü daha temiz ve sağlam hale getirdim. Böylece yalnızca His değil; sunucusuz yerel gizlilik odaklı şiir sığınağı Kuytu ve zamanı felsefi bir atmosfere dönüştüren ChronoVera da aynı emeğin içinden doğdu.',
+                    storyP3: 'Benim için “sadece çalışıyor olması” hiçbir zaman yetmedi. VoiceOver, %200+ metin ölçekleme ve Yüksek Kontrast gibi WCAG erişilebilirlik standartlarından iPad ve katlanabilir ekran uyumuna kadar her detayı herkes için özenle tasarlıyorum. Henüz haritasını benim bile tam çözemediğim dördüncü bir kapıyı ise şimdilik arşivlerin gölgesinde bırakıyorum.',
+                    stat1Num: '3+ Yıl',
+                    stat1Lbl: 'Bağımsız Emek',
+                    stat2Num: 'iOS & Android',
+                    stat2Lbl: 'Çift Platform',
+                    stat3Num: '4 Dünya · WCAG',
+                    stat3Lbl: 'Herkes İçin',
+                    ms1Title: 'Yolculuğun Başlangıcı · His',
+                    ms1Desc: 'Fikrin doğuşu, ilk satırlar ve insan psikolojisi odaklı duygu haritası temeli.',
+                    ms2Title: '14 Nisan · Google Play & Android',
+                    ms2Desc: 'His’in Android’de ilk çıkışı ve ardından sunucusuz gizlilik odaklı Kuytu temelleri.',
+                    ms3Title: '1 Kasım · App Store & Çoklu Evren',
+                    ms3Desc: 'Zorlu inceleme ve red süreçlerini sabırla aşarak His’in iOS’a çıkışı, Kuytu ve ChronoVera beta adımları.',
+                    ms4Title: 'Bugün · v2.6 & Kapsayıcı Tasarım',
+                    ms4Desc: 'His v2.6’da tam erişilebilirlik ve tablet/katlanabilir ekran uyumu; Kuytu iOS incelemesi ve ChronoVera kapalı betası.',
+                    ms5Title: '?? · [Kayıt Kesildi // Proje: Gri]',
+                    ms5Desc: 'Arşivde tarih damgası her baktığımda değişen bir taslak. Kimisi hafızanın kör noktasında saklandığını söyler — açmaya cesaretin varsa dokun.',
+                    storyQuote: '“Tek bir satırı bile yalnızca çalışsın diye değil; birinin sessiz bir gecesinde nefes alabildiği, yazabildiği ya da zamanı sorgulayabildiği samimi bir dünya olsun diye yazdım.”',
+                    coffeeTitle: 'Bir kahve sohbeti ya da ortak fikir mi? ☕',
+                    coffeeDesc: 'Mobil uygulama geliştirme, bağımsız stüdyo yolculuğu, yapay zekâ veya ürün iş birlikleri üzerine konuşmak için LinkedIn, Instagram ya da hello@hisvera.com üzerinden her zaman yazabilirsin.',
+                    linkedinBtn: 'LinkedIn’de Bağlantı Kur',
+                    moodCardChip: 'His Kartı',
+                    appsHeading: 'HisVera Yapımları',
+                    appsCount: '04 Proje',
+                    hisTag: 'v2.6 · iOS & Android',
+                    hisDesc: 'Duygu Haritası, özel ruh halleri, AI Duygu Aynası, Fener Yolu ve erişilebilirlik odaklı deneyim.',
+                    kuytuTag: 'Android · iOS Yakında',
+                    kuytuDesc: 'Yapay zekâ şiir motoru, sesli fısıltılar ve sunucusuz yerel gizlilik.',
+                    iosSoon: 'iOS Yakında',
+                    chronoTag: 'Kapalı Beta',
+                    chronoDesc: 'Zamanın Hakikati — felsefi ve atmosferik zaman rezonansı deneyimi.',
+                    griTitle: 'Proje: Gri',
+                    griTag: 'Sinyal // Gri',
+                    griDesc: 'Tam olarak ne olduğundan biz de emin değiliz… Ama daha önce burada olmuş olabilirsin.',
+                    techHeading: 'Teknoloji Yığını',
+                    soonWord: 'Yakında',
+                    onurQrSub: 'Bu QR kodu taratarak hisvera.com/onur dijital kartvizitime doğrudan ulaşabilirsin.',
+                    onurQrCopy: 'Kartvizit Linkini Kopyala',
+                    onurQrCopied: 'Link Kopyalandı!',
+                    hisQrSub: 'Telefonunuzun kamerasını ekrana tutarak His uygulamasını App Store veya Google Play’den indirebilirsiniz.',
+                    kuytuQrSub: 'Telefonunuzun kamerasını ekrana tutarak Kuytu uygulamasını hemen Google Play’den indirebilirsiniz. (Yakında App Store’da!)'
+                },
+                en: {
+                    pageTitle: 'Onur Öztürk | Founder & Indie Mobile Developer — HisVera',
+                    btnMyQr: 'Card QR',
+                    statusBadge: 'Open to Collaborations',
+                    bio: 'Independent mobile developer crafting emotionally resonant digital spaces around human psychology. Founder of His, Kuytu, and ChronoVera.',
+                    profileMotto: '“Measuring the earth is easy; mapping the soul is the hard part.”',
+                    uni: 'Hacettepe University',
+                    a11yPill: 'Accessibility',
+                    storyHeading: 'Developer Story',
+                    storySub: '3+ Years of Craft',
+                    storyP1: 'HisVera was not born from ad budgets or large corporate teams, but from quiet late-night lines of code and one steady belief: technology does not have to be noise—it can be an honest sanctuary where feelings, words, and inner thoughts belong without judgment.',
+                    storyP2: 'For over 3 years, I built everything from UI craft and backend infrastructure to subtle animations and edge-case fixes on my own, day and night. Getting through iOS reviews meant facing multiple rejections—yet each time, I came back and made the product cleaner and steadier. Out of that same persistence grew not only His, but also Kuytu (a serverless local-privacy poetry sanctuary) and ChronoVera (a philosophical time-resonance experience).',
+                    storyP3: 'Just “working” has never been enough for me. From VoiceOver, 200%+ Dynamic Type, and WCAG High Contrast to adaptive layouts for iPad and foldable screens, every detail is crafted for everyone. As for a fourth door whose map not even I have fully decoded yet—for now, I leave it waiting in the shadow of the archives.',
+                    stat1Num: '3+ Years',
+                    stat1Lbl: 'Indie Craft',
+                    stat2Num: 'iOS & Android',
+                    stat2Lbl: 'Dual Platform',
+                    stat3Num: '4 Worlds · WCAG',
+                    stat3Lbl: 'Built For All',
+                    ms1Title: 'Where It Began · His',
+                    ms1Desc: 'Early sketches, first lines of code, and a human-psychology-driven emotion map.',
+                    ms2Title: 'April 14 · Google Play & Android',
+                    ms2Desc: 'His launching on Android first, followed by laying the serverless local-privacy roots of Kuytu.',
+                    ms3Title: 'November 1 · App Store & Expanding Worlds',
+                    ms3Desc: 'Overcoming repeated App Store review rejections to ship His on iOS, alongside Kuytu and ChronoVera beta steps.',
+                    ms4Title: 'Today · v2.6 & Inclusive Design',
+                    ms4Desc: 'Full accessibility and iPad/foldable support in His v2.6, Kuytu awaiting iOS review, and ChronoVera closed beta.',
+                    ms5Title: '?? · [Log Interrupted // Project: Grey]',
+                    ms5Desc: 'An archived draft whose timestamp shifts whenever you look away. Some say it hides inside memory’s blind spot—tap if you dare open it.',
+                    storyQuote: '“I did not write a single line just so an app would run—I wrote it so someone on a quiet night might find room to breathe, write, or question time.”',
+                    coffeeTitle: 'Up for a coffee chat or collaboration? ☕',
+                    coffeeDesc: 'Always happy to connect about mobile engineering, indie studio building, AI, or partnerships—reach out via LinkedIn, Instagram, or hello@hisvera.com.',
+                    linkedinBtn: 'Connect on LinkedIn',
+                    moodCardChip: 'Mood Card',
+                    appsHeading: 'HisVera Creations',
+                    appsCount: '04 Projects',
+                    hisTag: 'v2.6 · iOS & Android',
+                    hisDesc: 'Live Emotion Map, custom moods, AI Emotion Mirror, Lantern Path, and WCAG accessibility.',
+                    kuytuTag: 'Android · iOS Soon',
+                    kuytuDesc: 'AI poetry engine, vocal whispers, and serverless local privacy.',
+                    iosSoon: 'iOS Soon',
+                    chronoTag: 'Closed Beta',
+                    chronoDesc: 'The Truth of Time — philosophical atmospheric time-resonance experience.',
+                    griTitle: 'Project: Grey',
+                    griTag: 'Signal // Grey',
+                    griDesc: 'Even we aren’t completely sure what it is yet… Though you might have been here before.',
+                    techHeading: 'Tech Stack',
+                    soonWord: 'Soon',
+                    onurQrSub: 'Scan this QR code to open my digital profile card (hisvera.com/onur) directly.',
+                    onurQrCopy: 'Copy Profile Link',
+                    onurQrCopied: 'Link Copied!',
+                    hisQrSub: 'Point your phone camera at the screen to download His directly from App Store or Google Play.',
+                    kuytuQrSub: 'Point your phone camera at the screen to download Kuytu on Google Play. (Coming soon to App Store!)'
+                }
+            };
+
+            let lang = 'tr';
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const qLang = (params.get('lang') || '').toLowerCase();
+                if (qLang === 'tr' || qLang === 'en') {
+                    lang = qLang;
+                    localStorage.setItem('site_lang', qLang);
+                    localStorage.setItem('his_lang_manual', '1');
+                } else if (localStorage.getItem('his_lang_manual') === '1' && localStorage.getItem('site_lang')) {
+                    lang = localStorage.getItem('site_lang') === 'en' ? 'en' : 'tr';
+                } else {
+                    const devLang = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+                    lang = devLang.startsWith('tr') ? 'tr' : 'en';
+                }
+            } catch (_) {}
+
+            function setText(id, val) {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            }
+
+            function applyLang(nextLang) {
+                lang = nextLang === 'en' ? 'en' : 'tr';
+                const d = I18N_ONUR[lang];
+                document.documentElement.lang = lang;
+                document.title = d.pageTitle;
+                setText('txtBtnMyQr', d.btnMyQr);
+                setText('txtStatusBadge', d.statusBadge);
+                setText('txtBio', d.bio);
+                setText('txtProfileMotto', d.profileMotto);
+                setText('txtUni', d.uni);
+                setText('txtA11yPill', d.a11yPill);
+                setText('txtStoryHeading', d.storyHeading);
+                setText('txtStorySub', d.storySub);
+                setText('txtStoryP1', d.storyP1);
+                setText('txtStoryP2', d.storyP2);
+                setText('txtStoryP3', d.storyP3);
+                setText('txtStat1Num', d.stat1Num);
+                setText('txtStat1Lbl', d.stat1Lbl);
+                setText('txtStat2Num', d.stat2Num);
+                setText('txtStat2Lbl', d.stat2Lbl);
+                setText('txtStat3Num', d.stat3Num);
+                setText('txtStat3Lbl', d.stat3Lbl);
+                setText('txtMs1Title', d.ms1Title);
+                setText('txtMs1Desc', d.ms1Desc);
+                setText('txtMs2Title', d.ms2Title);
+                setText('txtMs2Desc', d.ms2Desc);
+                setText('txtMs3Title', d.ms3Title);
+                setText('txtMs3Desc', d.ms3Desc);
+                setText('txtMs4Title', d.ms4Title);
+                setText('txtMs4Desc', d.ms4Desc);
+                setText('txtMs5Title', d.ms5Title);
+                setText('txtMs5Desc', d.ms5Desc);
+                setText('txtStoryQuote', d.storyQuote);
+                setText('txtCoffeeTitle', d.coffeeTitle);
+                setText('txtCoffeeDesc', d.coffeeDesc);
+                setText('txtLinkedinBtn', d.linkedinBtn);
+                setText('txtMoodCardChip', d.moodCardChip);
+                setText('txtAppsHeading', d.appsHeading);
+                setText('txtAppsCount', d.appsCount);
+                setText('txtHisTag', d.hisTag);
+                setText('txtHisDesc', d.hisDesc);
+                setText('txtKuytuTag', d.kuytuTag);
+                setText('txtKuytuDesc', d.kuytuDesc);
+                setText('txtIosSoon', d.iosSoon);
+                setText('txtChronoTag', d.chronoTag);
+                setText('txtChronoDesc', d.chronoDesc);
+                setText('txtGriTitle', d.griTitle);
+                setText('txtGriTag', d.griTag);
+                setText('txtGriDesc', d.griDesc);
+                setText('txtTechHeading', d.techHeading);
+                setText('qrMiniSoon', d.soonWord);
+                setText('qrStoreSoon', d.soonWord);
+                setText('qrCopyProfileText', d.onurQrCopy);
+
+                document.querySelectorAll('.lang-btn').forEach(b => {
+                    b.classList.toggle('active', b.getAttribute('data-onur-lang') === lang);
+                });
+                updateModalView();
+            }
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const chosen = btn.getAttribute('data-onur-lang') || 'tr';
+                    try {
+                        localStorage.setItem('site_lang', chosen);
+                        localStorage.setItem('his_lang_manual', '1');
+                    } catch (_) {}
+                    applyLang(chosen);
+                });
+            });
+
+            // QR Modal (Supports onur, his, kuytu)
+            const qrModal = document.getElementById('qrModal');
+            const qrCloseBtn = document.getElementById('qrCloseBtn');
+            const qrAppLogo = document.getElementById('qrAppLogo');
+            const qrAppTitle = document.getElementById('qrAppTitle');
+            const qrSubtitle = document.getElementById('qrSubtitle');
+            const qrCodeImage = document.getElementById('qrCodeImage');
+            const qrPlatformSwitch = document.getElementById('qrPlatformSwitch');
+            const qrStoreLinksRow = document.getElementById('qrStoreLinksRow');
+            const qrCopyProfileBtn = document.getElementById('qrCopyProfileBtn');
+            const qrDirectLink = document.getElementById('qrDirectLink');
+            const qrAppleLink = document.getElementById('qrAppleLink');
+            const qrTabPlay = document.getElementById('qrTabPlay');
+            const qrTabApple = document.getElementById('qrTabApple');
+
+            const appData = {
+                onur: {
+                    title: 'Onur Öztürk · HisVera',
+                    logo: 'assets/images/onur.jpg',
+                    qrPlay: 'assets/images/qr_onur.png',
+                    isProfile: true
+                },
+                his: {
+                    title: 'His',
+                    logo: 'assets/images/his-noktas%C4%B1-logo.png',
+                    qrPlay: 'assets/images/qr_his.png',
+                    qrApple: 'assets/images/qr_his_apple.png',
+                    playUrl: 'https://play.google.com/store/apps/details?id=com.hisvera.hisnoktasi.app',
+                    appleUrl: 'https://apps.apple.com/app/id6800705124',
+                    appleLive: true
+                },
+                kuytu: {
+                    title: 'Kuytu',
+                    logo: 'assets/images/kuytu%20logo.png',
+                    qrPlay: 'assets/images/qr_kuytu.png',
+                    qrApple: 'assets/images/qr_kuytu_apple.png',
+                    playUrl: 'https://play.google.com/store/apps/details?id=com.hisvera.kuytu.app',
+                    appleUrl: 'https://apps.apple.com/app/id6801835741',
+                    appleLive: false
+                }
+            };
+
+            let currentApp = 'his';
+            let currentPlatform = 'playstore';
+
+            function updateModalView() {
+                const data = appData[currentApp];
+                if (!data) return;
+                const d = I18N_ONUR[lang];
+
+                if (qrAppTitle) qrAppTitle.textContent = data.title;
+                if (qrAppLogo) qrAppLogo.src = data.logo;
+
+                if (data.isProfile) {
+                    if (qrPlatformSwitch) qrPlatformSwitch.style.display = 'none';
+                    if (qrStoreLinksRow) qrStoreLinksRow.style.display = 'none';
+                    if (qrCopyProfileBtn) qrCopyProfileBtn.style.display = 'inline-flex';
+                    if (qrSubtitle) qrSubtitle.textContent = d.onurQrSub;
+                    if (qrCodeImage) qrCodeImage.src = data.qrPlay;
+                    return;
+                }
+
+                if (qrPlatformSwitch) qrPlatformSwitch.style.display = 'inline-flex';
+                if (qrStoreLinksRow) qrStoreLinksRow.style.display = 'grid';
+                if (qrCopyProfileBtn) qrCopyProfileBtn.style.display = 'none';
+                if (qrDirectLink) qrDirectLink.href = data.playUrl;
+                if (qrAppleLink) qrAppleLink.href = data.appleUrl;
+
+                const miniSoon = document.getElementById('qrMiniSoon');
+                const storeSoon = document.getElementById('qrStoreSoon');
+                if (data.appleLive) {
+                    if (miniSoon) miniSoon.style.display = 'none';
+                    if (storeSoon) storeSoon.style.display = 'none';
+                    if (qrSubtitle) qrSubtitle.textContent = d.hisQrSub;
+                } else {
+                    if (miniSoon) miniSoon.style.display = '';
+                    if (storeSoon) storeSoon.style.display = '';
+                    if (qrSubtitle) qrSubtitle.textContent = d.kuytuQrSub;
+                }
+
+                if (currentPlatform === 'playstore') {
+                    if (qrCodeImage) qrCodeImage.src = data.qrPlay;
+                    if (qrTabPlay) qrTabPlay.classList.add('active');
+                    if (qrTabApple) qrTabApple.classList.remove('active');
+                } else {
+                    if (qrCodeImage) qrCodeImage.src = data.qrApple;
+                    if (qrTabApple) qrTabApple.classList.add('active');
+                    if (qrTabPlay) qrTabPlay.classList.remove('active');
+                }
+            }
+
+            qrTabPlay?.addEventListener('click', () => { currentPlatform = 'playstore'; updateModalView(); });
+            qrTabApple?.addEventListener('click', () => { currentPlatform = 'appstore'; updateModalView(); });
+
+            qrCopyProfileBtn?.addEventListener('click', async () => {
+                try { await navigator.clipboard.writeText('https://hisvera.com/onur'); } catch (_) {}
+                setText('qrCopyProfileText', I18N_ONUR[lang].onurQrCopied);
+                setTimeout(() => setText('qrCopyProfileText', I18N_ONUR[lang].onurQrCopy), 2000);
+            });
+
+            document.querySelectorAll('.btn-qr-trigger').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    currentApp = btn.getAttribute('data-app') || 'his';
+                    currentPlatform = 'playstore';
+                    updateModalView();
+                    qrModal?.classList.add('active');
+                });
+            });
+
+            qrCloseBtn?.addEventListener('click', () => qrModal?.classList.remove('active'));
+            qrModal?.addEventListener('click', (e) => { if (e.target === qrModal) qrModal.classList.remove('active'); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') qrModal?.classList.remove('active'); });
+
+            applyLang(lang);
+        })();
+    </script>
+</body>
+
+</html>
