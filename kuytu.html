@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#060714">
+    <title>Kuytu | HisVera</title>
+    <link rel="icon" type="image/png" href="assets/images/kuytu%20logo.png">
+    <link rel="apple-touch-icon" href="assets/images/kuytu%20logo.png">
+    <meta name="description" content="Kuytu: Fısıltıların Sığınağı. Yazarak ya da konuşarak içini dök; AI Şiir Motoru kelimelerini şiire dönüştürsün. %100 cihazda yerel gizlilik, 24 saatlik fısıltılar, Sessiz İyilik ve Mistik Sakinler.">
+    <meta name="keywords" content="kuytu, fısıltıların sığınağı, hisvera, kuytu hisvera, dijital günlük, şiir motoru, sesli fısıltı, sakinler, kadim açılım, sessiz iyilik, mobil uygulama">
+    <link rel="canonical" href="https://hisvera.com/kuytu">
+    <link rel="alternate" hreflang="en" href="https://hisvera.com/kuytu?lang=en">
+    <link rel="alternate" hreflang="tr" href="https://hisvera.com/kuytu?lang=tr">
+    <link rel="alternate" hreflang="x-default" href="https://hisvera.com/kuytu">
+
+    <!-- Open Graph / Social Link Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HisVera">
+    <meta property="og:url" content="https://hisvera.com/kuytu">
+    <meta property="og:title" content="Kuytu — Fısıltıların Sığınağı | Sanctuary of Whispers">
+    <meta property="og:description" content="Dünya susar, Kuytu seni dinler. Yaz veya konuş; AI şiire, gökyüzün yıldıza dönüşsün.">
+    <meta property="og:image" content="https://hisvera.com/assets/images/kuytu%20slogan%20kapak.png">
+    <meta property="og:image:alt" content="Kuytu — Fısıltıların Sığınağı">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:locale:alternate" content="en_US">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://hisvera.com/kuytu">
+    <meta name="twitter:title" content="Kuytu — Fısıltıların Sığınağı | Sanctuary of Whispers">
+    <meta name="twitter:description" content="Dünya susar, Kuytu seni dinler. %100 cihazda yerel gizlilikle AI Şiir Motoru ve sessiz dijital sığınak.">
+    <meta name="twitter:image" content="https://hisvera.com/assets/images/kuytu%20slogan%20kapak.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --kuytu-obsidian: #060714;
+            --kuytu-surface: rgba(16, 18, 36, 0.78);
+            --kuytu-card: rgba(20, 22, 44, 0.72);
+            --kuytu-border: rgba(255, 255, 255, 0.1);
+            --kuytu-violet: #8b5cf6;
+            --kuytu-violet-soft: #ddd6fe;
+            --kuytu-cyan: #06b6d4;
+            --kuytu-cyan-soft: #a5f3fc;
+            --kuytu-emerald: #10b981;
+            --kuytu-emerald-soft: #a7f3d0;
+            --kuytu-amber: #f59e0b;
+            --kuytu-amber-soft: #fde68a;
+            --kuytu-text: #f8fafc;
+            --kuytu-muted: #94a3b8;
+        }
+
+        html {
+            background-color: var(--kuytu-obsidian);
+        }
+
+        html, body {
+            color: var(--kuytu-text);
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            max-width: 100%;
+            overflow-x: hidden;
+            overflow-x: clip;
+        }
+
+        body {
+            background-color: transparent !important;
+        }
+
+        main, .kuytu-section, .kuytu-hero {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+
+        main, footer {
+            position: relative;
+            z-index: 2;
+        }
+
+        .kuytu-hero-grid > *,
+        .kuytu-what-card > *,
+        .kuytu-bento-card {
+            min-width: 0;
+        }
+
+        /* Moonlight Nebula + Starfield Canvas */
+        .kuytu-backdrop {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 68% 52% at 15% 12%, rgba(139, 92, 246, 0.25), transparent 64%),
+                radial-gradient(ellipse 56% 48% at 88% 20%, rgba(6, 182, 212, 0.17), transparent 62%),
+                radial-gradient(ellipse 60% 44% at 50% 68%, rgba(16, 185, 129, 0.11), transparent 65%),
+                linear-gradient(180deg, #050611 0%, #090b1d 48%, #060814 100%);
+        }
+
+        #kuytuStarCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.9;
+        }
+
+        .kuytu-wrap {
+            width: 100%;
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 5%;
+            box-sizing: border-box;
+        }
+
+        /* Typography & Section Heads */
+        .kuytu-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--kuytu-cyan-soft);
+            margin-bottom: 0.9rem;
+        }
+
+        .kuytu-section {
+            padding: 4.25rem 0;
+            position: relative;
+        }
+
+        .kuytu-section-head {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 2.8rem;
+        }
+
+        .kuytu-h2 {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(2.15rem, 4.4vw, 3.25rem);
+            font-weight: 400;
+            line-height: 1.12;
+            letter-spacing: -0.01em;
+            color: #ffffff;
+            margin-bottom: 0.95rem;
+        }
+
+        .kuytu-sub {
+            font-size: 1.04rem;
+            line-height: 1.68;
+            color: var(--kuytu-muted);
+        }
+
+        /* HERO */
+        .kuytu-hero {
+            padding: 7.4rem 0 3.2rem;
+            position: relative;
+        }
+
+        .kuytu-hero-grid {
+            display: grid;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 3.2rem;
+            align-items: center;
+        }
+
+        .kuytu-brand-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-bottom: 1.4rem;
+            flex-wrap: wrap;
+        }
+
+        .kuytu-app-icon {
+            width: 68px;
+            height: 68px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            box-shadow: 0 14px 36px rgba(139, 92, 246, 0.38), 0 0 22px rgba(6, 182, 212, 0.22);
+        }
+
+        .kuytu-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            background: rgba(139, 92, 246, 0.14);
+            border: 1px solid rgba(167, 139, 250, 0.38);
+            color: var(--kuytu-violet-soft);
+            font-size: 0.84rem;
+            font-weight: 600;
+        }
+
+        .kuytu-title {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(3.6rem, 7.6vw, 5.8rem);
+            font-weight: 400;
+            line-height: 0.96;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.85rem;
+            background: linear-gradient(135deg, #ffffff 10%, #ddd6fe 52%, #a5f3fc 96%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .kuytu-tagline {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1.45rem, 2.7vw, 2.05rem);
+            color: #e2e8f0;
+            margin-bottom: 1.25rem;
+        }
+
+        .kuytu-lead {
+            font-size: 1.07rem;
+            line-height: 1.75;
+            color: var(--kuytu-muted);
+            max-width: 560px;
+            margin-bottom: 2rem;
+            padding-left: 1.15rem;
+            border-left: 2px solid rgba(6, 182, 212, 0.6);
+        }
+
+        .kuytu-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            align-items: center;
+            margin-bottom: 1.45rem;
+        }
+
+        .kuytu-store-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.88rem 1.45rem;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.94rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+            border: 1px solid var(--kuytu-border);
+            color: #ffffff;
+            font-family: inherit;
+        }
+
+        .kuytu-store-btn.play {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.94), rgba(5, 150, 105, 0.96));
+            border-color: rgba(110, 231, 183, 0.42);
+            box-shadow: 0 10px 28px rgba(16, 185, 129, 0.32);
+        }
+
+        .kuytu-store-btn.apple {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.92), rgba(109, 40, 217, 0.92));
+            border-color: rgba(196, 181, 253, 0.36);
+            box-shadow: 0 10px 28px rgba(109, 40, 217, 0.35);
+        }
+
+        .kuytu-store-btn.qr {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+
+        .kuytu-store-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .kuytu-hero-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+        }
+
+        .kuytu-socials {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .kuytu-socials a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--kuytu-border);
+            color: var(--kuytu-muted);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .kuytu-socials a:hover {
+            color: #ffffff;
+            border-color: rgba(167, 139, 250, 0.6);
+            background: rgba(139, 92, 246, 0.2);
+        }
+
+        .kuytu-mail-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.48rem;
+            padding: 0.48rem 0.95rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.83rem;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .kuytu-mail-pill:hover {
+            color: var(--kuytu-cyan-soft);
+            border-color: rgba(6, 182, 212, 0.45);
+            background: rgba(6, 182, 212, 0.12);
+        }
+
+        /* Glass iPhone Live Poem Engine Widget */
+        .kuytu-phone-stage {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .kuytu-phone-halo {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.34), rgba(6, 182, 212, 0.18), transparent 70%);
+            filter: blur(45px);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .kuytu-phone-frame {
+            position: relative;
+            width: 100%;
+            max-width: 375px;
+            border-radius: 38px;
+            padding: 1.25rem 1.2rem 1.35rem;
+            background: linear-gradient(160deg, rgba(22, 24, 48, 0.92), rgba(10, 12, 24, 0.96));
+            border: 1px solid rgba(167, 139, 250, 0.28);
+            box-shadow: 0 32px 72px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            overflow: hidden;
+        }
+
+        .kuytu-phone-statusbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+        }
+
+        .kuytu-dynamic-island {
+            width: 84px;
+            height: 20px;
+            border-radius: 999px;
+            background: #020308;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 7px;
+        }
+
+        .kuytu-dynamic-island span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #1e293b;
+        }
+
+        .kuytu-preview-aura {
+            position: absolute;
+            top: 40px;
+            right: -30px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            filter: blur(42px);
+            opacity: 0.45;
+            pointer-events: none;
+            transition: background 0.35s ease;
+        }
+
+        .kuytu-preview-top {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .kuytu-preview-kicker {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--kuytu-cyan-soft);
+        }
+
+        .kuytu-star-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            border: 1px solid rgba(167, 139, 250, 0.45);
+            background: rgba(139, 92, 246, 0.22);
+            color: #ede9fe;
+        }
+
+        .kuytu-mood-chips {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.42rem;
+            margin-bottom: 0.95rem;
+        }
+
+        .kuytu-mood-chip {
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+            border-radius: 999px;
+            padding: 0.36rem 0.74rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .kuytu-mood-chip.active {
+            background: rgba(139, 92, 246, 0.3);
+            border-color: var(--chip-color, #a78bfa);
+            color: #ffffff;
+            box-shadow: 0 0 16px rgba(139, 92, 246, 0.28);
+        }
+
+        .kuytu-poem-card {
+            position: relative;
+            z-index: 2;
+            background: rgba(10, 12, 26, 0.82);
+            border: 1px solid rgba(167, 139, 250, 0.26);
+            border-radius: 22px;
+            padding: 1.05rem 1.05rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .kuytu-raw-whisper {
+            padding: 0.7rem 0.85rem;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .kuytu-raw-label {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--kuytu-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .kuytu-raw-text {
+            font-size: 0.83rem;
+            line-height: 1.5;
+            color: #cbd5e1;
+            font-style: italic;
+        }
+
+        .kuytu-generated-poem {
+            padding: 0.85rem 0.95rem;
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(139, 92, 246, 0.16), rgba(6, 182, 212, 0.1));
+            border: 1px solid rgba(167, 139, 250, 0.34);
+        }
+
+        .kuytu-poem-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .kuytu-poem-title {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 1.25rem;
+            color: #ffffff;
+        }
+
+        .kuytu-poem-lines {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: #ede9fe;
+        }
+
+        .kuytu-poem-sign {
+            margin-top: 0.55rem;
+            font-size: 0.72rem;
+            color: var(--kuytu-cyan-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .kuytu-preview-caption {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            margin-top: 0.85rem;
+            font-size: 0.76rem;
+            color: var(--kuytu-muted);
+        }
+
+        /* 5-Column Stats Strip */
+        .kuytu-stats-strip {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 1rem;
+            margin-top: 2.8rem;
+        }
+
+        .kuytu-stat-item {
+            background: var(--kuytu-surface);
+            border: 1px solid var(--kuytu-border);
+            border-radius: 20px;
+            padding: 1.2rem 1rem;
+            text-align: center;
+            backdrop-filter: blur(14px);
+        }
+
+        .kuytu-stat-num {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+            color: #ffffff;
+            line-height: 1.1;
+            margin-bottom: 0.25rem;
+        }
+
+        .kuytu-stat-label {
+            font-size: 0.82rem;
+            color: var(--kuytu-muted);
+            font-weight: 500;
+        }
+
+        /* Real App Screenshots Gallery */
+        .kuytu-gallery-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .kuytu-gallery-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--kuytu-muted);
+            font-size: 0.9rem;
+        }
+
+        .kuytu-gallery-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .kuytu-arrow-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--kuytu-border);
+            color: #ffffff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .kuytu-arrow-btn:hover {
+            background: rgba(139, 92, 246, 0.28);
+            border-color: rgba(167, 139, 250, 0.55);
+        }
+
+        .kuytu-screens-track {
+            display: flex;
+            gap: 1.15rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 1rem;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(139, 92, 246, 0.45) transparent;
+        }
+
+        .kuytu-screen-card {
+            flex: 0 0 255px;
+            scroll-snap-align: start;
+            background: var(--kuytu-card);
+            border: 1px solid var(--kuytu-border);
+            border-radius: 22px;
+            padding: 0.7rem;
+            cursor: pointer;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .kuytu-screen-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(167, 139, 250, 0.55);
+        }
+
+        .kuytu-screen-img-wrap {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 9 / 16;
+            background: #070816;
+        }
+
+        .kuytu-screen-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .kuytu-screen-zoom-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(6, 7, 20, 0.76);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.76rem;
+        }
+
+        .kuytu-screen-caption {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding: 0.75rem 0.35rem 0.2rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .kuytu-screen-index {
+            font-size: 0.76rem;
+            color: var(--kuytu-cyan-soft);
+            font-weight: 700;
+        }
+
+        /* What Is Kuytu + 3 Pillars */
+        .kuytu-what-card {
+            background: var(--kuytu-card);
+            border: 1px solid var(--kuytu-border);
+            border-radius: 28px;
+            padding: 2.8rem;
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            gap: 2.5rem;
+            align-items: center;
+            backdrop-filter: blur(18px);
+        }
+
+        .kuytu-what-cover {
+            width: 100%;
+            border-radius: 20px;
+            border: 1px solid rgba(167, 139, 250, 0.25);
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+            display: block;
+            object-fit: cover;
+        }
+
+        .kuytu-tri-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.35rem;
+            margin-top: 1.65rem;
+        }
+
+        .kuytu-pillar-card {
+            background: var(--kuytu-card);
+            border: 1px solid var(--kuytu-border);
+            border-radius: 22px;
+            padding: 1.7rem 1.55rem;
+            backdrop-filter: blur(14px);
+        }
+
+        .kuytu-icon-badge {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            color: var(--kuytu-violet-soft);
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+        }
+
+        .kuytu-icon-badge.cyan {
+            background: rgba(6, 182, 212, 0.16);
+            border-color: rgba(6, 182, 212, 0.35);
+            color: var(--kuytu-cyan-soft);
+        }
+
+        .kuytu-icon-badge.emerald {
+            background: rgba(16, 185, 129, 0.16);
+            border-color: rgba(16, 185, 129, 0.35);
+            color: var(--kuytu-emerald-soft);
+        }
+
+        .kuytu-card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .kuytu-card-desc {
+            font-size: 0.95rem;
+            line-height: 1.68;
+            color: var(--kuytu-muted);
+        }
+
+        /* 7-Card Bento Showcase */
+        .kuytu-bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 1.2rem;
+        }
+
+        .kuytu-bento-card {
+            grid-column: span 4;
+            position: relative;
+            overflow: hidden;
+            background: var(--kuytu-card);
+            border: 1px solid var(--kuytu-border);
+            border-radius: 24px;
+            padding: 1.75rem 1.65rem;
+            backdrop-filter: blur(16px);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .kuytu-bento-card.wide {
+            grid-column: span 6;
+        }
+
+        .kuytu-bento-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(167, 139, 250, 0.45);
+        }
+
+        /* Privacy Sanctuary Highlight Card */
+        .kuytu-privacy-box {
+            background: linear-gradient(140deg, rgba(139, 92, 246, 0.16), rgba(6, 182, 212, 0.1), rgba(10, 12, 28, 0.92));
+            border: 1px solid rgba(167, 139, 250, 0.34);
+            border-radius: 30px;
+            padding: 3rem 2.8rem;
+            backdrop-filter: blur(18px);
+        }
+
+        .kuytu-privacy-lines {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+            margin: 1.75rem 0 2.1rem;
+        }
+
+        .kuytu-privacy-item {
+            background: rgba(6, 7, 20, 0.56);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 1.35rem 1.25rem;
+            color: #e2e8f0;
+            font-size: 0.98rem;
+            line-height: 1.68;
+        }
+
+        .kuytu-privacy-quote {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+            text-align: center;
+            color: #e0f2fe;
+        }
+
+        /* Support Card */
+        .kuytu-support-card {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(16, 18, 36, 0.92));
+            border: 1px solid rgba(167, 139, 250, 0.34);
+            border-radius: 26px;
+            padding: 2.3rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .kuytu-support-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
+
+        .kuytu-support-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.88rem 1.45rem;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.94rem;
+            text-decoration: none;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .kuytu-support-btn.primary {
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+        }
+
+        .kuytu-support-btn.secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            border: 1px solid var(--kuytu-border);
+        }
+
+        /* Ecosystem */
+        .kuytu-eco-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .kuytu-eco-card {
+            background: var(--kuytu-card);
+            border: 1px solid var(--kuytu-border);
+            border-radius: 22px;
+            padding: 1.6rem;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.2rem;
+            transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+
+        .kuytu-eco-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(167, 139, 250, 0.5);
+        }
+
+        .kuytu-eco-head {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .kuytu-eco-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .kuytu-eco-emblem {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(244, 63, 94, 0.14);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            color: #fda4af;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .kuytu-eco-cta {
+            color: var(--kuytu-cyan-soft);
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Lightbox Modal */
+        .kuytu-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            background: rgba(4, 5, 14, 0.92);
+            backdrop-filter: blur(12px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .kuytu-lightbox.open {
+            display: flex;
+        }
+
+        .kuytu-lightbox-inner {
+            max-width: 460px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .kuytu-lightbox-img {
+            max-height: 78vh;
+            width: auto;
+            max-width: 100%;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .kuytu-lightbox-caption {
+            margin-top: 0.85rem;
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+
+        .kuytu-lightbox-close,
+        .kuytu-lightbox-nav {
+            position: fixed;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .kuytu-lightbox-close { top: 1.25rem; right: 1.25rem; }
+        .kuytu-lightbox-nav { top: 50%; transform: translateY(-50%); }
+        .kuytu-lightbox-nav.prev { left: 1.25rem; }
+        .kuytu-lightbox-nav.next { right: 1.25rem; }
+
+        /* Reveal on Scroll */
+        .kuytu-reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .kuytu-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Sticky Download Bar */
+        .kuytu-sticky-bar {
+            display: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .kuytu-reveal { opacity: 1; transform: none; transition: none; }
+        }
+
+        @media (max-width: 1020px) {
+            .kuytu-hero-grid,
+            .kuytu-what-card,
+            .kuytu-privacy-lines,
+            .kuytu-tri-grid,
+            .kuytu-eco-grid {
+                grid-template-columns: 1fr;
+            }
+            .kuytu-stats-strip {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            .kuytu-bento-card,
+            .kuytu-bento-card.wide {
+                grid-column: span 6;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .kuytu-sticky-bar {
+                position: fixed;
+                left: 0.75rem;
+                right: 0.75rem;
+                bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+                z-index: 950;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.75rem;
+                padding: 0.65rem 0.75rem 0.65rem 0.85rem;
+                border-radius: 20px;
+                background: rgba(12, 14, 30, 0.92);
+                border: 1px solid rgba(167, 139, 250, 0.38);
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+                box-shadow: 0 18px 42px rgba(0, 0, 0, 0.68);
+                transform: translateY(140%);
+                opacity: 0;
+                pointer-events: none;
+                transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
+            }
+            .kuytu-sticky-bar.visible {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+            .kuytu-sticky-left {
+                display: flex;
+                align-items: center;
+                gap: 0.65rem;
+                min-width: 0;
+            }
+            .kuytu-sticky-left img {
+                width: 40px;
+                height: 40px;
+                border-radius: 11px;
+                object-fit: cover;
+                flex-shrink: 0;
+            }
+            .kuytu-sticky-title {
+                color: #ffffff;
+                font-size: 0.88rem;
+                font-weight: 700;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .kuytu-sticky-sub {
+                color: var(--kuytu-muted);
+                font-size: 0.74rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .kuytu-sticky-right {
+                display: flex;
+                align-items: center;
+                gap: 0.45rem;
+                flex-shrink: 0;
+            }
+            .kuytu-sticky-cta {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 0.58rem 0.95rem;
+                border-radius: 12px;
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: #ffffff;
+                font-size: 0.82rem;
+                font-weight: 700;
+                text-decoration: none;
+                white-space: nowrap;
+            }
+            .kuytu-sticky-close {
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                background: rgba(255, 255, 255, 0.06);
+                color: #cbd5e1;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .kuytu-hero { padding-top: 6.4rem; }
+            .kuytu-brand-row {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                width: 100%;
+            }
+            .kuytu-title,
+            .kuytu-tagline {
+                text-align: center;
+            }
+            .kuytu-cta-row,
+            .kuytu-hero-meta {
+                justify-content: center;
+            }
+            .kuytu-stats-strip {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .kuytu-bento-card,
+            .kuytu-bento-card.wide {
+                grid-column: span 12;
+            }
+            .kuytu-what-card,
+            .kuytu-privacy-box,
+            .kuytu-support-card {
+                padding: 1.75rem 1.35rem;
+            }
+            .kuytu-screen-card {
+                flex: 0 0 min(235px, 76vw);
+            }
+            .kuytu-lightbox-nav.prev { left: 0.5rem; }
+            .kuytu-lightbox-nav.next { right: 0.5rem; }
+        }
+    </style>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D0DRJXGNWT"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-D0DRJXGNWT');
+    </script>
+</head>
+<body>
+    <div class="kuytu-backdrop"></div>
+    <canvas id="kuytuStarCanvas" aria-hidden="true"></canvas>
+
+    <nav class="navbar scrolled">
+        <a href="/#ana-sayfa" class="logo hv-logo-anim" style="text-decoration:none;">HisVera</a>
+        <div class="mobile-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('active')">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+            <li>
+                <a href="/#ana-sayfa" class="btn secondary" style="padding: 0.5rem 1.2rem;">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    <span data-i18n="nav.back_to_home">Ana Sayfaya Dön</span>
+                </a>
+            </li>
+            <li class="lang-switcher" style="display: flex; align-items: center; margin-left: 1rem;">
+                <a href="#" data-lang-switch="tr" class="active-lang" style="font-weight:600; font-size: 0.9rem;">TR</a>
+                <span style="color:var(--text-muted); font-size: 0.9rem; margin: 0 0.5rem;">|</span>
+                <a href="#" data-lang-switch="en" style="font-size: 0.9rem;">EN</a>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- HERO + LIVE POEM ENGINE PHONE PREVIEW -->
+        <section class="kuytu-hero">
+            <div class="kuytu-wrap">
+                <div class="kuytu-hero-grid">
+                    <div>
+                        <div class="kuytu-brand-row">
+                            <img src="assets/images/kuytu%20logo.png" alt="Kuytu Logo" class="kuytu-app-icon">
+                            <span class="kuytu-pill"><i class="fa-solid fa-moon"></i> <span data-i18n="kuytu.hero.pill">iOS &amp; Android · Ücretsiz Başla</span></span>
+                        </div>
+
+                        <h1 class="kuytu-title">Kuytu</h1>
+                        <p class="kuytu-tagline" data-i18n="kuytu.quote">"Dünya susar, Kuytu seni dinler."</p>
+
+                        <p class="kuytu-lead" data-i18n="kuytu.hero.lead">
+                            Söylemek isteyip de yuttuğun kelimelerin, kimsenin görmediği hislerin ve geceye karışan düşüncelerin sessiz sığınağı. Yaz ya da konuş; yapay zekâ şiire, gökyüzün yıldıza dönüşsün.
+                        </p>
+
+                        <div class="kuytu-cta-row">
+                            <a href="https://apps.apple.com/app/id6801835741" target="_blank" class="kuytu-store-btn apple">
+                                <i class="fa-brands fa-apple"></i>
+                                <span data-i18n="kuytu.store.appstore">App Store</span>
+                            </a>
+                            <a href="https://play.google.com/store/apps/details?id=com.hisvera.kuytu.app" target="_blank" class="kuytu-store-btn play">
+                                <i class="fa-brands fa-google-play"></i>
+                                <span data-i18n="kuytu.store.googleplay">Google Play</span>
+                            </a>
+                            <button type="button" class="kuytu-store-btn qr btn-qr-trigger" data-app="kuytu">
+                                <i class="fa-solid fa-qrcode"></i>
+                                <span data-i18n="index.apps.btn_qr">QR ile İndir</span>
+                            </button>
+                        </div>
+
+                        <div class="kuytu-hero-meta">
+                            <div class="kuytu-socials">
+                                <a href="https://www.linkedin.com/company/hisvera-studio" target="_blank" title="Hisvera Studio LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                                <a href="https://www.instagram.com/hisvera.studio" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="https://www.youtube.com/@hisvera" target="_blank" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                                <a href="https://www.tiktok.com/@hisvera.studio" target="_blank" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                                <a href="https://www.reddit.com/user/HisVera" target="_blank" title="Reddit" aria-label="Reddit"><i class="fa-brands fa-reddit-alien"></i></a>
+                            </div>
+                            <a href="mailto:kuytu@hisvera.com" class="kuytu-mail-pill">
+                                <i class="fa-regular fa-envelope"></i>
+                                <span>kuytu@hisvera.com</span>
+                            </a>
+                            <button type="button" class="kuytu-mail-pill" id="kuytuShareBtn">
+                                <i class="fa-solid fa-share-nodes"></i>
+                                <span id="kuytuShareLabel" data-i18n="kuytu.hero.share_btn">Paylaş</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Glass iPhone Interactive Poem Engine Demo -->
+                    <div class="kuytu-phone-stage">
+                        <div class="kuytu-phone-halo"></div>
+                        <div class="kuytu-phone-frame">
+                            <div class="kuytu-phone-statusbar">
+                                <span>23:54</span>
+                                <div class="kuytu-dynamic-island"><span></span></div>
+                                <span>5G · 100%</span>
+                            </div>
+                            <div class="kuytu-preview-aura" id="kuytuPreviewAura"></div>
+                            <div class="kuytu-preview-top">
+                                <span class="kuytu-preview-kicker" data-i18n="kuytu.hero.preview_label">Canlı Şiir Motoru Önizleme</span>
+                                <span class="kuytu-star-badge" id="kuytuStarBadge">✦ 1/4 Yıldız</span>
+                            </div>
+
+                            <div class="kuytu-mood-chips" id="kuytuMoodChips">
+                                <button type="button" class="kuytu-mood-chip active" data-whisper="silence" style="--chip-color: #a78bfa;">🌙 Gece Sessizliği</button>
+                                <button type="button" class="kuytu-mood-chip" data-whisper="weight" style="--chip-color: #38bdf8;">🌧️ İçsel Ağırlık</button>
+                                <button type="button" class="kuytu-mood-chip" data-whisper="hope" style="--chip-color: #34d399;">✨ Sessiz Umut</button>
+                            </div>
+
+                            <div class="kuytu-poem-card">
+                                <div class="kuytu-raw-whisper">
+                                    <span class="kuytu-raw-label" id="kuytuRawLabel">Fısıltın</span>
+                                    <p class="kuytu-raw-text" id="kuytuRawText">"Kalabalığın içinde kimsenin duymadığı bir sessizlik taşıyorum."</p>
+                                </div>
+
+                                <div class="kuytu-generated-poem">
+                                    <div class="kuytu-poem-head">
+                                        <span class="kuytu-poem-title" id="kuytuPoemTitle">Gecenin Kenarında</span>
+                                        <i class="fa-solid fa-feather-pointed" style="color: #c4b5fd;"></i>
+                                    </div>
+                                    <div class="kuytu-poem-lines" id="kuytuPoemLines">
+                                        Kalabalık geçer, sözler düşer yere,<br>
+                                        Adını koyamadığın bir sızı kalır geriye.<br>
+                                        Ama karanlık dinler, yargılamadan seni,<br>
+                                        Bir yıldız daha doğar iç gökyüzünde.
+                                    </div>
+                                    <div class="kuytu-poem-sign">
+                                        <span id="kuytuPoemSign">♡ — Kuytu'dan doğdu 🌙</span>
+                                        <span id="kuytuPoemSync">His'e serpilebilir ✨</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p class="kuytu-preview-caption" data-i18n="kuytu.hero.preview_caption">Bir his seç, Kuytu’nun nasıl dizeye dönüştürdüğünü gör</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5-Column Stats Strip -->
+                <div class="kuytu-stats-strip">
+                    <div class="kuytu-stat-item">
+                        <div class="kuytu-stat-num" data-i18n="kuytu.stats.s1_num">%100</div>
+                        <div class="kuytu-stat-label" data-i18n="kuytu.stats.s1_label">Cihazda Yerel Gizlilik</div>
+                    </div>
+                    <div class="kuytu-stat-item">
+                        <div class="kuytu-stat-num" data-i18n="kuytu.stats.s2_num">AI</div>
+                        <div class="kuytu-stat-label" data-i18n="kuytu.stats.s2_label">Şiir Motoru &amp; Analiz</div>
+                    </div>
+                    <div class="kuytu-stat-item">
+                        <div class="kuytu-stat-num" data-i18n="kuytu.stats.s3_num">24 sa</div>
+                        <div class="kuytu-stat-label" data-i18n="kuytu.stats.s3_label">Geçici Gece Yankısı</div>
+                    </div>
+                    <div class="kuytu-stat-item">
+                        <div class="kuytu-stat-num" data-i18n="kuytu.stats.s4_num">Sakinler</div>
+                        <div class="kuytu-stat-label" data-i18n="kuytu.stats.s4_label">Kadim Açılım &amp; Rehberlik</div>
+                    </div>
+                    <div class="kuytu-stat-item">
+                        <div class="kuytu-stat-num" data-i18n="kuytu.stats.s5_num">Ücretsiz</div>
+                        <div class="kuytu-stat-label" data-i18n="kuytu.stats.s5_label">Başla &amp; Keşfet</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REAL KUYTU SCREENSHOTS GALLERY -->
+        <section class="kuytu-section kuytu-reveal">
+            <div class="kuytu-wrap">
+                <div class="kuytu-section-head">
+                    <span class="kuytu-eyebrow" data-i18n="kuytu.gallery.eyebrow">GERÇEK EKRANLARDAN</span>
+                    <h2 class="kuytu-h2" data-i18n="kuytu.gallery.title">Kuytu’nun İçinden Kareler</h2>
+                    <p class="kuytu-sub" data-i18n="kuytu.gallery.subtitle">İçsel gökyüzünden AI Şiir Motoru’na, 24 saatlik fısıltılardan retro ses kaseti arşivine kadar tüm deneyim.</p>
+                </div>
+
+                <div class="kuytu-gallery-controls">
+                    <span class="kuytu-gallery-hint">
+                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+                        <span data-i18n="kuytu.gallery.zoom_hint">Yakından incelemek için bir kareye tıkla</span>
+                    </span>
+                    <div class="kuytu-gallery-arrows">
+                        <button type="button" class="kuytu-arrow-btn" id="kuytuScreensPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button type="button" class="kuytu-arrow-btn" id="kuytuScreensNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="kuytu-screens-track" id="kuytuScreensTrack">
+                    <div class="kuytu-screen-card" data-screen-idx="0">
+                        <div class="kuytu-screen-img-wrap">
+                            <img src="assets/images/kuytu-screens/tr-01.jpg" data-screen-num="01" alt="İçini Gökyüzüne Fısılda" loading="lazy">
+                            <span class="kuytu-screen-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                        <div class="kuytu-screen-caption"><span data-i18n="kuytu.gallery.cap1">İçini Gökyüzüne Fısılda</span><span class="kuytu-screen-index">01</span></div>
+                    </div>
+                    <div class="kuytu-screen-card" data-screen-idx="1">
+                        <div class="kuytu-screen-img-wrap">
+                            <img src="assets/images/kuytu-screens/tr-02.jpg" data-screen-num="02" alt="Fısıltılarından Doğan Şiirler" loading="lazy">
+                            <span class="kuytu-screen-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                        <div class="kuytu-screen-caption"><span data-i18n="kuytu.gallery.cap2">Fısıltılarından Doğan Şiirler</span><span class="kuytu-screen-index">02</span></div>
+                    </div>
+                    <div class="kuytu-screen-card" data-screen-idx="2">
+                        <div class="kuytu-screen-img-wrap">
+                            <img src="assets/images/kuytu-screens/tr-03.jpg" data-screen-num="03" alt="İlhamla Yaz, Hisse Dönüştür" loading="lazy">
+                            <span class="kuytu-screen-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                        <div class="kuytu-screen-caption"><span data-i18n="kuytu.gallery.cap3">İlhamla Yaz, Hisse Dönüştür</span><span class="kuytu-screen-index">03</span></div>
+                    </div>
+                    <div class="kuytu-screen-card" data-screen-idx="3">
+                        <div class="kuytu-screen-img-wrap">
+                            <img src="assets/images/kuytu-screens/tr-04.jpg" data-screen-num="04" alt="24 Saatte Kaybolan Yankılar" loading="lazy">
+                            <span class="kuytu-screen-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                        <div class="kuytu-screen-caption"><span data-i18n="kuytu.gallery.cap4">24 Saatte Kaybolan Yankılar</span><span class="kuytu-screen-index">04</span></div>
+                    </div>
+                    <div class="kuytu-screen-card" data-screen-idx="4">
+                        <div class="kuytu-screen-img-wrap">
+                            <img src="assets/images/kuytu-screens/tr-05.jpg" data-screen-num="05" alt="Sessiz İyilik &amp; Canlı Sera" loading="lazy">
+                            <span class="kuytu-screen-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                        <div class="kuytu-screen-caption"><span data-i18n="kuytu.gallery.cap5">Sessiz İyilik &amp; Canlı Sera</span><span class="kuytu-screen-index">05</span></div>
+                    </div>
+                    <div class="kuytu-screen-card" data-screen-idx="5">
+                        <div class="kuytu-screen-img-wrap">
+                            <img src="assets/images/kuytu-screens/tr-06.jpg" data-screen-num="06" alt="Günün Sakini &amp; Rehberlik AI" loading="lazy">
+                            <span class="kuytu-screen-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                        <div class="kuytu-screen-caption"><span data-i18n="kuytu.gallery.cap6">Günün Sakini &amp; Rehberlik AI</span><span class="kuytu-screen-index">06</span></div>
+                    </div>
+                    <div class="kuytu-screen-card" data-screen-idx="6">
+                        <div class="kuytu-screen-img-wrap">
+                            <img src="assets/images/kuytu-screens/tr-07.jpg" data-screen-num="07" alt="Ruhunun Haritası &amp; AI Analiz" loading="lazy">
+                            <span class="kuytu-screen-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                        <div class="kuytu-screen-caption"><span data-i18n="kuytu.gallery.cap7">Ruhunun Haritası &amp; AI Analiz</span><span class="kuytu-screen-index">07</span></div>
+                    </div>
+                    <div class="kuytu-screen-card" data-screen-idx="7">
+                        <div class="kuytu-screen-img-wrap">
+                            <img src="assets/images/kuytu-screens/tr-08.jpg" data-screen-num="08" alt="Fısıltı Arşivi &amp; Retro Kaset" loading="lazy">
+                            <span class="kuytu-screen-zoom-badge"><i class="fa-solid fa-expand"></i></span>
+                        </div>
+                        <div class="kuytu-screen-caption"><span data-i18n="kuytu.gallery.cap8">Fısıltı Arşivi &amp; Retro Kaset</span><span class="kuytu-screen-index">08</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHAT IS KUYTU + 3 PILLARS -->
+        <section class="kuytu-section kuytu-reveal">
+            <div class="kuytu-wrap">
+                <div class="kuytu-what-card">
+                    <div>
+                        <span class="kuytu-eyebrow" data-i18n="kuytu.what.eyebrow">SESSİZ DİJİTAL SIĞINAK</span>
+                        <h2 class="kuytu-h2" data-i18n="kuytu.what.title">Kuytu | Fısıltıların Sığınağı Nedir?</h2>
+                        <p class="kuytu-sub" style="margin-bottom: 1.15rem;" data-i18n="kuytu.what.p1">
+                            Gün içinde yanından geçip gittiğimiz yüzlerce insan, söylemek isteyip de yuttuğumuz yüzlerce kelime ve karanlığa karışan uçsuz bucaksız hislerimiz var. Çoğu zaman fark edilmiyoruz. Çoğu zaman da biz başkalarını fark etmiyoruz.
+                        </p>
+                        <p class="kuytu-sub" data-i18n="kuytu.what.p2">
+                            Peki, bu kaybolan anlar nereye gidiyor? İşte bu uygulama, o sahipsiz kelimelerin ve gözden kaçan detayların sığınağıdır. Sesini yükseltmek zorunda olmadığın, yargılanmadığın ve sadece sana ait olan sessiz bir dijital günlük.
+                        </p>
+                    </div>
+                    <div>
+                        <img src="assets/images/kuytu%20slogan%20kapak.png" data-i18n-src="kuytu.bg_image" alt="Kuytu Özellikler" class="kuytu-what-cover" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="kuytu-tri-grid">
+                    <div class="kuytu-pillar-card">
+                        <div class="kuytu-icon-badge"><i class="fa-solid fa-mobile-screen"></i></div>
+                        <h3 class="kuytu-card-title" data-i18n="kuytu.pillars.p1_title">Buluta Çıkmayan Günlük</h3>
+                        <p class="kuytu-card-desc" data-i18n="kuytu.pillars.p1_desc">Günlüklerin, ses kayıtların ve içsel yıldız haritan yalnızca senin cihazında tutulur; sunuculara yüklenmez.</p>
+                    </div>
+                    <div class="kuytu-pillar-card">
+                        <div class="kuytu-icon-badge cyan"><i class="fa-solid fa-eye-slash"></i></div>
+                        <h3 class="kuytu-card-title" data-i18n="kuytu.pillars.p2_title">Sıfır Kimlik &amp; Yargısız Alan</h3>
+                        <p class="kuytu-card-desc" data-i18n="kuytu.pillars.p2_desc">Takipçi sayısı, beğeni yarışması ya da profil baskısı yok. Yalnızca senin sesin ve 24 saatlik geçici fısıltılar var.</p>
+                    </div>
+                    <div class="kuytu-pillar-card">
+                        <div class="kuytu-icon-badge emerald"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <h3 class="kuytu-card-title" data-i18n="kuytu.pillars.p3_title">His Sokaklarına Yıldız Tozu</h3>
+                        <p class="kuytu-card-desc" data-i18n="kuytu.pillars.p3_desc">İstersen Kuytu’da yazdığın şiirleri tamamen anonim şekilde kardeş uygulamamız His evrenine bırak.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS — 7-CARD BENTO GRID -->
+        <section class="kuytu-section kuytu-reveal">
+            <div class="kuytu-wrap">
+                <div class="kuytu-section-head">
+                    <span class="kuytu-eyebrow" data-i18n="kuytu.how.eyebrow">TÜM DENEYİM TEK SIĞINAKTA</span>
+                    <h2 class="kuytu-h2" data-i18n="kuytu.how.title">Nasıl Çalışır?</h2>
+                    <p class="kuytu-sub" data-i18n="kuytu.how.subtitle">Sesli fısıltıdan AI şiir üretimine, canlı botanik serandan retro ses kaseti arşivine kadar her detay.</p>
+                </div>
+
+                <div class="kuytu-bento-grid">
+                    <div class="kuytu-bento-card wide">
+                        <div class="kuytu-icon-badge"><i class="fa-solid fa-microphone-lines"></i></div>
+                        <h3 class="kuytu-card-title" data-i18n="kuytu.how.f1_title">Sessizce Fısılda: Yaz veya Konuş</h3>
+                        <p class="kuytu-card-desc" data-i18n="kuytu.how.f1_desc">Karmaşanın içinde sadece kendine dön. İster senin için hazırlanan soruları cevapla, ister kendi sorularını yaratıp onlarla yüzleş. Yazmak yorucu geldiğinde mikrofonu aç ve içindeki tüm ağırlığı sesli fısıltılarla evrenin boşluğuna bırak.</p>
+                    </div>
+
+                    <div class="kuytu-bento-card wide">
+                        <div class="kuytu-icon-badge cyan"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <h3 class="kuytu-card-title" data-i18n="kuytu.how.f2_title">Duyguların Şiire Dönüşsün</h3>
+                        <p class="kuytu-card-desc" data-i18n="kuytu.how.f2_desc">Sade kelimelerin edebi bir esere dönüşüyor. Kendi şiirini kalbinden döküldüğü gibi ellerinle yaz ya da Kuytu'nun yapay zeka 'Şiir Motoru' senin için kusursuz bir şiir yaratsın. İstersen bu hisleri 'His' sokaklarına yıldız tozu gibi serp.</p>
+                    </div>
+
+                    <div class="kuytu-bento-card">
+                        <div class="kuytu-icon-badge"><i class="fa-solid fa-meteor"></i></div>
+                        <h3 class="kuytu-card-title" data-i18n="kuytu.how.f3_title">Kendi Evrenini Yarat ve Analiz Et</h3>
+                        <p class="kuytu-card-desc" data-i18n="kuytu.how.f3_desc">Geçmişine sıradan günlük listeleri olarak değil, yıldızlardan oluşan kendi evrenin olarak bak. Karanlıkta parlayan anılarını keşfet ve yapay zekanın ruh halini derinlemesine analiz etmesine izin ver.</p>
+                    </div>
+
+                    <div class="kuytu-bento-card">
+                        <div class="kuytu-icon-badge cyan"><i class="fa-solid fa-moon"></i></div>
+                        <h3 class="kuytu-card-title" data-i18n="kuytu.how.f4_title">🤫 Geceye Karışan Fısıltılar</h3>
+                        <p class="kuytu-card-desc" data-i18n="kuytu.how.f4_desc">Bazen sadece kimliksizce haykırmak istersin. İçinde birikenleri yazarak veya sesli olarak evrene fısılda. Sadece 24 saat sonra rüzgara kapılıp yok olacak bu yankılarda yalnız ruhlarla bağ kur.</p>
+                    </div>
+
+                    <div class="kuytu-bento-card">
+                        <div class="kuytu-icon-badge emerald"><i class="fa-solid fa-seedling"></i></div>
+                        <h3 class="kuytu-card-title" data-i18n="kuytu.how.f5_title">Sessiz İyilik &amp; Canlı Sera</h3>
+                        <p class="kuytu-card-desc" data-i18n="kuytu.how.f5_desc">Kimsenin görmediği, alkış beklemeden dünyaya bıraktığın gizli güzelliklerin kaydı. Her iyilikle botanik seran büyür ve cuma günleri gökyüzünde yankılanır.</p>
+                    </div>
+
+                    <div class="kuytu-bento-card wide">
+                        <div class="kuytu-icon-badge" style="color: #fde68a; border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.14);"><i class="fa-solid fa-star-and-crescent"></i></div>
+                        <h3 class="kuytu-card-title" data-i18n="kuytu.how.f6_title">Mistik Sakinler &amp; Kadim Açılım</h3>
+                        <p class="kuytu-card-desc" data-i18n="kuytu.how.f6_desc">Görünmez ruhların edebi dünyasına adım at, Günün Sakini’ni keşfet ve onlarla derin sohbetler et. Plus üyesiysen; üçlü Kadim Açılım kartlarını çekerek gününe, geçmişine ve geleceğine dair eşsiz içgörülerle sır perdesini arala!</p>
+                    </div>
+
+                    <div class="kuytu-bento-card wide">
+                        <div class="kuytu-icon-badge cyan"><i class="fa-solid fa-compact-disc"></i></div>
+                        <h3 class="kuytu-card-title" data-i18n="kuytu.how.f7_title">Fısıltı Arşivi &amp; Retro Kaset Nostaljisi</h3>
+                        <p class="kuytu-card-desc" data-i18n="kuytu.how.f7_desc">Kaydettiğin tüm ses fısıltılarını dönen retro kaset makaralarıyla yeniden dinle; günlüklerini ve doğan şiirlerini liste veya gökyüzü görünümünde güvenle sakla.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVERLESS PRIVACY HIGHLIGHT -->
+        <section class="kuytu-section kuytu-reveal" style="padding-top: 2rem;">
+            <div class="kuytu-wrap">
+                <div class="kuytu-privacy-box">
+                    <div style="text-align: center; max-width: 740px; margin: 0 auto;">
+                        <span class="kuytu-eyebrow" data-i18n="kuytu.privacy.eyebrow">MUTLAK MAHREMİYET</span>
+                        <h2 class="kuytu-h2" data-i18n="kuytu.privacy.title">Seni Dinleyen ama Sırrını Tutan Bir Dost</h2>
+                    </div>
+
+                    <div class="kuytu-privacy-lines">
+                        <div class="kuytu-privacy-item">
+                            <i class="fa-solid fa-shield-halved" style="color: #a78bfa; margin-bottom: 0.65rem; display: block; font-size: 1.25rem;"></i>
+                            <span data-i18n="kuytu.privacy.p1">Bizim için en önemli şey güvenliğindir.</span>
+                        </div>
+                        <div class="kuytu-privacy-item">
+                            <i class="fa-solid fa-lock" style="color: #67e8f9; margin-bottom: 0.65rem; display: block; font-size: 1.25rem;"></i>
+                            <span data-i18n="kuytu.privacy.p2">Yazdığın tüm fısıltılar bulut sunuculara veya başkalarının okuyabileceği alanlara yüklenmez.</span>
+                        </div>
+                        <div class="kuytu-privacy-item">
+                            <i class="fa-solid fa-feather-pointed" style="color: #6ee7b7; margin-bottom: 0.65rem; display: block; font-size: 1.25rem;"></i>
+                            <span data-i18n="kuytu.privacy.p3">Tüm kayıtların sadece senin cihazında, senin kontrolündedir. Yalnızca şiirlerin –sen de istersen– yıldız tozu gibi anonim olarak havaya karışır.</span>
+                        </div>
+                    </div>
+
+                    <div class="kuytu-privacy-quote" data-i18n="kuytu.privacy.quote">Dünya susar, Kuytu seni dinler.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUPPORT CONTACT CARD (kuytu@hisvera.com) -->
+        <section class="kuytu-section kuytu-reveal" style="padding-top: 1.5rem; padding-bottom: 2.5rem;">
+            <div class="kuytu-wrap">
+                <div class="kuytu-support-card">
+                    <div style="max-width: 600px;">
+                        <span class="kuytu-eyebrow" data-i18n="kuytu.support.eyebrow">DESTEK &amp; İLETİŞİM</span>
+                        <h2 class="kuytu-h2" style="margin-bottom: 0.65rem;" data-i18n="kuytu.support.title">Sorun, Önerin veya Yedek Desteğin İçin</h2>
+                        <p class="kuytu-sub" data-i18n="kuytu.support.subtitle">Kuytu hakkındaki tüm soruların, App Store süreci, görüş ve destek taleplerin için bize doğrudan yazabilirsin.</p>
+                    </div>
+                    <div class="kuytu-support-actions">
+                        <a href="mailto:kuytu@hisvera.com" class="kuytu-support-btn primary">
+                            <i class="fa-regular fa-envelope"></i>
+                            <span data-i18n="kuytu.support.btn">kuytu@hisvera.com’a Yaz</span>
+                        </a>
+                        <button type="button" class="kuytu-support-btn secondary" id="copyKuytuMailBtn">
+                            <i class="fa-regular fa-copy"></i>
+                            <span id="copyKuytuMailLabel" data-i18n="kuytu.support.copy_btn">E-postayı Kopyala</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HISVERA UNIVERSE ECOSYSTEM BANNER -->
+        <section class="kuytu-section kuytu-reveal" style="padding-top: 1rem; padding-bottom: 3.5rem;">
+            <div class="kuytu-wrap">
+                <div class="kuytu-section-head" style="margin-bottom: 2rem;">
+                    <span class="kuytu-eyebrow" data-i18n="kuytu.ecosystem.eyebrow">HİSVERA EVRENİ</span>
+                    <h2 class="kuytu-h2" style="font-size: clamp(1.75rem, 3.4vw, 2.5rem);" data-i18n="kuytu.ecosystem.title">Kuytu’nun Kardeş Uygulamaları</h2>
+                    <p class="kuytu-sub" data-i18n="kuytu.ecosystem.subtitle">Kuytu’da doğan şiirleri His sokaklarına serp veya HisVera Studio’nun diğer dünyalarını keşfet.</p>
+                </div>
+
+                <div class="kuytu-eco-grid">
+                    <a href="his-noktasi" class="kuytu-eco-card">
+                        <div>
+                            <div class="kuytu-eco-head">
+                                <img src="assets/images/his-noktas%C4%B1-logo.png" alt="His" class="kuytu-eco-logo" loading="lazy">
+                                <h3 class="kuytu-card-title" style="margin-bottom: 0;" data-i18n="kuytu.ecosystem.his_title">His</h3>
+                            </div>
+                            <p class="kuytu-card-desc" data-i18n="kuytu.ecosystem.his_desc">Duygularla iz bırak. Bir yer, bir his, bir iz — harita ve Fener Yolu deneyimi.</p>
+                        </div>
+                        <span class="kuytu-eco-cta"><span data-i18n="kuytu.ecosystem.cta">Keşfet</span> <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+
+                    <a href="chronovera" class="kuytu-eco-card">
+                        <div>
+                            <div class="kuytu-eco-head">
+                                <img src="assets/images/chronovera_logo.png" alt="ChronoVera" class="kuytu-eco-logo" loading="lazy">
+                                <h3 class="kuytu-card-title" style="margin-bottom: 0;" data-i18n="kuytu.ecosystem.chrono_title">ChronoVera</h3>
+                            </div>
+                            <p class="kuytu-card-desc" data-i18n="kuytu.ecosystem.chrono_desc">Zamanın Hakikati. Yeni nesil atmosferik rezonans deneyimi.</p>
+                        </div>
+                        <span class="kuytu-eco-cta"><span data-i18n="kuytu.ecosystem.cta">Keşfet</span> <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+
+                    <a href="proje-gri" class="kuytu-eco-card">
+                        <div>
+                            <div class="kuytu-eco-head">
+                                <span class="kuytu-eco-emblem" aria-hidden="true"><i class="fa-solid fa-eye"></i></span>
+                                <h3 class="kuytu-card-title" style="margin-bottom: 0;" data-i18n="kuytu.ecosystem.gri_title">Proje: Gri</h3>
+                            </div>
+                            <p class="kuytu-card-desc" data-i18n="kuytu.ecosystem.gri_desc">Tam olarak ne olduğundan biz de emin değiliz… Ama daha önce burada olmuş olabilirsin.</p>
+                        </div>
+                        <span class="kuytu-eco-cta"><span data-i18n="kuytu.ecosystem.cta">Keşfet</span> <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox Modal for App Screenshots -->
+    <div id="kuytuLightbox" class="kuytu-lightbox" aria-hidden="true">
+        <button type="button" class="kuytu-lightbox-close" id="kuytuLbClose" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" class="kuytu-lightbox-nav prev" id="kuytuLbPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="kuytu-lightbox-inner">
+            <img id="kuytuLbImg" class="kuytu-lightbox-img" src="" alt="">
+            <div id="kuytuLbCaption" class="kuytu-lightbox-caption"></div>
+        </div>
+        <button type="button" class="kuytu-lightbox-nav next" id="kuytuLbNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <!-- 📱 QR Code Download Modal -->
+    <div id="qrModal" class="qr-modal">
+        <div class="qr-card">
+            <button class="qr-close-btn" id="qrCloseBtn" aria-label="Kapat">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="qrAppLogo" class="qr-app-logo" src="assets/images/kuytu%20logo.png" alt="App Logo">
+            <h3 id="qrAppTitle">Kuytu</h3>
+            <p data-i18n="index.apps.qr_modal_subtitle">Telefonunuzun kamerasını ekrana tutarak uygulamayı hemen App Store veya Google Play'den indirebilirsiniz.</p>
+
+            <!-- Platform Seçim Butonları -->
+            <div class="qr-platform-switch">
+                <button type="button" class="qr-switch-btn active" id="qrTabPlay" data-platform="playstore">
+                    <i class="fa-brands fa-google-play"></i>
+                    <span data-i18n="index.apps.tab_playstore">Google Play</span>
+                </button>
+                <button type="button" class="qr-switch-btn" id="qrTabApple" data-platform="appstore">
+                    <i class="fa-brands fa-apple"></i>
+                    <span data-i18n="index.apps.tab_appstore">App Store</span>
+                    <span class="badge-mini-soon" style="display: none;">Yakında</span>
+                </button>
+            </div>
+
+            <div class="qr-image-frame">
+                <img id="qrCodeImage" src="assets/images/qr_kuytu.png" alt="QR Kod">
+            </div>
+
+            <!-- Mağaza Bağlantıları -->
+            <div class="qr-store-links-row">
+                <a id="qrDirectLink" href="https://play.google.com/store/apps/details?id=com.hisvera.kuytu.app" target="_blank" class="qr-store-btn playstore">
+                    <i class="fa-brands fa-google-play"></i>
+                    <span data-i18n="index.apps.btn_open_store">Google Play'den İndir</span>
+                </a>
+                <a id="qrAppleLink" href="https://apps.apple.com/app/id6801835741" target="_blank" class="qr-store-btn appstore">
+                    <i class="fa-brands fa-apple"></i>
+                    <span data-i18n="index.apps.btn_apple_soon">App Store</span>
+                    <span class="badge-store-soon" style="display: none;">Yakında</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Sticky Download Bar -->
+    <div id="kuytuStickyBar" class="kuytu-sticky-bar" role="region" aria-label="Download Kuytu">
+        <div class="kuytu-sticky-left">
+            <img src="assets/images/kuytu%20logo.png" alt="Kuytu">
+            <div style="min-width: 0;">
+                <div class="kuytu-sticky-title" data-i18n="kuytu.sticky.title">Kuytu — Fısıltıların Sığınağı</div>
+                <div class="kuytu-sticky-sub" data-i18n="kuytu.sticky.sub">Ücretsiz • iOS &amp; Android</div>
+            </div>
+        </div>
+        <div class="kuytu-sticky-right">
+            <a id="kuytuStickyCta" href="https://play.google.com/store/apps/details?id=com.hisvera.kuytu.app" target="_blank" class="kuytu-sticky-cta">
+                <i id="kuytuStickyIcon" class="fa-brands fa-google-play"></i>
+                <span data-i18n="kuytu.sticky.btn">Google Play</span>
+            </a>
+            <button type="button" id="kuytuStickyClose" class="kuytu-sticky-close" aria-label="Kapat">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+    </div>
+
+    <footer style="margin-top: 2rem; padding: 3rem 0; border-top: 1px solid var(--glass-border); text-align: center; background: rgba(10, 12, 26, 0.78);">
+        <div style="margin-bottom: 1.5rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
+            <a href="kuytu-gizlilik-politikasi" style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'" data-i18n="footer.privacy">Gizlilik Politikası</a>
+            <span style="color: rgba(255,255,255,0.1);">|</span>
+            <a href="kuytu-kullanim-sartlari" style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'" data-i18n="footer.terms">Kullanım Şartları</a>
+            <span style="color: rgba(255,255,255,0.1);">|</span>
+            <a href="mailto:kuytu@hisvera.com" style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--kuytu-cyan-soft)'" onmouseout="this.style.color='var(--text-muted)'">kuytu@hisvera.com</a>
+        </div>
+        <p style="color: var(--text-muted);" data-i18n="footer.copyright">&copy; 2026 HisVera. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+        (function () {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const qLang = (params.get('lang') || '').toLowerCase();
+                if (qLang === 'tr' || qLang === 'en') {
+                    localStorage.setItem('site_lang', qLang);
+                    localStorage.setItem('his_lang_manual', '1');
+                } else if (localStorage.getItem('his_lang_manual') !== '1') {
+                    const deviceLang = (
+                        (navigator.languages && navigator.languages[0]) ||
+                        navigator.language ||
+                        navigator.userLanguage ||
+                        ''
+                    ).toLowerCase();
+                    localStorage.setItem('site_lang', deviceLang.startsWith('tr') ? 'tr' : 'en');
+                }
+                const resolved = localStorage.getItem('site_lang') || 'tr';
+                document.documentElement.lang = resolved;
+
+                document.addEventListener('click', (e) => {
+                    const btn = e.target && e.target.closest ? e.target.closest('[data-lang-switch]') : null;
+                    if (btn) {
+                        localStorage.setItem('his_lang_manual', '1');
+                    }
+                }, true);
+            } catch (_) {}
+        })();
+    </script>
+    <script src="i18n.js"></script>
+    <script src="script.js"></script>
+    <script>
+        (function () {
+            const POEM_DATA = {
+                tr: {
+                    rawLabel: 'Fısıltın',
+                    sync: 'His’e serpilebilir ✨',
+                    items: {
+                        silence: {
+                            chip: '🌙 Gece Sessizliği',
+                            color: '#a78bfa',
+                            star: '✦ 1/4 Yıldız',
+                            raw: '"Kalabalığın içinde kimsenin duymadığı bir sessizlik taşıyorum."',
+                            title: 'Gecenin Kenarında',
+                            lines: 'Kalabalık geçer, sözler düşer yere,<br>Adını koyamadığın bir sızı kalır geriye.<br>Ama karanlık dinler, yargılamadan seni,<br>Bir yıldız daha doğar iç gökyüzünde.',
+                            sign: '♡ — Kuytu’dan doğdu 🌙'
+                        },
+                        weight: {
+                            chip: '🌧️ İçsel Ağırlık',
+                            color: '#38bdf8',
+                            star: '✦ 2/4 Yıldız',
+                            raw: '"Bugün konuşmaya hiç halim yoktu, sadece içimden saydım geçen saatleri."',
+                            title: 'Rüzgara Bırakılan',
+                            lines: 'Söylenmemiş cümleler birikir avucunda,<br>Ağırlaşır adımların akşamın ucunda.<br>Bir sesli fısıltı yeter hafiflemeye,<br>Rüzgar taşır yükünü geceye, sessizce.',
+                            sign: '♡ — Kuytu’dan doğdu 🌧️'
+                        },
+                        hope: {
+                            chip: '✨ Sessiz Umut',
+                            color: '#34d399',
+                            star: '✦ 4/4 Yıldız',
+                            raw: '"Küçük bir gülümseme bıraktım kimse fark etmeden; içim biraz ısındı."',
+                            title: 'Görünmeyen Işık',
+                            lines: 'Alkış beklemeden dokundun bir hayata,<br>Sessiz iyiliklerin filiz verdi karanlıkta.<br>Kimse bilmese de gökyüzü hatırlar izini,<br>Cuma rüzgarı fısıldar dünyanın nefesini.',
+                            sign: '♡ — Kuytu’dan doğdu ✨'
+                        }
+                    }
+                },
+                en: {
+                    rawLabel: 'Your Whisper',
+                    sync: 'Sprinkle into His ✨',
+                    items: {
+                        silence: {
+                            chip: '🌙 Night Silence',
+                            color: '#a78bfa',
+                            star: '✦ 1/4 Stars',
+                            raw: '"I carry a quiet inside crowded rooms that nobody hears."',
+                            title: 'At the Edge of Night',
+                            lines: 'Crowds drift past while unspoken words remain,<br>A nameless stillness lingers through the windowpane.<br>Yet darkness listens softly without judging you,<br>And lights another gentle star inside your view.',
+                            sign: '♡ — Born from Kuytu 🌙'
+                        },
+                        weight: {
+                            chip: '🌧️ Inner Weight',
+                            color: '#38bdf8',
+                            star: '✦ 2/4 Stars',
+                            raw: '"I had no energy to explain today—I just watched the hours slip by."',
+                            title: 'Left to the Wind',
+                            lines: 'Unfinished sentences gather in quiet hands,<br>Heavy footsteps pause where evening stands.<br>One whispered breath is all it takes tonight,<br>To let the dark wind carry half the weight.',
+                            sign: '♡ — Born from Kuytu 🌧️'
+                        },
+                        hope: {
+                            chip: '✨ Quiet Hope',
+                            color: '#34d399',
+                            star: '✦ 4/4 Stars',
+                            raw: '"Left a small unseen kindness behind today—my heart feels warmer."',
+                            title: 'Unseen Light',
+                            lines: 'With no applause you softened someone’s day,<br>A hidden bloom began to glow along the way.<br>Even unseen, your quiet sky remembers every spark,<br>A gentle warmth returning softly through the dark.',
+                            sign: '♡ — Born from Kuytu ✨'
+                        }
+                    }
+                }
+            };
+
+            let currentLang = (localStorage.getItem('site_lang') || document.documentElement.lang || 'tr').toLowerCase().startsWith('en') ? 'en' : 'tr';
+            let currentWhisper = 'silence';
+            let lightboxIdx = 0;
+
+            function renderPoemPreview(lang, key) {
+                const pack = POEM_DATA[lang] || POEM_DATA.tr;
+                const item = pack.items[key] || pack.items.silence;
+                document.querySelectorAll('#kuytuMoodChips .kuytu-mood-chip').forEach((btn) => {
+                    const k = btn.getAttribute('data-whisper');
+                    const cfg = pack.items[k];
+                    if (cfg) {
+                        btn.textContent = cfg.chip;
+                        btn.style.setProperty('--chip-color', cfg.color);
+                    }
+                    btn.classList.toggle('active', k === key);
+                });
+                const aura = document.getElementById('kuytuPreviewAura');
+                const star = document.getElementById('kuytuStarBadge');
+                const rawLabel = document.getElementById('kuytuRawLabel');
+                const rawText = document.getElementById('kuytuRawText');
+                const titleEl = document.getElementById('kuytuPoemTitle');
+                const linesEl = document.getElementById('kuytuPoemLines');
+                const signEl = document.getElementById('kuytuPoemSign');
+                const syncEl = document.getElementById('kuytuPoemSync');
+                if (aura) aura.style.background = 'radial-gradient(circle, ' + item.color + '66, transparent 70%)';
+                if (star) star.textContent = item.star;
+                if (rawLabel) rawLabel.textContent = pack.rawLabel;
+                if (rawText) rawText.textContent = item.raw;
+                if (titleEl) titleEl.textContent = item.title;
+                if (linesEl) linesEl.innerHTML = item.lines;
+                if (signEl) signEl.textContent = item.sign;
+                if (syncEl) syncEl.textContent = pack.sync;
+            }
+
+            function syncScreenshotsLang(lang) {
+                const prefix = lang === 'en' ? 'en' : 'tr';
+                document.querySelectorAll('#kuytuScreensTrack img[data-screen-num]').forEach((img) => {
+                    const num = img.getAttribute('data-screen-num');
+                    img.src = 'assets/images/kuytu-screens/' + prefix + '-' + num + '.jpg';
+                });
+            }
+
+            document.querySelectorAll('#kuytuMoodChips .kuytu-mood-chip').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    currentWhisper = btn.getAttribute('data-whisper') || 'silence';
+                    renderPoemPreview(currentLang, currentWhisper);
+                });
+            });
+
+            // Gallery scroll + Lightbox
+            const track = document.getElementById('kuytuScreensTrack');
+            const prevBtn = document.getElementById('kuytuScreensPrev');
+            const nextBtn = document.getElementById('kuytuScreensNext');
+            if (track && prevBtn && nextBtn) {
+                prevBtn.addEventListener('click', () => track.scrollBy({ left: -300, behavior: 'smooth' }));
+                nextBtn.addEventListener('click', () => track.scrollBy({ left: 300, behavior: 'smooth' }));
+            }
+
+            const lightbox = document.getElementById('kuytuLightbox');
+            const lbImg = document.getElementById('kuytuLbImg');
+            const lbCap = document.getElementById('kuytuLbCaption');
+            const screenCards = Array.from(document.querySelectorAll('.kuytu-screen-card'));
+
+            function openLightbox(idx) {
+                if (!lightbox || screenCards.length === 0) return;
+                lightboxIdx = (idx + screenCards.length) % screenCards.length;
+                const card = screenCards[lightboxIdx];
+                const img = card.querySelector('img');
+                const cap = card.querySelector('.kuytu-screen-caption span:first-child');
+                if (lbImg && img) lbImg.src = img.src;
+                if (lbCap && cap) lbCap.textContent = cap.textContent;
+                lightbox.classList.add('open');
+                lightbox.setAttribute('aria-hidden', 'false');
+            }
+
+            function closeLightbox() {
+                if (!lightbox) return;
+                lightbox.classList.remove('open');
+                lightbox.setAttribute('aria-hidden', 'true');
+            }
+
+            screenCards.forEach((card, i) => card.addEventListener('click', () => openLightbox(i)));
+            const lbClose = document.getElementById('kuytuLbClose');
+            const lbPrev = document.getElementById('kuytuLbPrev');
+            const lbNext = document.getElementById('kuytuLbNext');
+            if (lbClose) lbClose.addEventListener('click', closeLightbox);
+            if (lbPrev) lbPrev.addEventListener('click', () => openLightbox(lightboxIdx - 1));
+            if (lbNext) lbNext.addEventListener('click', () => openLightbox(lightboxIdx + 1));
+            if (lightbox) {
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox) closeLightbox();
+                });
+            }
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox || !lightbox.classList.contains('open')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') openLightbox(lightboxIdx - 1);
+                if (e.key === 'ArrowRight') openLightbox(lightboxIdx + 1);
+            });
+
+            // Copy support email (kuytu@hisvera.com)
+            const copyBtn = document.getElementById('copyKuytuMailBtn');
+            const copyLabel = document.getElementById('copyKuytuMailLabel');
+            if (copyBtn && copyLabel) {
+                copyBtn.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText('kuytu@hisvera.com');
+                    } catch (_) {}
+                    const copiedText = currentLang === 'en' ? 'Copied: kuytu@hisvera.com' : 'Kopyalandı: kuytu@hisvera.com';
+                    const restoreText = currentLang === 'en' ? 'Copy Email' : 'E-postayı Kopyala';
+                    copyLabel.textContent = copiedText;
+                    setTimeout(() => { copyLabel.textContent = restoreText; }, 2400);
+                });
+            }
+
+            // Share button
+            const shareBtn = document.getElementById('kuytuShareBtn');
+            const shareLabel = document.getElementById('kuytuShareLabel');
+            if (shareBtn && shareLabel) {
+                shareBtn.addEventListener('click', async () => {
+                    const shareUrl = 'https://hisvera.com/kuytu';
+                    const shareTitle = currentLang === 'en'
+                        ? 'Kuytu | Sanctuary of Whispers'
+                        : 'Kuytu | Fısıltıların Sığınağı';
+                    const shareText = currentLang === 'en'
+                        ? 'The world goes silent, Kuytu listens to you.'
+                        : 'Dünya susar, Kuytu seni dinler.';
+                    if (navigator.share) {
+                        try {
+                            await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+                            return;
+                        } catch (err) {
+                            if (err && err.name === 'AbortError') return;
+                        }
+                    }
+                    try { await navigator.clipboard.writeText(shareUrl); } catch (_) {}
+                    const copiedText = currentLang === 'en' ? 'Link copied' : 'Bağlantı kopyalandı';
+                    const restoreText = currentLang === 'en' ? 'Share' : 'Paylaş';
+                    shareLabel.textContent = copiedText;
+                    setTimeout(() => { shareLabel.textContent = restoreText; }, 2400);
+                });
+            }
+
+            // Mobile Sticky Download Bar
+            const stickyBar = document.getElementById('kuytuStickyBar');
+            const stickyClose = document.getElementById('kuytuStickyClose');
+            const stickyCta = document.getElementById('kuytuStickyCta');
+            const stickyIcon = document.getElementById('kuytuStickyIcon');
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            function syncStickyPlatform() {
+                if (!stickyCta || !isIOS) return;
+                stickyCta.href = 'https://apps.apple.com/app/id6801835741';
+                if (stickyIcon) stickyIcon.className = 'fa-brands fa-apple';
+                const labelEl = stickyCta.querySelector('span');
+                if (labelEl) labelEl.textContent = 'App Store';
+            }
+            syncStickyPlatform();
+            let stickyDismissed = false;
+            if (stickyBar) {
+                window.addEventListener('scroll', () => {
+                    if (stickyDismissed) return;
+                    stickyBar.classList.toggle('visible', window.scrollY > 420);
+                }, { passive: true });
+            }
+            if (stickyClose && stickyBar) {
+                stickyClose.addEventListener('click', () => {
+                    stickyDismissed = true;
+                    stickyBar.classList.remove('visible');
+                });
+            }
+
+            // Reveal on scroll
+            const reveals = document.querySelectorAll('.kuytu-reveal');
+            if ('IntersectionObserver' in window) {
+                const io = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            io.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08 });
+                reveals.forEach((el) => io.observe(el));
+            } else {
+                reveals.forEach((el) => el.classList.add('visible'));
+            }
+
+            // Starfield background canvas (reduced-motion aware)
+            (function initStars() {
+                const canvas = document.getElementById('kuytuStarCanvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+
+                const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+                let w = 0, h = 0, dpr = 1;
+                const stars = [];
+                const COUNT = 52;
+
+                function resize() {
+                    dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    w = window.innerWidth;
+                    h = window.innerHeight;
+                    canvas.width = Math.floor(w * dpr);
+                    canvas.height = Math.floor(h * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+                resize();
+                window.addEventListener('resize', resize);
+
+                for (let i = 0; i < COUNT; i++) {
+                    const violet = i % 3 === 0;
+                    const cyan = i % 3 === 1;
+                    stars.push({
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        r: 0.8 + Math.random() * 1.5,
+                        vy: 0.08 + Math.random() * 0.22,
+                        phase: Math.random() * Math.PI * 2,
+                        alpha: 0.22 + Math.random() * 0.42,
+                        color: violet ? '196, 181, 253' : (cyan ? '165, 243, 252' : '226, 232, 240')
+                    });
+                }
+
+                let t = 0;
+                function frame() {
+                    ctx.clearRect(0, 0, w, h);
+                    t += 0.016;
+                    for (const s of stars) {
+                        if (!reduceMotion) {
+                            s.y -= s.vy;
+                            if (s.y < -10) {
+                                s.y = h + 10;
+                                s.x = Math.random() * w;
+                            }
+                        }
+                        const twinkle = 0.65 + Math.sin(t * 1.5 + s.phase) * 0.35;
+                        ctx.fillStyle = 'rgba(' + s.color + ',' + (s.alpha * twinkle) + ')';
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    if (!reduceMotion) requestAnimationFrame(frame);
+                }
+                frame();
+            })();
+
+            document.addEventListener('i18n:updated', (e) => {
+                if (e.detail && e.detail.lang) {
+                    currentLang = e.detail.lang;
+                    document.documentElement.lang = currentLang;
+                    document.title = currentLang === 'en' ? 'Kuytu | HisVera' : 'Kuytu | HisVera';
+                    renderPoemPreview(currentLang, currentWhisper);
+                    syncScreenshotsLang(currentLang);
+                    syncStickyPlatform();
+                }
+            });
+
+            renderPoemPreview(currentLang, currentWhisper);
+            syncScreenshotsLang(currentLang);
+        })();
+    </script>
+</body>
+</html>

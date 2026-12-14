@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HisVera | Bağımsız Mobil Uygulama Stüdyosu — His, Kuytu &amp; ChronoVera</title>
+    <link rel="icon" type="image/jpeg" href="assets/images/HisVera.jpg">
+    <meta name="description"
+        content="HisVera — Bağımsız mobil uygulama stüdyosu. Duygu Haritası His, yapay zekâ şiir sığınağı Kuytu ve zaman rezonansı deneyimi ChronoVera’yı keşfedin.">
+    <link rel="canonical" href="https://hisvera.com/">
+
+    <!-- Open Graph / Social Link Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HisVera">
+    <meta property="og:url" content="https://hisvera.com/">
+    <meta property="og:title" content="HisVera — His, Kuytu &amp; ChronoVera">
+    <meta property="og:description"
+        content="Duygu Haritası His, sessiz sığınak Kuytu ve zaman rezonansı deneyimi ChronoVera. iOS &amp; Android’de ücretsiz keşfedin.">
+    <meta property="og:image" content="https://hisvera.com/assets/images/his-og-share.jpg">
+    <meta property="og:image:secure_url" content="https://hisvera.com/assets/images/his-og-share.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://hisvera.com/">
+    <meta name="twitter:title" content="HisVera — His, Kuytu &amp; ChronoVera">
+    <meta name="twitter:description"
+        content="Duygu Haritası His, sessiz sığınak Kuytu ve zaman rezonansı deneyimi ChronoVera.">
+    <meta name="twitter:image" content="https://hisvera.com/assets/images/his-og-share.jpg">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+        .hero .title,
+        .section-header h2 {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-weight: 400;
+            letter-spacing: -0.015em;
+        }
+        .hero .title {
+            font-size: clamp(3.4rem, 7vw, 5.2rem);
+            line-height: 1;
+        }
+        .section-header h2 {
+            font-size: clamp(2.2rem, 4.2vw, 3.1rem);
+            line-height: 1.12;
+        }
+        .hv-phone-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 0.85rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            text-decoration: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+        }
+        .hv-phone-card:hover {
+            border-color: rgba(167, 139, 250, 0.65);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5), 0 0 22px rgba(139, 92, 246, 0.25);
+            transform: translateY(-2px);
+        }
+        .hv-phone-card.his {
+            animation: float 7s infinite alternate-reverse ease-in-out;
+            border-color: rgba(244, 63, 94, 0.32);
+        }
+        .hv-phone-card.his:hover {
+            border-color: rgba(251, 146, 60, 0.78);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5), 0 0 22px rgba(244, 63, 94, 0.25);
+        }
+        .hv-phone-card.kuytu {
+            animation: float 6s infinite alternate ease-in-out;
+        }
+        .cv-hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            border-radius: 999px;
+            padding: 6px 14px 6px 10px;
+            margin-bottom: 1.25rem;
+            text-decoration: none;
+            color: #f8fafc;
+            font-size: 0.85rem;
+            font-weight: 500;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35), 0 0 20px rgba(245, 158, 11, 0.14);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            flex-wrap: wrap;
+        }
+        .cv-hero-pill:hover {
+            transform: translateY(-2px);
+            border-color: rgba(245, 158, 11, 0.75);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 28px rgba(245, 158, 11, 0.28);
+        }
+        .cv-hero-pill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #f59e0b;
+            box-shadow: 0 0 10px #f59e0b;
+            flex-shrink: 0;
+            animation: cvPulse 1.8s infinite ease-in-out;
+        }
+        @keyframes cvPulse {
+            0%, 100% { opacity: 0.65; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.25); }
+        }
+        .cv-hero-pill-badge {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #05070a;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+        .cv-hero-pill-text {
+            color: #fde68a;
+            font-weight: 600;
+        }
+        .cv-hero-pill-arrow {
+            color: #f59e0b;
+            font-size: 0.78rem;
+            transition: transform 0.25s ease;
+        }
+        .cv-hero-pill:hover .cv-hero-pill-arrow {
+            transform: translateX(3px);
+        }
+
+        .cv-phone-card {
+            background: rgba(245, 158, 11, 0.08);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            border-radius: 20px;
+            padding: 0.85rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), 0 0 16px rgba(245, 158, 11, 0.12);
+            animation: float 6.5s infinite alternate ease-in-out;
+            text-decoration: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+        }
+        .cv-phone-card:hover {
+            border-color: rgba(245, 158, 11, 0.8);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5), 0 0 24px rgba(245, 158, 11, 0.28);
+            transform: translateY(-2px);
+        }
+
+        .hv-hero-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            margin-top: 1.35rem;
+        }
+        .hv-hero-socials {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .hv-hero-socials a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #94a3b8;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .hv-hero-socials a:hover {
+            color: #ffffff;
+            border-color: rgba(167, 139, 250, 0.6);
+            background: rgba(139, 92, 246, 0.18);
+            transform: translateY(-2px);
+        }
+        .hv-mail-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.48rem;
+            padding: 0.48rem 0.95rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.83rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .hv-mail-pill:hover {
+            color: #e9d5ff;
+            border-color: rgba(167, 139, 250, 0.5);
+            background: rgba(139, 92, 246, 0.14);
+        }
+        .hv-card-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.48rem;
+            padding: 0.48rem 0.95rem;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(245, 158, 11, 0.16));
+            border: 1px solid rgba(251, 191, 36, 0.42);
+            color: #fde68a;
+            text-decoration: none;
+            font-size: 0.83rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .hv-card-pill:hover {
+            color: #ffffff;
+            border-color: rgba(251, 191, 36, 0.78);
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(245, 158, 11, 0.26));
+            box-shadow: 0 8px 22px rgba(245, 158, 11, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Intermittent Corner-Only Proje: Gri Clue & Phone-Scoped Shadow Ghost */
+        .gri-corner-clue {
+            position: absolute;
+            z-index: 8;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 9px;
+            border-radius: 9px;
+            background: rgba(5, 7, 10, 0.9);
+            border: 1px dashed rgba(244, 63, 94, 0.55);
+            color: #fda4af;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), 0 0 14px rgba(244, 63, 94, 0.22);
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.94);
+            transition: opacity 0.45s ease, transform 0.35s ease, border-color 0.25s ease;
+        }
+        .gri-corner-clue.visible {
+            opacity: 0.92;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+        .gri-corner-clue:hover {
+            opacity: 1;
+            border-style: solid;
+            border-color: #f43f5e;
+            color: #ffffff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8), 0 0 20px rgba(244, 63, 94, 0.45);
+        }
+        .gri-corner-clue.pos-tl { top: 12px; left: 12px; }
+        .gri-corner-clue.pos-tr { top: 12px; right: 12px; }
+        .gri-corner-clue.pos-bl { bottom: 26px; left: 12px; }
+        .gri-corner-clue.pos-br { bottom: 26px; right: 12px; }
+        .gri-clue-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #f43f5e;
+            box-shadow: 0 0 8px #f43f5e;
+            flex-shrink: 0;
+            animation: griFlicker 2.2s infinite;
+        }
+        @keyframes griFlicker {
+            0%, 100%, 42%, 48% { opacity: 1; }
+            44%, 46% { opacity: 0.22; }
+            78% { opacity: 0.52; }
+        }
+
+        .phone-shadow-ghost {
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(244, 63, 94, 0.38) 0%, rgba(5, 7, 10, 0.9) 64%, transparent 100%);
+            box-shadow: 0 0 22px rgba(244, 63, 94, 0.35), inset 0 0 8px rgba(0, 0, 0, 0.92);
+            pointer-events: none;
+            z-index: 7;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.55s ease;
+            opacity: 0;
+            filter: blur(0.6px);
+        }
+        .phone-shadow-ghost.active {
+            opacity: 0.78;
+        }
+        .phone-ghost-eyes {
+            position: absolute;
+            top: 34%;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+        }
+        .phone-ghost-eyes span {
+            width: 3.5px;
+            height: 3.5px;
+            background: #ffffff;
+            box-shadow: 0 0 7px #f43f5e;
+            border-radius: 50%;
+            display: block;
+        }
+        .phone-ghost-whisper {
+            position: absolute;
+            bottom: -21px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.63rem;
+            color: #fda4af;
+            background: rgba(5, 7, 10, 0.86);
+            padding: 2px 7px;
+            border-radius: 6px;
+            border: 1px solid rgba(244, 63, 94, 0.32);
+            letter-spacing: 0.4px;
+            opacity: 0;
+            transition: opacity 0.38s ease;
+            text-shadow: 0 0 8px rgba(244, 63, 94, 0.7);
+        }
+        .phone-shadow-ghost.speaking .phone-ghost-whisper {
+            opacity: 1;
+        }
+
+        /* Refined Studio About & Two-Channel Direct Mail */
+        .hv-about-card {
+            padding: 3rem 2.75rem;
+            text-align: center;
+            background: linear-gradient(155deg, rgba(22, 34, 59, 0.85), rgba(15, 23, 42, 0.9));
+        }
+        .hv-about-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            background: rgba(139, 92, 246, 0.16);
+            border: 1px solid rgba(167, 139, 250, 0.36);
+            color: #ddd6fe;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .hv-about-heading {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(2rem, 3.6vw, 2.75rem);
+            font-weight: 400;
+            line-height: 1.15;
+            color: #ffffff;
+            margin-bottom: 1.1rem;
+        }
+        .hv-about-lead {
+            max-width: 68ch;
+            margin: 0 auto 1rem;
+            font-size: 1.08rem;
+            line-height: 1.8;
+            color: #e2e8f0;
+        }
+        .hv-about-lead strong {
+            color: #ffffff;
+        }
+        .hv-about-sig {
+            max-width: 64ch;
+            margin: 0.25rem auto 1.85rem;
+            font-size: 1.04rem;
+            line-height: 1.75;
+            color: #cbd5e1;
+            font-style: italic;
+        }
+        .hv-hero-motto {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            max-width: 100%;
+            margin: 1.15rem 0 0;
+            padding: 0.45rem 0.95rem;
+            border-left: 2px solid rgba(167, 139, 250, 0.78);
+            border-radius: 0 12px 12px 0;
+            background: rgba(139, 92, 246, 0.09);
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1.15rem, 2vw, 1.42rem);
+            line-height: 1.35;
+            color: #e9d5ff;
+        }
+        .hv-hero-motto i {
+            color: #38bdf8;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+        .hv-motto-callout {
+            max-width: 680px;
+            margin: 0 auto 2rem;
+            padding: 1.45rem 1.75rem;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(6, 182, 212, 0.09));
+            border: 1px solid rgba(167, 139, 250, 0.34);
+            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.38);
+            position: relative;
+        }
+        .hv-motto-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #c4b5fd;
+            margin-bottom: 0.55rem;
+        }
+        .hv-motto-quote {
+            margin: 0;
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1.4rem, 2.8vw, 1.95rem);
+            line-height: 1.32;
+            color: #ffffff;
+            text-shadow: 0 4px 20px rgba(139, 92, 246, 0.25);
+        }
+        .hv-direct-mail-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.85rem;
+            width: 100%;
+            max-width: 780px;
+            margin: 0.65rem auto 0;
+        }
+        .hv-mail-pill-card {
+            flex: 1 1 280px;
+            max-width: 370px;
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 0.72rem 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .hv-mail-pill-card:hover {
+            border-color: rgba(167, 139, 250, 0.45);
+            background: rgba(20, 29, 48, 0.88);
+        }
+        .hv-mail-pill-info {
+            text-align: left;
+            min-width: 0;
+        }
+        .hv-mail-channel-badge {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #c4b5fd;
+            margin-bottom: 2px;
+        }
+        .hv-mail-pill-card.support .hv-mail-channel-badge {
+            color: #67e8f9;
+        }
+        .hv-mail-address {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #ffffff;
+            word-break: break-word;
+        }
+        .hv-mail-icon-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-shrink: 0;
+        }
+        .hv-mini-icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.05);
+            color: #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .hv-mini-icon-btn.primary {
+            background: rgba(139, 92, 246, 0.24);
+            border-color: rgba(167, 139, 250, 0.45);
+            color: #ede9fe;
+        }
+        .hv-mail-pill-card.support .hv-mini-icon-btn.primary {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: rgba(6, 182, 212, 0.45);
+            color: #cffafe;
+        }
+        .hv-mini-icon-btn:hover {
+            transform: translateY(-1px);
+            border-color: rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+        }
+
+        /* Interactive 10-Second App Matcher */
+        .hv-matcher-section {
+            padding: 1.5rem 5% 2.5rem;
+            position: relative;
+            z-index: 5;
+        }
+        .hv-matcher-box {
+            max-width: 1080px;
+            margin: 0 auto;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 26px;
+            padding: 2rem 2.2rem;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+        }
+        .hv-matcher-head {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .hv-matcher-title {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+            font-weight: 400;
+            color: #ffffff;
+            margin-bottom: 0.4rem;
+        }
+        .hv-matcher-sub {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+        }
+        .hv-matcher-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.9rem;
+        }
+        .hv-matcher-opt {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            padding: 1.05rem 1.1rem;
+            color: #f8fafc;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+        .hv-matcher-opt:hover {
+            transform: translateY(-2px);
+            border-color: rgba(167, 139, 250, 0.45);
+            background: rgba(139, 92, 246, 0.1);
+        }
+        .hv-matcher-opt.active {
+            border-color: var(--match-color, #a78bfa);
+            background: rgba(139, 92, 246, 0.16);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), 0 0 20px rgba(139, 92, 246, 0.18);
+        }
+        .hv-matcher-opt-top {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 700;
+            font-size: 0.96rem;
+            line-height: 1.35;
+        }
+        .hv-matcher-opt-sub {
+            font-size: 0.82rem;
+            color: #94a3b8;
+            line-height: 1.45;
+        }
+        .hv-matcher-result {
+            margin-top: 1.15rem;
+            padding: 1.05rem 1.25rem;
+            border-radius: 18px;
+            background: rgba(9, 13, 27, 0.85);
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+        .hv-matcher-res-left {
+            display: flex;
+            align-items: center;
+            gap: 0.95rem;
+            min-width: 0;
+            flex: 1 1 280px;
+        }
+        .hv-matcher-res-left img {
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .hv-matcher-res-app {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+        .hv-matcher-res-desc {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            line-height: 1.45;
+        }
+
+        @media (max-width: 900px) {
+            .hv-matcher-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            .hv-hero-meta {
+                justify-content: center;
+            }
+            .hv-hero-motto {
+                margin-left: auto;
+                margin-right: auto;
+                justify-content: center;
+                border-left: none;
+                border: 1px solid rgba(167, 139, 250, 0.28);
+                border-radius: 12px;
+            }
+            .hv-about-card {
+                padding: 2rem 1.35rem;
+            }
+            .hv-motto-callout {
+                padding: 1.2rem 1.15rem;
+            }
+            .hv-matcher-box {
+                padding: 1.5rem 1.2rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hv-phone-card.his,
+            .hv-phone-card.kuytu,
+            .cv-phone-card,
+            .gri-clue-dot {
+                animation: none !important;
+            }
+            .phone-shadow-ghost {
+                display: none;
+            }
+        }
+    </style>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D0DRJXGNWT"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-D0DRJXGNWT');
+    </script>
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-logo">
+            <img src="assets/images/HisVera.jpg" alt="HisVera Logo">
+            <h2>HisVera</h2>
+        </div>
+    </div>
+
+    <div class="background-effects">
+        <div class="glow blob-1"></div>
+        <div class="glow blob-2"></div>
+    </div>
+
+    <nav class="navbar">
+        <a href="#ana-sayfa" class="logo hv-logo-anim" style="text-decoration:none;">HisVera</a>
+        <div class="mobile-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('active')">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#ana-sayfa" data-i18n="nav.home">Ana Sayfa</a></li>
+            <li><a href="#uygulamalar" data-i18n="nav.apps">Uygulamalarımız</a></li>
+            <li><a href="#hakkimizda" data-i18n="nav.about">Hakkımızda</a></li>
+            <li><a href="gunun-hissi" style="display: inline-flex; align-items: center; gap: 6px; color: #fde68a; font-weight: 600;"><i class="fa-solid fa-wand-magic-sparkles" style="font-size: 0.85rem;"></i> <span data-i18n="nav.mood_card">His Kartı</span></a></li>
+            <li style="display: none;"><a href="uyum.html" style="color: #c084fc; font-weight: 600;"><i
+                        class="fa-solid fa-wand-magic-sparkles"></i> Aura Testi</a></li>
+            <li><a href="#iletisim" data-i18n="nav.contact">İletişim</a></li>
+            <li class="lang-switcher">
+                <a href="#" data-lang-switch="tr" class="active-lang" style="font-weight:600; font-size: 0.9rem;">TR</a>
+                <span style="color:var(--text-muted); font-size: 0.9rem;">|</span>
+                <a href="#" data-lang-switch="en" style="font-size: 0.9rem;">EN</a>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="ana-sayfa" class="hero">
+            <div class="hero-content">
+                <a href="chronovera.html#bekleme-listesi" class="cv-hero-pill">
+                    <span class="cv-hero-pill-dot" aria-hidden="true"></span>
+                    <span class="cv-hero-pill-badge" data-i18n="index.hero.cv_pill_badge">KAPALI BETA</span>
+                    <span class="cv-hero-pill-text" data-i18n="index.hero.cv_pill_text">ChronoVera davetiye başvuruları açıldı</span>
+                    <i class="fa-solid fa-arrow-right cv-hero-pill-arrow" aria-hidden="true"></i>
+                </a>
+                <h2 class="subtitle" id="typewriter-text"></h2>
+                <h1 class="title">HisVera</h1>
+                <p class="description" data-i18n="index.hero.desc">
+                    HisVera, sade, yenilikçi ve kullanıcı odaklı mobil uygulamalar geliştiren bağımsız bir uygulama
+                    geliştiricisidir. Sosyal deneyimler, duygusal paylaşımlar ve oyunlar üzerine projeler üretmektedir.
+                </p>
+                <div class="cta-buttons" style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+                    <a href="#uygulamalar" class="btn primary" data-i18n="index.hero.btn_explore">Uygulamaları Keşfet</a>
+                    <a href="#iletisim" class="btn secondary" data-i18n="index.hero.btn_contact">İletişime Geç</a>
+                </div>
+                <div class="hv-hero-meta">
+                    <div class="hv-hero-socials">
+                        <a href="https://www.linkedin.com/company/hisvera-studio" target="_blank" title="Hisvera Studio LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://www.instagram.com/hisvera.studio" target="_blank" title="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@hisvera" target="_blank" title="YouTube" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://www.tiktok.com/@hisvera.studio" target="_blank" title="TikTok" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="https://www.reddit.com/user/HisVera" target="_blank" title="Reddit" aria-label="Reddit"><i class="fa-brands fa-reddit-alien"></i></a>
+                    </div>
+                    <a href="mailto:hello@hisvera.com" class="hv-mail-pill">
+                        <i class="fa-regular fa-envelope"></i>
+                        <span>hello@hisvera.com</span>
+                    </a>
+                    <a href="gunun-hissi" class="hv-card-pill">
+                        <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                        <span data-i18n="nav.mood_card">His Kartı</span>
+                    </a>
+                </div>
+                <p class="hv-hero-motto">
+                    <i class="fa-regular fa-compass" aria-hidden="true"></i>
+                    <span data-i18n="index.hero.motto">“Arzı ölçmek kolay, zor olan ruhun haritası.”</span>
+                </p>
+            </div>
+            <div class="hero-image">
+                <div class="floating-phone" id="heroPhoneMockup">
+                    <div class="phone-screen" id="heroPhoneScreen"
+                        style="position: relative; overflow: hidden; background: #0f172a; padding: 1.25rem 1.15rem 1.85rem; display: flex; flex-direction: column; justify-content: center; gap: 1.05rem;">
+                        <!-- Intermittent Corner-Only Proje: Gri Clue -->
+                        <a href="proje-gri.html" id="griCornerClue" class="gri-corner-clue pos-br" title="Dosya: GRİ">
+                            <span class="gri-clue-dot" aria-hidden="true"></span>
+                            <span data-i18n="index.hero.gri_clue_tag">SİNYAL // GRİ</span>
+                            <i class="fa-regular fa-eye" style="color: #f43f5e;" aria-hidden="true"></i>
+                        </a>
+
+                        <!-- Intermittent Phone-Scoped Shadow Ghost -->
+                        <div class="phone-shadow-ghost" id="phoneShadowGhost" aria-hidden="true">
+                            <div class="phone-ghost-eyes"><span></span><span></span></div>
+                            <div class="phone-ghost-whisper" id="phoneGhostWhisper">az önce oradaydın...</div>
+                        </div>
+
+                        <!-- İç arka plan efektleri -->
+                        <div class="glow"
+                            style="position: absolute; top: -10%; left: -20%; width: 250px; height: 250px; background: var(--primary); opacity: 0.3; border-radius: 50%; filter: blur(50px);">
+                        </div>
+                        <div class="glow"
+                            style="position: absolute; bottom: -10%; right: -20%; width: 250px; height: 250px; background: var(--secondary); opacity: 0.3; border-radius: 50%; filter: blur(50px);">
+                        </div>
+
+                        <!-- Üst Başlık -->
+                        <div style="z-index: 2; text-align: center;">
+                            <img src="assets/images/HisVera.jpg" alt="HisVera Logo"
+                                style="width: 54px; height: 54px; border-radius: 17px; border: 2px solid rgba(255,255,255,0.1); box-shadow: 0 10px 20px rgba(0,0,0,0.5); object-fit: cover; margin-bottom: 0.45rem; display: inline-block;">
+                            <h3 style="font-size: 1.55rem; font-weight: 800; color: white; letter-spacing: 1px; line-height: 1.15;">HisVera</h3>
+                            <p style="font-size: 0.75rem; color: var(--secondary); text-transform: uppercase; letter-spacing: 2px; margin-top: 3px;"
+                                data-i18n="index.hero.digital_studio">Dijital Stüdyo</p>
+                        </div>
+
+                        <!-- Uygulama Kartları (Tıklanabilir) -->
+                        <div style="z-index: 2; display: flex; flex-direction: column; gap: 0.72rem;">
+                            <!-- His Kartı -->
+                            <a href="his-noktasi" class="hv-phone-card his" style="padding: 0.78rem 0.92rem; gap: 0.82rem;">
+                                <img src="assets/images/his-noktas%C4%B1-logo.png" alt="His"
+                                    style="width: 44px; height: 44px; border-radius: 12px; object-fit: cover; box-shadow: 0 5px 15px rgba(0,0,0,0.3);">
+                                <div style="text-align: left; flex: 1; min-width: 0;">
+                                    <div style="font-size: 0.98rem; font-weight: 600; color: white; line-height: 1.2; display: flex; align-items: center; justify-content: space-between; gap: 6px;">
+                                        <span>His</span>
+                                        <i class="fa-solid fa-arrow-right" style="font-size: 0.72rem; color: #fb923c;"></i>
+                                    </div>
+                                    <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 3px;"
+                                        data-i18n="index.hero.his_desc">Duygularla iz bırak</div>
+                                </div>
+                            </a>
+
+                            <!-- Kuytu Kartı -->
+                            <a href="kuytu" class="hv-phone-card kuytu" style="padding: 0.78rem 0.92rem; gap: 0.82rem;">
+                                <img src="assets/images/kuytu%20logo.png" alt="Kuytu"
+                                    style="width: 44px; height: 44px; border-radius: 12px; object-fit: cover; box-shadow: 0 5px 15px rgba(0,0,0,0.3);">
+                                <div style="text-align: left; flex: 1; min-width: 0;">
+                                    <div style="font-size: 0.98rem; font-weight: 600; color: white; line-height: 1.2; display: flex; align-items: center; justify-content: space-between; gap: 6px;">
+                                        <span>Kuytu</span>
+                                        <i class="fa-solid fa-arrow-right" style="font-size: 0.72rem; color: #a78bfa;"></i>
+                                    </div>
+                                    <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 3px;"
+                                        data-i18n="index.hero.kuytu_desc">AI Şiir &amp; Sesli Fısıltı</div>
+                                </div>
+                            </a>
+
+                            <!-- ChronoVera Kartı -->
+                            <a href="chronovera.html#bekleme-listesi" class="cv-phone-card" style="padding: 0.78rem 0.92rem; gap: 0.82rem;">
+                                <img src="assets/images/chronovera_logo.jpg" alt="ChronoVera"
+                                    style="width: 44px; height: 44px; border-radius: 12px; object-fit: cover; box-shadow: 0 5px 15px rgba(245, 158, 11, 0.25);">
+                                <div style="text-align: left; flex: 1; min-width: 0;">
+                                    <div style="font-size: 0.98rem; font-weight: 600; color: #fff; line-height: 1.2; display: flex; align-items: center; justify-content: space-between; gap: 6px;">
+                                        <span>ChronoVera</span>
+                                        <i class="fa-solid fa-arrow-right" style="font-size: 0.72rem; color: #f59e0b;"></i>
+                                    </div>
+                                    <div style="font-size: 0.72rem; color: #fde68a; margin-top: 3px;"
+                                        data-i18n="index.hero.chronovera_desc">Kapalı Beta • Davetiye Al</div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Alt Çizgi (iOS style home bar) -->
+                        <div
+                            style="position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); width: 35%; height: 5px; background: rgba(255,255,255,0.2); border-radius: 10px; z-index: 2;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10-SECOND INTERACTIVE APP MATCHER -->
+        <section id="kesfet-rehber" class="hv-matcher-section" aria-labelledby="matcherHeading">
+            <div class="hv-matcher-box">
+                <div class="hv-matcher-head">
+                    <span class="hv-about-eyebrow" style="margin-bottom: 0.65rem;" data-i18n="index.matcher.eyebrow">10 SANİYEDE KEŞFET</span>
+                    <h2 id="matcherHeading" class="hv-matcher-title" data-i18n="index.matcher.title">Şu an hangisine ihtiyacın var?</h2>
+                    <p class="hv-matcher-sub" data-i18n="index.matcher.subtitle">Ruh haline en yakın cümleyi seç, seni doğru HisVera dünyasına götürelim.</p>
+                </div>
+
+                <div class="hv-matcher-grid" id="hvMatcherOptions">
+                    <button type="button" class="hv-matcher-opt active" data-match="kuytu" style="--match-color: #a78bfa;">
+                        <span class="hv-matcher-opt-top"><i class="fa-solid fa-moon" style="color: #a78bfa;"></i><span data-i18n="index.matcher.opt1_title">İçimi kimse bilmeden dökmek istiyorum</span></span>
+                        <span class="hv-matcher-opt-sub" data-i18n="index.matcher.opt1_sub">Yargısız, tamamen cihazımda kalan sessiz bir alan</span>
+                    </button>
+                    <button type="button" class="hv-matcher-opt" data-match="his" style="--match-color: #fb923c;">
+                        <span class="hv-matcher-opt-top"><i class="fa-solid fa-fire-flame-curved" style="color: #fb923c;"></i><span data-i18n="index.matcher.opt2_title">Bir yerin hissini görmek, fener bırakmak istiyorum</span></span>
+                        <span class="hv-matcher-opt-sub" data-i18n="index.matcher.opt2_sub">Yalnız olmadığımı hissettiren harita ve gece fenerleri</span>
+                    </button>
+                    <button type="button" class="hv-matcher-opt" data-match="chronovera" style="--match-color: #f59e0b;">
+                        <span class="hv-matcher-opt-top"><i class="fa-solid fa-hourglass-half" style="color: #f59e0b;"></i><span data-i18n="index.matcher.opt3_title">Zihni dinlendiren farklı bir oyun denemek istiyorum</span></span>
+                        <span class="hv-matcher-opt-sub" data-i18n="index.matcher.opt3_sub">Zamanın akışını hisseden sakin ve felsefi bir deneyim</span>
+                    </button>
+                </div>
+
+                <div class="hv-matcher-result" id="hvMatcherResult">
+                    <div class="hv-matcher-res-left">
+                        <img id="hvMatcherImg" src="assets/images/kuytu%20logo.png" alt="Kuytu">
+                        <div>
+                            <div id="hvMatcherApp" class="hv-matcher-res-app" data-i18n="index.matcher.opt1_app">Sana en yakın alan: Kuytu</div>
+                            <div id="hvMatcherDesc" class="hv-matcher-res-desc" data-i18n="index.matcher.opt1_desc">Buluta çıkmayan yerel günlük, sesli fısıltılar ve kelimelerini şiire dönüştüren AI Şiir Motoru.</div>
+                        </div>
+                    </div>
+                    <a id="hvMatcherCta" href="kuytu" class="btn primary" style="padding: 0.68rem 1.35rem; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 7px;">
+                        <span id="hvMatcherCtaLabel" data-i18n="index.matcher.opt1_cta">Kuytu’yu Keşfet</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="uygulamalar" class="apps">
+            <div class="section-header">
+                <h2 data-i18n="index.apps.title">Uygulamalarımız</h2>
+                <div class="line"></div>
+            </div>
+            <div class="app-grid">
+                <!-- App Card 1: His -->
+                <div class="app-card glass-card" data-tilt data-tilt-max="5" data-tilt-speed="400"
+                    data-tilt-perspective="1000"
+                    style="padding-top: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); transition: all 0.4s ease;"
+                    onmouseover="this.style.boxShadow='0 0 40px rgba(255, 65, 108, 0.3), 0 20px 40px rgba(0,0,0,0.6)'; this.style.borderColor='rgba(255, 65, 108, 0.5)';"
+                    onmouseout="this.style.boxShadow=''; this.style.borderColor='rgba(255,255,255,0.1)'; "
+                    onclick="window.location.href='his-noktasi'">
+                    <div style="position: absolute; top: 15px; left: 15px; background: linear-gradient(45deg, #f43f5e, #fb923c); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 800; z-index: 10; box-shadow: 0 0 20px rgba(244, 63, 94, 0.6); letter-spacing: 0.6px;"
+                        data-i18n="index.apps.badge_his2">v2.6 • iOS &amp; Android</div>
+                    <div
+                        style="width: calc(100% + 5rem); height: 250px; margin-left: -2.5rem; margin-top: -2.5rem; margin-bottom: 0; position: relative; background: #0f172a;">
+                        <img src="assets/images/his_bg_neon.png" alt="His Kapak"
+                            style="width: 100%; height: 100%; object-fit: cover; opacity: 1;">
+                        <!-- Gradient fade for smooth blend -->
+                        <div
+                            style="position: absolute; bottom: 0; left: 0; width: 100%; height: 30%; background: linear-gradient(to top, rgba(30, 41, 59, 1), transparent);">
+                        </div>
+                    </div>
+                    <div class="app-icon"
+                        style="background: #0f172a; box-shadow: none; z-index: 2; position: relative; margin-top: -25px; margin-bottom: 1.5rem; padding: 6px; border-radius: 24px;">
+                        <img src="assets/images/his-noktas%C4%B1-logo.png" alt="His Logo"
+                            style="width: 80px; height: 80px; border-radius: 18px; box-shadow: 0 15px 25px rgba(0,0,0,0.5); object-fit: cover; display: block;">
+                    </div>
+                    <div class="app-info">
+                        <h3>His <i class="fa-solid fa-arrow-right"
+                                style="font-size: 0.8rem; color: var(--primary); margin-left: 5px; vertical-align: middle;"></i>
+                        </h3>
+                        <p data-i18n="index.apps.his_desc">HİS baştan aşağı yenilendi! Yeni özellikler, Ruhani Geyik AI ve çok daha fazlasıyla duygularınızı haritada yepyeni bir boyutta paylaşın.</p>
+                        <div class="app-links" style="display: flex; gap: 0.5rem; width: 100%;">
+                            <a href="his-noktasi" class="btn primary"
+                                style="flex: 1; border-radius: 12px; padding: 0.6rem; text-align: center;"
+                                data-i18n="index.apps.btn_details">Detayları İncele</a>
+                            <button type="button" class="btn secondary btn-qr-trigger" data-app="his"
+                                style="border-radius: 12px; padding: 0.6rem 0.9rem; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;"
+                                title="QR ile İndir">
+                                <i class="fa-solid fa-qrcode"></i>
+                                <span data-i18n="index.apps.btn_qr">QR</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- App Card 2: Kuytu -->
+                <div class="app-card glass-card" data-tilt data-tilt-max="5" data-tilt-speed="400"
+                    data-tilt-perspective="1000"
+                    style="padding-top: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); transition: all 0.4s ease;"
+                    onmouseover="this.style.boxShadow='0 0 40px rgba(139, 92, 246, 0.3), 0 20px 40px rgba(0,0,0,0.6)'; this.style.borderColor='rgba(139, 92, 246, 0.5)';"
+                    onmouseout="this.style.boxShadow=''; this.style.borderColor='rgba(255,255,255,0.1)'; "
+                    onclick="window.location.href='kuytu'">
+                    <div style="position: absolute; top: 15px; right: 15px; background: linear-gradient(45deg, #8b5cf6, #d946ef); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 800; z-index: 10; box-shadow: 0 0 20px rgba(139, 92, 246, 0.6); letter-spacing: 1px;"
+                        data-i18n="index.apps.badge_kuytu_updated">iOS &amp; Android</div>
+                    <div
+                        style="width: calc(100% + 5rem); height: 250px; margin-left: -2.5rem; margin-top: -2.5rem; margin-bottom: 0; position: relative; background: #0f172a;">
+                        <img src="assets/images/kuytu_bg_new.png" alt="Kuytu Kapak"
+                            style="width: 100%; height: 100%; object-fit: cover; opacity: 1;">
+                        <!-- Gradient fade for smooth blend -->
+                        <div
+                            style="position: absolute; bottom: 0; left: 0; width: 100%; height: 30%; background: linear-gradient(to top, rgba(30, 41, 59, 1), transparent);">
+                        </div>
+                    </div>
+                    <div class="app-icon"
+                        style="background: #0f172a; box-shadow: none; z-index: 2; position: relative; margin-top: -25px; margin-bottom: 1.5rem; padding: 6px; border-radius: 24px;">
+                        <img src="assets/images/kuytu%20logo.png" alt="Kuytu Logo"
+                            style="width: 80px; height: 80px; border-radius: 18px; box-shadow: 0 15px 25px rgba(0,0,0,0.5); object-fit: cover; display: block;">
+                    </div>
+                    <div class="app-info">
+                        <h3>Kuytu <i class="fa-solid fa-arrow-right"
+                                style="font-size: 0.8rem; color: var(--primary); margin-left: 5px; vertical-align: middle;"></i>
+                        </h3>
+                        <p data-i18n="index.apps.kuytu_desc">Sessiz bir dijital günlük. Yargılanmadan hislerini kaydet,
+                            kelimelerin estetik bir şiire ve karanlıkta parlayan bir yıldıza dönüşsün.</p>
+                        <div class="app-links" style="display: flex; gap: 0.5rem; width: 100%;">
+                            <a href="kuytu" class="btn primary"
+                                style="flex: 1; border-radius: 12px; padding: 0.6rem; text-align: center;"
+                                data-i18n="index.apps.btn_details">Detayları İncele</a>
+                            <button type="button" class="btn secondary btn-qr-trigger" data-app="kuytu"
+                                style="border-radius: 12px; padding: 0.6rem 0.9rem; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;"
+                                title="QR ile İndir">
+                                <i class="fa-solid fa-qrcode"></i>
+                                <span data-i18n="index.apps.btn_qr">QR</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- App Card 3: Proje Gri Teaser -->
+                <div class="app-card glass-card glitch-card" data-tilt data-tilt-max="5" data-tilt-speed="400"
+                    data-tilt-perspective="1000"
+                    style="padding-top: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); transition: all 0.4s ease;"
+                    onmouseover="this.style.boxShadow='0 0 40px rgba(255, 255, 255, 0.2), 0 20px 40px rgba(0,0,0,0.6)'; this.style.borderColor='rgba(255, 255, 255, 0.4)';"
+                    onmouseout="this.style.boxShadow=''; this.style.borderColor='rgba(255,255,255,0.1)'; "
+                    onclick="window.location.href='proje-gri.html'">
+                    <div
+                        style="width: calc(100% + 5rem); height: 250px; margin-left: -2.5rem; margin-top: -2.5rem; margin-bottom: 0; position: relative; background: #000; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                        <video src="assets/video/gri-teaser.mp4" autoplay loop muted playsinline
+                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; filter: grayscale(100%);"></video>
+                        <i class="fa-solid fa-eye"
+                            style="font-size: 4rem; color: #fff; text-shadow: 0 0 20px rgba(255,255,255,0.3); z-index: 2; animation: pulse-glow 3s infinite;"></i>
+                        <!-- Gradient fade for smooth blend -->
+                        <div
+                            style="position: absolute; bottom: 0; left: 0; width: 100%; height: 40%; background: linear-gradient(to top, rgba(30, 41, 59, 1), transparent); z-index: 2;">
+                        </div>
+                    </div>
+                    <div class="app-info" style="text-align: center; margin-top: 2rem;">
+                        <h3 data-i18n="index.apps.coming_soon_title">Çok Yakında...</h3>
+                        <p data-i18n="index.apps.coming_soon_desc">Sizler için yeni, heyecan verici ve sıradışı bir
+                            dijital deneyim daha geliştiriyoruz. Bizi takipte kalın.</p>
+                        <div class="app-links" style="flex-wrap: wrap;">
+                            <button class="btn secondary"
+                                style="width: 100%; margin-bottom: 0.5rem; border-radius: 12px; padding: 0.6rem; cursor: pointer;"
+                                data-i18n="index.apps.btn_soon">Sırrını Koruyor</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- App Card 4: ChronoVera Teaser -->
+                <div class="app-card glass-card" data-tilt data-tilt-max="5" data-tilt-speed="400"
+                    data-tilt-perspective="1000"
+                    style="padding-top: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); transition: all 0.4s ease;"
+                    onmouseover="this.style.boxShadow='0 0 45px rgba(245, 158, 11, 0.35), 0 20px 40px rgba(0,0,0,0.7)'; this.style.borderColor='rgba(245, 158, 11, 0.5)';"
+                    onmouseout="this.style.boxShadow=''; this.style.borderColor='rgba(255,255,255,0.1)';"
+                    onclick="window.location.href='chronovera.html'">
+                    <div style="position: absolute; top: 15px; right: 15px; background: linear-gradient(45deg, #f59e0b, #d97706); color: #000; padding: 5px 15px; border-radius: 20px; font-size: 0.82rem; font-weight: 800; z-index: 10; box-shadow: 0 0 20px rgba(245, 158, 11, 0.5); letter-spacing: 1px;"
+                        data-i18n="index.apps.badge_chronovera">KAPALI BETA YAKINDA</div>
+                    <div
+                        style="width: calc(100% + 5rem); height: 250px; margin-left: -2.5rem; margin-top: -2.5rem; margin-bottom: 0; position: relative; background: #000;">
+                        <img src="assets/images/chronovera_cover.jpg" alt="ChronoVera Kapak"
+                            style="width: 100%; height: 100%; object-fit: cover; opacity: 0.95;">
+                        <!-- Gradient fade for smooth blend -->
+                        <div
+                            style="position: absolute; bottom: 0; left: 0; width: 100%; height: 35%; background: linear-gradient(to top, rgba(30, 41, 59, 1), transparent);">
+                        </div>
+                    </div>
+                    <div class="app-icon"
+                        style="background: #0b0f19; box-shadow: none; z-index: 2; position: relative; margin-top: -25px; margin-bottom: 1.5rem; padding: 6px; border-radius: 24px; border: 1px solid rgba(245, 158, 11, 0.3);">
+                        <img src="assets/images/chronovera_logo.jpg" alt="ChronoVera Logo"
+                            style="width: 80px; height: 80px; border-radius: 18px; box-shadow: 0 15px 25px rgba(0,0,0,0.6); object-fit: cover; display: block;">
+                    </div>
+                    <div class="app-info">
+                        <h3>ChronoVera <i class="fa-solid fa-arrow-right"
+                                style="font-size: 0.8rem; color: #f59e0b; margin-left: 5px; vertical-align: middle;"></i>
+                        </h3>
+                        <p data-i18n="index.apps.chronovera_desc">Zaman doğrusal değildir. İki dokunuş arasındaki mesafe
+                            evrenin akış hızını büküyor. Zihni dinlendiren, ruhları bağlayan felsefi ve atmosferik bir
+                            zaman rezonansı deneyimi.</p>
+                        <div class="app-links" style="display: flex; gap: 0.5rem; width: 100%;">
+                            <a href="chronovera.html#bekleme-listesi" class="btn primary"
+                                onclick="event.stopPropagation();"
+                                style="flex: 1.35; border-radius: 12px; padding: 0.6rem; text-align: center; background: linear-gradient(135deg, #f59e0b, #b45309); border: none; color: #000; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+                                <i class="fa-solid fa-key" style="font-size: 0.8rem;"></i>
+                                <span data-i18n="index.apps.btn_chronovera_invite">Davetiye Başvurusu</span>
+                            </a>
+                            <a href="chronovera.html" class="btn secondary"
+                                onclick="event.stopPropagation();"
+                                style="flex: 0.8; border-radius: 12px; padding: 0.6rem; text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: 5px;">
+                                <span data-i18n="index.apps.btn_chronovera_explore">İncele</span>
+                                <i class="fa-solid fa-arrow-right" style="font-size: 0.8rem;"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="hakkimizda" class="about">
+            <div class="section-header">
+                <h2 data-i18n="index.about.title">Hakkımızda</h2>
+                <div class="line"></div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 3rem; max-width: 1000px; margin: 0 auto;">
+
+                <!-- Geliştirici Açıklaması & Stüdyo Manifestosu -->
+                <div class="glass-card hv-about-card">
+                    <img src="assets/images/HisVera.jpg" alt="HisVera Studio"
+                        style="width: 112px; height: 112px; border-radius: 28px; margin-bottom: 1.25rem; border: 2px solid rgba(167, 139, 250, 0.55); object-fit: cover; box-shadow: 0 14px 30px rgba(0,0,0,0.5);">
+                    <div>
+                        <span class="hv-about-eyebrow" data-i18n="index.about.studio_eyebrow">BAĞIMSIZ DİJİTAL STÜDYO</span>
+                    </div>
+                    <h3 class="hv-about-heading" data-i18n="index.about.dev_title">Sessizliğin İçinde Anlamlı Deneyimler</h3>
+                    <p class="hv-about-lead" data-i18n="index.about.dev_p1">
+                        HisVera; insanların düşüncelerini, duygularını ve keşiflerini dijital dünyada yargılanmadan ifade edebilecekleri, tasarımın gürültü değil huzur ürettiği uygulamalar geliştiren bağımsız bir geliştirici stüdyosudur.
+                    </p>
+                    <p class="hv-about-lead" style="color: var(--text-muted);" data-i18n="index.about.dev_p2">
+                        Amacımız; sade, anlamlı ve kullanıcı odaklı deneyimler oluşturarak insanların günlük hayatına değer katmaktır. Duygu Haritası <strong>His</strong>, yerel gizlilik odaklı senin sığınağın <strong>Kuytu</strong> ve atmosferik zaman deneyimi <strong>ChronoVera</strong> başta olmak üzere, sosyal deneyimlerden oyunlara kadar farklı alanlarda yenilikçi projeler üretmeye devam ediyoruz.
+                    </p>
+                    <p class="hv-about-sig" data-i18n="index.about.dev_p3">
+                        Büyük reklam bütçeleri değil; samimiyet, erişilebilirlik ve incelikli detaylar üzerine kurulu bir dijital dünya.
+                    </p>
+
+                    <figure class="hv-motto-callout">
+                        <span class="hv-motto-label">
+                            <i class="fa-regular fa-compass" aria-hidden="true"></i>
+                            <span data-i18n="index.about.motto_label">HISVERA MANİFESTOSU</span>
+                        </span>
+                        <blockquote class="hv-motto-quote" data-i18n="index.about.motto_text">
+                            “Arzı ölçmek kolay, zor olan ruhun haritası.”
+                        </blockquote>
+                    </figure>
+
+                    <!-- Founder & Indie Developer Card -->
+                    <div class="founder-card" style="width: 100%;">
+                        <div class="founder-avatar-wrap">
+                            <img src="assets/images/onur.jpg" alt="Onur Öztürk">
+                        </div>
+                        <div class="founder-info">
+                            <span class="founder-tag" data-i18n="index.about.founder_tag">FOUNDER &amp; INDIE DEVELOPER</span>
+                            <h4 class="founder-name">Onur Öztürk</h4>
+                            <p class="founder-desc" data-i18n="index.about.founder_desc">İnsan psikolojisini, derin
+                                duyguları ve dijital estetiği bağımsız mobil projelerle buluşturan geliştirici vizyonu.
+                            </p>
+                        </div>
+                        <a href="onur" class="founder-btn">
+                            <span data-i18n="index.about.founder_btn">Geliştirici Hikayesi &amp; Portfolyo</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Marka Hikayesi Kartı -->
+                <div class="glass-card"
+                    style="padding: 2.8rem 2.5rem; text-align: left; background: linear-gradient(135deg, rgba(30,41,59,0.82), rgba(15,23,42,0.86));">
+                    <h3 class="hv-about-heading" style="color: var(--secondary); text-align: center; margin-bottom: 1.35rem;"
+                        data-i18n="index.about.story_title">Hisvera – Marka Hikayesi</h3>
+
+                    <p style="font-size: 1.25rem; line-height: 1.9; color: var(--text-color); margin-bottom: 1.5rem; text-align: center; font-weight: 600;"
+                        data-i18n="index.about.story_p1">
+                        Hisvera, insanların düşüncelerini, duygularını ve hayal güçlerini dijital dünyaya taşıma
+                        fikrinden doğdu.
+                    </p>
+
+                    <p style="font-size: 1.15rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 1.5rem;"
+                        data-i18n="index.about.story_p2">
+                        Her uygulama bir fikirle başlar. Bazen bir duygu, bazen bir düşünce, bazen de çözülmesi gereken
+                        bir bulmaca. Hisvera'nın amacı, bu fikirleri sade ve anlamlı mobil deneyimlere dönüştürmektir.
+                    </p>
+
+                    <p style="font-size: 1.15rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 3rem;"
+                        data-i18n="index.about.story_p3">
+                        Hisvera tarafından geliştirilen uygulamalar; insanların kendilerini ifade edebilecekleri, yeni
+                        şeyler keşfedebilecekleri ve keyifli zaman geçirebilecekleri dijital alanlar oluşturmayı
+                        hedefler.
+                    </p>
+
+                    <h4 style="font-size: 1.5rem; color: var(--primary); margin-bottom: 1.5rem; text-align: center;"
+                        data-i18n="index.about.values_title">Hisvera’nın yaklaşımı üç temel değer üzerine kuruludur:
+                    </h4>
+
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+                        <div
+                            style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); text-align: center;">
+                            <i class="fa-solid fa-leaf"
+                                style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                            <h5 style="font-size: 1.3rem; margin-bottom: 0.5rem;"
+                                data-i18n="index.about.val_simplicity">Sadelik</h5>
+                            <p style="color: var(--text-muted); font-size: 1rem;"
+                                data-i18n="index.about.val_simplicity_desc">Karmaşık olmayan, anlaşılır ve kullanıcı
+                                dostu deneyimler.</p>
+                        </div>
+                        <div
+                            style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); text-align: center;">
+                            <i class="fa-solid fa-heart"
+                                style="font-size: 2rem; color: #ef4444; margin-bottom: 1rem;"></i>
+                            <h5 style="font-size: 1.3rem; margin-bottom: 0.5rem;" data-i18n="index.about.val_meaning">
+                                Anlam</h5>
+                            <p style="color: var(--text-muted); font-size: 1rem;"
+                                data-i18n="index.about.val_meaning_desc">İnsanların düşüncelerine ve duygularına dokunan
+                                uygulamalar.</p>
+                        </div>
+                        <div
+                            style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); text-align: center;">
+                            <i class="fa-solid fa-compass"
+                                style="font-size: 2rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+                            <h5 style="font-size: 1.3rem; margin-bottom: 0.5rem;" data-i18n="index.about.val_discovery">
+                                Keşif</h5>
+                            <p style="color: var(--text-muted); font-size: 1rem;"
+                                data-i18n="index.about.val_discovery_desc">Yeni fikirler, oyunlar ve dijital deneyimler
+                                üretmek.</p>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; border-top: 1px solid var(--glass-border); padding-top: 2rem;">
+                        <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 1rem;"
+                            data-i18n="index.about.conclusion_p1">Bugün Hisvera; sosyal deneyimler, duygu paylaşımı ve
+                            oyunlar üzerine projeler geliştirmektedir.</p>
+                        <p style="font-size: 1.6rem; font-weight: 600; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"
+                            data-i18n="index.about.conclusion_p2">Yolculuk yeni başlıyor.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Whispers (Social Proof) Section -->
+        <section id="topluluk" class="whispers-section">
+            <div class="section-header">
+                <h2 data-i18n="index.community.title">Topluluk Fısıltıları</h2>
+                <div class="line"></div>
+            </div>
+            <p class="contact-subtitle-text" data-i18n="index.community.subtitle">Kuytu ve HİS kullanıcılarının
+                paylaştığı hisler ve yankılar.</p>
+
+            <div class="whispers-marquee-wrapper">
+                <div class="whispers-track">
+                    <!-- Kuytu 1 -->
+                    <div class="whisper-card kuytu">
+                        <i class="fa-solid fa-quote-left whisper-quote-icon"></i>
+                        <p class="whisper-text" data-i18n="index.community.quote_kuytu_1">
+                            "Dünyanın gürültüsünden kaçıp içimi dökebildiğim, yargılanmadığım tek sığınak. Yazdıklarımın
+                            geceye ve şiire dönüşmesi büyüleyici."
+                        </p>
+                        <div class="whisper-footer">
+                            <div class="whisper-author">
+                                <i class="fa-solid fa-feather-pointed" style="color: #34d399;"></i>
+                                <span data-i18n="index.community.author_kuytu_1">Bir Gece Yolcusu</span>
+                            </div>
+                            <span class="whisper-badge kuytu" data-i18n="index.community.tag_kuytu_1">Gece
+                                Fısıltısı</span>
+                        </div>
+                    </div>
+
+                    <!-- His 1 -->
+                    <div class="whisper-card his">
+                        <i class="fa-solid fa-quote-left whisper-quote-icon"></i>
+                        <p class="whisper-text" data-i18n="index.community.quote_his_1">
+                            "Haritada yaktığım fenerin bir başka şehirde birine ışık olduğunu görmek içimi ısıttı.
+                            Sosyal medyanın unutturduğu gerçek bir bağ."
+                        </p>
+                        <div class="whisper-footer">
+                            <div class="whisper-author">
+                                <i class="fa-solid fa-fire-flame-curved" style="color: #fb7185;"></i>
+                                <span data-i18n="index.community.author_his_1">HİS Gezgini</span>
+                            </div>
+                            <span class="whisper-badge his" data-i18n="index.community.tag_his_1">Fener Işığı</span>
+                        </div>
+                    </div>
+
+                    <!-- Kuytu 2 -->
+                    <div class="whisper-card kuytu">
+                        <i class="fa-solid fa-quote-left whisper-quote-icon"></i>
+                        <p class="whisper-text" data-i18n="index.community.quote_kuytu_2">
+                            "Gündüz kimseye anlatamadığım ağırlıkları buraya fısıldayıp hafifliyorum. Karanlık bir
+                            ormanda ateş başında oturup yalnız olmadığını bilmek gibi."
+                        </p>
+                        <div class="whisper-footer">
+                            <div class="whisper-author">
+                                <i class="fa-solid fa-moon" style="color: #34d399;"></i>
+                                <span data-i18n="index.community.author_kuytu_2">Sessiz Düşünür</span>
+                            </div>
+                            <span class="whisper-badge kuytu" data-i18n="index.community.tag_kuytu_2">İçsel Yankı</span>
+                        </div>
+                    </div>
+
+                    <!-- His 2 -->
+                    <div class="whisper-card his">
+                        <i class="fa-solid fa-quote-left whisper-quote-icon"></i>
+                        <p class="whisper-text" data-i18n="index.community.quote_his_2">
+                            "Yolda yürürken yanımdan geçen insanların bıraktığı his notlarını haritada keşfetmek çok
+                            büyüleyici. Şehir aniden canlanıyor."
+                        </p>
+                        <div class="whisper-footer">
+                            <div class="whisper-author">
+                                <i class="fa-solid fa-location-dot" style="color: #fb7185;"></i>
+                                <span data-i18n="index.community.author_his_2">Sokak Ozanı</span>
+                            </div>
+                            <span class="whisper-badge his" data-i18n="index.community.tag_his_2">Harita İzi</span>
+                        </div>
+                    </div>
+
+                    <!-- Kuytu 3 -->
+                    <div class="whisper-card kuytu">
+                        <i class="fa-solid fa-quote-left whisper-quote-icon"></i>
+                        <p class="whisper-text" data-i18n="index.community.quote_kuytu_3">
+                            "Ruhani Geyik ile sohbet etmek ve başkalarının samimi hislerini okumak içime huzur veriyor.
+                            Dijital dünyanın en naif köşesi."
+                        </p>
+                        <div class="whisper-footer">
+                            <div class="whisper-author">
+                                <i class="fa-solid fa-wand-magic-sparkles" style="color: #34d399;"></i>
+                                <span data-i18n="index.community.author_kuytu_3">Gökyüzü Meraklısı</span>
+                            </div>
+                            <span class="whisper-badge kuytu" data-i18n="index.community.tag_kuytu_3">Dinginlik</span>
+                        </div>
+                    </div>
+
+                    <!-- His 3 -->
+                    <div class="whisper-card his">
+                        <i class="fa-solid fa-quote-left whisper-quote-icon"></i>
+                        <p class="whisper-text" data-i18n="index.community.quote_his_3">
+                            "Yalnız olmadığımı hissettiren en özel deneyim. Aynı hüznü veya sevinci paylaşan bir
+                            yabancıyla görünmez bir köprü kurmak paha biçilemez."
+                        </p>
+                        <div class="whisper-footer">
+                            <div class="whisper-author">
+                                <i class="fa-solid fa-heart" style="color: #fb7185;"></i>
+                                <span data-i18n="index.community.author_his_3">Bir Ruhdaş</span>
+                            </div>
+                            <span class="whisper-badge his" data-i18n="index.community.tag_his_3">Kalp Bağı</span>
+                        </div>
+                    </div>
+
+                    <!-- DUPLICATE SET FOR SEAMLESS INFINITE LOOP -->
+                    <!-- Kuytu 1 (Loop) -->
+                    <div class="whisper-card kuytu" aria-hidden="true">
+                        <i class="fa-solid fa-quote-left whisper-quote-icon"></i>
+                        <p class="whisper-text" data-i18n="index.community.quote_kuytu_1">
+                            "Dünyanın gürültüsünden kaçıp içimi dökebildiğim, yargılanmadığım tek sığınak. Yazdıklarımın
+                            geceye ve şiire dönüşmesi büyüleyici."
+                        </p>
+                        <div class="whisper-footer">
+                            <div class="whisper-author">
+                                <i class="fa-solid fa-feather-pointed" style="color: #34d399;"></i>
+                                <span data-i18n="index.community.author_kuytu_1">Bir Gece Yolcusu</span>
+                            </div>
+                            <span class="whisper-badge kuytu" data-i18n="index.community.tag_kuytu_1">Gece
+                                Fısıltısı</span>
+                        </div>
+                    </div>
+
+                    <!-- His 1 (Loop) -->
+                    <div class="whisper-card his" aria-hidden="true">
+                        <i class="fa-solid fa-quote-left whisper-quote-icon"></i>
+                        <p class="whisper-text" data-i18n="index.community.quote_his_1">
+                            "Haritada yaktığım fenerin bir başka şehirde birine ışık olduğunu görmek içimi ısıttı.
+                            Sosyal medyanın unutturduğu gerçek bir bağ."
+                        </p>
+                        <div class="whisper-footer">
+                            <div class="whisper-author">
+                                <i class="fa-solid fa-fire-flame-curved" style="color: #fb7185;"></i>
+                                <span data-i18n="index.community.author_his_1">HİS Gezgini</span>
+                            </div>
+                            <span class="whisper-badge his" data-i18n="index.community.tag_his_1">Fener Işığı</span>
+                        </div>
+                    </div>
+
+                    <!-- Kuytu 2 (Loop) -->
+                    <div class="whisper-card kuytu" aria-hidden="true">
+                        <i class="fa-solid fa-quote-left whisper-quote-icon"></i>
+                        <p class="whisper-text" data-i18n="index.community.quote_kuytu_2">
+                            "Gündüz kimseye anlatamadığım ağırlıkları buraya fısıldayıp hafifliyorum. Karanlık bir
+                            ormanda ateş başında oturup yalnız olmadığını bilmek gibi."
+                        </p>
+                        <div class="whisper-footer">
+                            <div class="whisper-author">
+                                <i class="fa-solid fa-moon" style="color: #34d399;"></i>
+                                <span data-i18n="index.community.author_kuytu_2">Sessiz Düşünür</span>
+                            </div>
+                            <span class="whisper-badge kuytu" data-i18n="index.community.tag_kuytu_2">İçsel Yankı</span>
+                        </div>
+                    </div>
+
+                    <!-- His 2 (Loop) -->
+                    <div class="whisper-card his" aria-hidden="true">
+                        <i class="fa-solid fa-quote-left whisper-quote-icon"></i>
+                        <p class="whisper-text" data-i18n="index.community.quote_his_2">
+                            "Yolda yürürken yanımdan geçen insanların bıraktığı his notlarını haritada keşfetmek çok
+                            büyüleyici. Şehir aniden canlanıyor."
+                        </p>
+                        <div class="whisper-footer">
+                            <div class="whisper-author">
+                                <i class="fa-solid fa-location-dot" style="color: #fb7185;"></i>
+                                <span data-i18n="index.community.author_his_2">Sokak Ozanı</span>
+                            </div>
+                            <span class="whisper-badge his" data-i18n="index.community.tag_his_2">Harita İzi</span>
+                        </div>
+                    </div>
+
+                    <!-- Kuytu 3 (Loop) -->
+                    <div class="whisper-card kuytu" aria-hidden="true">
+                        <i class="fa-solid fa-quote-left whisper-quote-icon"></i>
+                        <p class="whisper-text" data-i18n="index.community.quote_kuytu_3">
+                            "Ruhani Geyik ile sohbet etmek ve başkalarının samimi hislerini okumak içime huzur veriyor.
+                            Dijital dünyanın en naif köşesi."
+                        </p>
+                        <div class="whisper-footer">
+                            <div class="whisper-author">
+                                <i class="fa-solid fa-wand-magic-sparkles" style="color: #34d399;"></i>
+                                <span data-i18n="index.community.author_kuytu_3">Gökyüzü Meraklısı</span>
+                            </div>
+                            <span class="whisper-badge kuytu" data-i18n="index.community.tag_kuytu_3">Dinginlik</span>
+                        </div>
+                    </div>
+
+                    <!-- His 3 (Loop) -->
+                    <div class="whisper-card his" aria-hidden="true">
+                        <i class="fa-solid fa-quote-left whisper-quote-icon"></i>
+                        <p class="whisper-text" data-i18n="index.community.quote_his_3">
+                            "Yalnız olmadığımı hissettiren en özel deneyim. Aynı hüznü veya sevinci paylaşan bir
+                            yabancıyla görünmez bir köprü kurmak paha biçilemez."
+                        </p>
+                        <div class="whisper-footer">
+                            <div class="whisper-author">
+                                <i class="fa-solid fa-heart" style="color: #fb7185;"></i>
+                                <span data-i18n="index.community.author_his_3">Bir Ruhdaş</span>
+                            </div>
+                            <span class="whisper-badge his" data-i18n="index.community.tag_his_3">Kalp Bağı</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="iletisim" class="contact">
+            <div class="section-header">
+                <h2 data-i18n="index.contact.title">Sorularınız mı var?</h2>
+                <div class="line"></div>
+            </div>
+            <p class="contact-subtitle-text" data-i18n="index.contact.subtitle">Aklınıza takılan sorular, geri
+                bildirimler veya iş birliği için bize her zaman ulaşabilirsiniz.</p>
+
+            <div class="contact-wrapper">
+                <!-- 1. Mini FAQ Accordion -->
+                <div class="contact-faq-wrap">
+                    <div class="faq-head-block">
+                        <div class="faq-header">
+                            <i class="fa-solid fa-circle-question"></i>
+                            <span data-i18n="index.contact.faq_title">Sıkça Sorulan Sorular</span>
+                        </div>
+                        <p class="faq-subtitle" data-i18n="index.contact.faq_subtitle">His, Kuytu, ChronoVera ve gizlilik yaklaşımımız hakkında en çok merak edilenler.</p>
+                    </div>
+
+                    <div class="faq-tabs" role="tablist" aria-label="FAQ Categories">
+                        <button type="button" class="faq-tab active" role="tab" aria-selected="true" data-faq-filter="all" data-i18n="index.contact.faq_tab_all">Tümü</button>
+                        <button type="button" class="faq-tab" role="tab" aria-selected="false" data-faq-filter="his" data-i18n="index.contact.faq_tab_his">His</button>
+                        <button type="button" class="faq-tab" role="tab" aria-selected="false" data-faq-filter="kuytu" data-i18n="index.contact.faq_tab_kuytu">Kuytu</button>
+                        <button type="button" class="faq-tab" role="tab" aria-selected="false" data-faq-filter="chrono" data-i18n="index.contact.faq_tab_chrono">ChronoVera</button>
+                        <button type="button" class="faq-tab" role="tab" aria-selected="false" data-faq-filter="general" data-i18n="index.contact.faq_tab_general">Genel &amp; Gizlilik</button>
+                        <button type="button" class="faq-tab gri-tab" role="tab" aria-selected="false" data-faq-filter="gri" data-i18n="index.contact.faq_tab_gri">Proje: Gri</button>
+                    </div>
+
+                    <div class="faq-list">
+                        <!-- Genel & Ekosistem SSS (8 Soru) -->
+                        <div class="faq-item" data-faq-cat="general">
+                            <button class="faq-question" type="button" aria-expanded="false">
+                                <span class="faq-q-main">
+                                    <span class="faq-tag tag-general" data-i18n="index.contact.faq_tag_privacy">Gizlilik</span>
+                                    <span data-i18n="index.contact.faq_q1">Kuytu, His ve web araçlarında gizliliğim nasıl korunuyor?</span>
+                                </span>
+                                <i class="fa-solid fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner" data-i18n="index.contact.faq_a1">
+                                    Kuytu’da yazdıkların ve sesli fısıltıların sunuculara gönderilmez; tamamen kendi cihazında kalır. His uygulamasında 3 gizlilik modu (Anonim İz, Herkese Açık, Gece Notu) ile paylaşım kontrolü tamamen sendedir ve veriler asla üçüncü taraflara satılmaz. Web’deki <a href="gunun-hissi">Bugünün His Kartı</a> demosu ise yalnızca tarayıcında çalışır; hiçbir metin veya seçim kaydedilmez.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-faq-cat="his">
+                            <button class="faq-question" type="button" aria-expanded="false">
+                                <span class="faq-q-main">
+                                    <span class="faq-tag tag-his" data-i18n="index.contact.faq_tag_his">His</span>
+                                    <span data-i18n="index.contact.faq_q2">His (Duygu Haritası) uygulamasında neler yapabilirim?</span>
+                                </span>
+                                <i class="fa-solid fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner" data-i18n="index.contact.faq_a2">
+                                    Hazır duygu paletinden seçim yapabilir, Duygu Aynası (AI) ile içindeki yeni bir hissi keşfedebilir ya da kendi özel ruh halini oluşturup bulunduğun sokağa iz bırakabilirsin; geceleri de <strong>Fener Yolu</strong> ile aynı göğün altındaki insanlara destek ışığı gönderebilirsin.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-faq-cat="kuytu">
+                            <button class="faq-question" type="button" aria-expanded="false">
+                                <span class="faq-q-main">
+                                    <span class="faq-tag tag-kuytu" data-i18n="index.contact.faq_tag_kuytu">Kuytu</span>
+                                    <span data-i18n="index.contact.faq_q3">Kuytu ile His arasındaki temel fark nedir?</span>
+                                </span>
+                                <i class="fa-solid fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner" data-i18n="index.contact.faq_a3">
+                                    <strong>Kuytu</strong>; tamamen sana ait, çevrimdışı gizliliğe sahip, yapay zekâ şiir motoru ve sesli fısıltılarla içine döndüğün sessiz sığınağındır. <strong>His</strong> ise harita üzerinde duygularını paylaşabildiğin ve ruhdaşlarınla görünmez bir bağ kurabildiğin topluluk deneyimidir.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-faq-cat="chrono">
+                            <button class="faq-question" type="button" aria-expanded="false">
+                                <span class="faq-q-main">
+                                    <span class="faq-tag tag-chrono" data-i18n="index.contact.faq_tag_chrono">ChronoVera</span>
+                                    <span data-i18n="index.contact.faq_q4">ChronoVera nedir ve Kapalı Beta’ya nasıl katılabilirim?</span>
+                                </span>
+                                <i class="fa-solid fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner" data-i18n="index.contact.faq_a4">
+                                    ChronoVera, “Zaman doğrusal değildir” fikri üzerine kurulu felsefi ve atmosferik bir zaman rezonansı deneyimidir. Şu an Kapalı Beta davetiyeleri açık; erken erişim için <a href="chronovera#bekleme-listesi">ChronoVera bekleme listesi</a> sayfasından hemen başvurabilirsin.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-faq-cat="general">
+                            <button class="faq-question" type="button" aria-expanded="false">
+                                <span class="faq-q-main">
+                                    <span class="faq-tag tag-general" data-i18n="index.contact.faq_tag_platform">Platform &amp; WCAG</span>
+                                    <span data-i18n="index.contact.faq_q5">Hangi cihazlarda mevcut ve erişilebilirlik desteği var mı?</span>
+                                </span>
+                                <i class="fa-solid fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner" data-i18n="index.contact.faq_a5">
+                                    <strong>His v2.6</strong>; iOS (iPhone, iPad, katlanabilir ekranlar) ve Android’de yayında olup VoiceOver, %200+ metin ölçekleme ve Yüksek Kontrast gibi WCAG erişilebilirlik standartlarını destekler (detaylar için <a href="accessibility">Erişilebilirlik sayfamız</a>). <strong>Kuytu</strong> da iOS (App Store) ve Android’de yayında; <strong>ChronoVera</strong> ise Kapalı Beta aşamasındadır.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-faq-cat="general">
+                            <button class="faq-question" type="button" aria-expanded="false">
+                                <span class="faq-q-main">
+                                    <span class="faq-tag tag-general" data-i18n="index.contact.faq_tag_free">Ücretsiz</span>
+                                    <span data-i18n="index.contact.faq_q6">Uygulamalar ücretsiz mi?</span>
+                                </span>
+                                <i class="fa-solid fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner" data-i18n="index.contact.faq_a6">
+                                    Evet. Hem His hem de Kuytu temel tüm özellikleriyle tamamen ücretsizdir. İsteğe bağlı Plus / Pro paketleri yalnızca bağımsız stüdyo gelişimini ve ek kozmetik/atmosfer özelliklerini desteklemek içindir.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-faq-cat="his">
+                            <button class="faq-question" type="button" aria-expanded="false">
+                                <span class="faq-q-main">
+                                    <span class="faq-tag tag-his" data-i18n="index.contact.faq_tag_demo">Web Demosu</span>
+                                    <span data-i18n="index.contact.faq_q7">Uygulamayı indirmeden önce His Kartı’nı deneyebilir miyim?</span>
+                                </span>
+                                <i class="fa-solid fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner" data-i18n="index.contact.faq_a7">
+                                    Evet! <a href="gunun-hissi">Bugünün His Kartı</a> sayfasında seçili duygu paletinden ruh halini, yoğunluğunu ve notunu belirleyip 9:16 Hikaye kartını indirerek deneyimi hemen test edebilirsin. Uygulamada ise bunlara ek olarak kendi özel ruh hallerini ve AI Duygu Aynası’nı kullanabilirsin.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" data-faq-cat="general">
+                            <button class="faq-question" type="button" aria-expanded="false">
+                                <span class="faq-q-main">
+                                    <span class="faq-tag tag-general" data-i18n="index.contact.faq_tag_support">İletişim</span>
+                                    <span data-i18n="index.contact.faq_q8">Destek, hata bildirimi veya iş birliği için hangi adresten ulaşmalıyım?</span>
+                                </span>
+                                <i class="fa-solid fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner" data-i18n="index.contact.faq_a8">
+                                    Genel sorular, basın ve iş birlikleri için <strong>hello@hisvera.com</strong>, teknik hesap veya uygulama desteği için <strong>support@hisvera.com</strong> (veya doğrudan <strong>his@hisvera.com</strong> / <strong>kuytu@hisvera.com</strong>) adresine yazabilir; ya da hemen aşağıdaki iletişim formunu kullanabilirsin.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Proje-Gri Sınıflandırılmış Arşiv Notları (3 Özel Soru) -->
+                        <div class="faq-classified-divider" data-faq-cat="gri">
+                            <div class="faq-classified-left">
+                                <span class="faq-classified-stamp" data-i18n="index.contact.faq_gri_badge">GİZLİ //
+                                    CLASSIFIED DOSYA</span>
+                                <span class="faq-classified-title" data-i18n="index.contact.faq_gri_title">Proje: Gri //
+                                    Arşiv Notları</span>
+                            </div>
+                            <a href="proje-gri" class="faq-classified-link" data-i18n="index.contact.faq_gri_open">Dosyaya Git →</a>
+                        </div>
+
+                        <div class="faq-item classified" data-faq-cat="gri">
+                            <button class="faq-question" type="button" aria-expanded="false">
+                                <span><i class="fa-solid fa-folder-closed"
+                                        style="margin-right: 8px; color: #c084fc;"></i><span
+                                        data-i18n="index.contact.faq_gri_q1">Proje-Gri hakkında ne
+                                        biliyoruz?</span></span>
+                                <i class="fa-solid fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner" data-i18n="index.contact.faq_gri_a1">
+                                    Kayıtlar eksik. Gözlemler tutarsız. Zaman zaman aynı olayın birden fazla kez
+                                    yaşandığı rapor ediliyor.<br><br>Arşivdeki son not ise oldukça kısa:<br><em>“Denek
+                                        uyanmayı reddediyor. Bilincinin bu aşamada neye tutunduğu öngörülemiyor. Kendi
+                                        döngüsünü kırmasını bekleyin.”</em><br><br>Bundan fazlası henüz bilinmiyor. Ya
+                                    da kayıtlar, bilmememiz gereken şeyleri saklıyor.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item classified" data-faq-cat="gri">
+                            <button class="faq-question" type="button" aria-expanded="false">
+                                <span><i class="fa-solid fa-clock-rotate-left"
+                                        style="margin-right: 8px; color: #c084fc;"></i><span
+                                        data-i18n="index.contact.faq_gri_q2">Proje-Gri ne zaman ortaya
+                                        çıkacak?</span></span>
+                                <i class="fa-solid fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner" data-i18n="index.contact.faq_gri_a2">
+                                    Takvimler bu proje için alışıldık şekilde işlemiyor.<br><br><em>Stüdyonun mühürlü
+                                        dosyasında zaman kırılmasına dair birkaç rakam fısıldanıyor. Ancak o satırları
+                                        bulmak, sislerin ardına bakabilenlere kalmış.</em><br><br><strong>Dosya henüz
+                                        kapatılmadı.</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item classified" data-faq-cat="gri">
+                            <button class="faq-question" type="button" aria-expanded="false">
+                                <span><i class="fa-solid fa-fingerprint"
+                                        style="margin-right: 8px; color: #c084fc;"></i><span
+                                        data-i18n="index.contact.faq_gri_q3">Proje-Gri dosyasındaki “Denek”
+                                        kim?</span></span>
+                                <i class="fa-solid fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner" data-i18n="index.contact.faq_gri_a3">
+                                    Dosyada bir isim yok. Geçmişine dair güvenilir bir kayıt da
+                                    bulunmuyor.<br><br>Yalnızca bir gözlem var: Denek, henüz adım atmadığı koridorlarda
+                                    yolunu kaybetmeden ilerliyor.<br><br>Bir açıklama arıyor olabilir. Belki de çoktan
+                                    bildiği bir şeyi yeniden bulmaya çalışıyordur.<br><br><strong>Peki, hiç yaşamadığın
+                                        bir şeyi nasıl hatırlarsın?</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-footer-bar">
+                        <span data-i18n="index.contact.faq_footer_hint">Aradığın cevabı bulamadın mı?</span>
+                        <a href="#contactFormSection" class="faq-footer-cta">
+                            <span data-i18n="index.contact.faq_footer_cta">Bize doğrudan yaz</span>
+                            <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 2. Category Quick Selection Cards -->
+                <div>
+                    <h3 class="contact-categories-title" data-i18n="index.contact.categories_title">Nasıl yardımcı
+                        olabiliriz?</h3>
+                    <div class="contact-categories-grid">
+                        <div class="contact-category-card" data-category="feedback">
+                            <div class="category-icon-wrap feedback">
+                                <i class="fa-solid fa-lightbulb"></i>
+                            </div>
+                            <div class="category-title" data-i18n="index.contact.cat_feedback_title">Fikir & Öneri</div>
+                            <div class="category-desc" data-i18n="index.contact.cat_feedback_desc">Uygulamalarımıza dair
+                                deneyim ve tavsiyelerinizi paylaşın.</div>
+                        </div>
+
+                        <div class="contact-category-card" data-category="collab">
+                            <div class="category-icon-wrap collab">
+                                <i class="fa-solid fa-handshake"></i>
+                            </div>
+                            <div class="category-title" data-i18n="index.contact.cat_collab_title">İş Birliği & Ortaklık
+                            </div>
+                            <div class="category-desc" data-i18n="index.contact.cat_collab_desc">Proje, etkinlik ve
+                                yaratıcı ortaklıklar için konuşalım.</div>
+                        </div>
+
+                        <div class="contact-category-card" data-category="support">
+                            <div class="category-icon-wrap support">
+                                <i class="fa-solid fa-headset"></i>
+                            </div>
+                            <div class="category-title" data-i18n="index.contact.cat_support_title">Destek & Yardım
+                            </div>
+                            <div class="category-desc" data-i18n="index.contact.cat_support_desc">Teknik bir aksaklık
+                                veya sorularınız için yardım alın.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Glassmorphic Contact Form -->
+                <div class="contact-form-card" id="contactFormSection">
+                    <h3 class="form-header-title">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                        <span data-i18n="index.contact.form_title">Bize Mesaj Gönderin</span>
+                    </h3>
+                    <form id="contactForm" autocomplete="off">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName" data-i18n="index.contact.form_name_label">Adınız /
+                                    Rumuzunuz</label>
+                                <input type="text" id="contactName" class="form-input"
+                                    data-i18n-placeholder="index.contact.form_name_placeholder"
+                                    placeholder="Örn: Deniz ya da Gezgin" minlength="2" maxlength="80" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail" data-i18n="index.contact.form_email_label">E-posta
+                                    Adresiniz</label>
+                                <input type="email" id="contactEmail" class="form-input"
+                                    data-i18n-placeholder="index.contact.form_email_placeholder"
+                                    placeholder="ornek@gmail.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactProject" data-i18n="index.contact.form_project_label">İlgili Uygulama / Alan</label>
+                                <select id="contactProject" class="form-select">
+                                    <option value="hisvera" data-i18n="index.contact.form_project_hisvera">HisVera Studio (Genel)</option>
+                                    <option value="his" data-i18n="index.contact.form_project_his">HİS Uygulaması</option>
+                                    <option value="kuytu" data-i18n="index.contact.form_project_kuytu">Kuytu Uygulaması</option>
+                                    <option value="chronovera" data-i18n="index.contact.form_project_chronovera">ChronoVera Oyunu</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactTopic" data-i18n="index.contact.form_topic_label">Konu</label>
+                                <select id="contactTopic" class="form-select">
+                                    <option value="general" data-i18n="index.contact.form_topic_general">Genel Soru</option>
+                                    <option value="feedback" data-i18n="index.contact.form_topic_feedback">Öneri & Geri
+                                        Bildirim</option>
+                                    <option value="collab" data-i18n="index.contact.form_topic_collab">İş Birliği</option>
+                                    <option value="support" data-i18n="index.contact.form_topic_support">Teknik Destek &
+                                        Hata</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactMessage" data-i18n="index.contact.form_message_label">Mesajınız</label>
+                            <textarea id="contactMessage" class="form-textarea"
+                                data-i18n-placeholder="index.contact.form_message_placeholder"
+                                placeholder="Düşüncelerinizi buraya yazın..." rows="4" required></textarea>
+                        </div>
+
+                        <button type="submit" id="btnSubmitContact" class="btn primary btn-submit-contact">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span data-i18n="index.contact.form_btn_submit">Mesajı Gönder</span>
+                        </button>
+
+                        <div id="contactSuccessMsg" class="contact-success-box" style="display: none;">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span data-i18n="index.contact.form_success">Mesajınız başarıyla iletildi! En kısa sürede
+                                dönüş yapacağız. ✨</span>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 4. Compact Direct Mail Pills (hello@ & support@) -->
+                <div class="contact-direct-wrap" style="width: 100%; padding-top: 0.85rem; padding-bottom: 0.85rem;">
+                    <span class="direct-mail-text" data-i18n="index.contact.direct_email_title">Veya doğrudan e-posta
+                        ile ulaşın</span>
+                    <div class="hv-direct-mail-row">
+                        <div class="hv-mail-pill-card">
+                            <div class="hv-mail-pill-info">
+                                <span class="hv-mail-channel-badge" data-i18n="index.contact.mail_hello_badge">İş Birliği, Basın &amp; Genel</span>
+                                <span class="hv-mail-address">hello@hisvera.com</span>
+                            </div>
+                            <div class="hv-mail-icon-actions">
+                                <button type="button" id="btnOpenMail" class="hv-mini-icon-btn primary" title="E-posta Uygulamasında Aç" aria-label="hello@hisvera.com E-posta Aç">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </button>
+                                <button type="button" id="btnCopyEmail" class="hv-mini-icon-btn" title="E-postayı Kopyala" aria-label="hello@hisvera.com Kopyala">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="hv-mail-pill-card support">
+                            <div class="hv-mail-pill-info">
+                                <span class="hv-mail-channel-badge" data-i18n="index.contact.mail_support_badge">Teknik Destek &amp; Yardım</span>
+                                <span class="hv-mail-address">support@hisvera.com</span>
+                            </div>
+                            <div class="hv-mail-icon-actions">
+                                <button type="button" id="btnOpenSupportMail" class="hv-mini-icon-btn primary" title="E-posta Uygulamasında Aç" aria-label="support@hisvera.com E-posta Aç">
+                                    <i class="fa-solid fa-headset"></i>
+                                </button>
+                                <button type="button" id="btnCopySupportEmail" class="hv-mini-icon-btn" title="E-postayı Kopyala" aria-label="support@hisvera.com Kopyala">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Social Links -->
+                <div class="social-links" style="margin-top: 1rem;">
+                    <a href="https://www.linkedin.com/company/hisvera-studio" target="_blank"
+                        title="Hisvera Studio LinkedIn" style="transition: all 0.3s; font-size: 2rem;"
+                        onmouseover="this.style.color='#fff'; this.style.background='#0077b5'; this.style.borderColor='transparent'; this.style.boxShadow='0 10px 20px rgba(0, 119, 181, 0.4)';"
+                        onmouseout="this.style.color=''; this.style.background=''; this.style.borderColor=''; this.style.boxShadow='';">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                    <a href="https://www.instagram.com/hisvera.studio" target="_blank" title="Hisvera Instagram Hesabı"
+                        style="transition: all 0.3s; font-size: 2rem;"
+                        onmouseover="this.style.color='#fff'; this.style.background='#E1306C'; this.style.borderColor='transparent'; this.style.boxShadow='0 10px 20px rgba(225, 48, 108, 0.4)';"
+                        onmouseout="this.style.color=''; this.style.background=''; this.style.borderColor=''; this.style.boxShadow='';">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@hisvera" target="_blank" title="Hisvera YouTube Kanalı"
+                        style="transition: all 0.3s; font-size: 2rem;"
+                        onmouseover="this.style.color='#fff'; this.style.background='#ff0000'; this.style.borderColor='transparent'; this.style.boxShadow='0 10px 20px rgba(255, 0, 0, 0.4)';"
+                        onmouseout="this.style.color=''; this.style.background=''; this.style.borderColor=''; this.style.boxShadow='';">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@hisvera.studio" target="_blank" title="Hisvera TikTok"
+                        style="transition: all 0.3s; font-size: 2rem;"
+                        onmouseover="this.style.color='#fff'; this.style.background='#111827'; this.style.borderColor='rgba(255,255,255,0.4)'; this.style.boxShadow='0 10px 20px rgba(0, 0, 0, 0.45)';"
+                        onmouseout="this.style.color=''; this.style.background=''; this.style.borderColor=''; this.style.boxShadow='';">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                    <a href="https://www.reddit.com/user/HisVera" target="_blank" title="Hisvera Reddit" aria-label="Reddit"
+                        style="transition: all 0.3s; font-size: 2rem;"
+                        onmouseover="this.style.color='#fff'; this.style.background='#FF4500'; this.style.borderColor='transparent'; this.style.boxShadow='0 10px 20px rgba(255, 69, 0, 0.4)';"
+                        onmouseout="this.style.color=''; this.style.background=''; this.style.borderColor=''; this.style.boxShadow='';">
+                        <i class="fa-brands fa-reddit-alien"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Toast Notification -->
+            <div id="contactToast" class="contact-toast">
+                <i class="fa-solid fa-circle-check" style="color: #34d399;"></i>
+                <span id="contactToastText">E-posta adresi panoya kopyalandı! ✨</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- 📱 QR Code Download Modal -->
+    <div id="qrModal" class="qr-modal">
+        <div class="qr-card">
+            <button class="qr-close-btn" id="qrCloseBtn" aria-label="Kapat">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="qrAppLogo" class="qr-app-logo" src="assets/images/kuytu logo.png" alt="App Logo">
+            <h3 id="qrAppTitle">Kuytu</h3>
+            <p data-i18n="index.apps.qr_modal_subtitle">Telefonunuzun kamerasını ekrana tutarak uygulamayı hemen App Store veya Google Play'den indirebilirsiniz.</p>
+
+            <!-- Platform Seçim Butonları -->
+            <div class="qr-platform-switch">
+                <button type="button" class="qr-switch-btn active" id="qrTabPlay" data-platform="playstore">
+                    <i class="fa-brands fa-google-play"></i>
+                    <span data-i18n="index.apps.tab_playstore">Google Play</span>
+                </button>
+                <button type="button" class="qr-switch-btn" id="qrTabApple" data-platform="appstore">
+                    <i class="fa-brands fa-apple"></i>
+                    <span data-i18n="index.apps.tab_appstore">App Store</span>
+                    <span class="badge-mini-soon" style="display: none;">Yakında</span>
+                </button>
+            </div>
+
+            <div class="qr-image-frame">
+                <img id="qrCodeImage" src="assets/images/qr_kuytu.png" alt="QR Kod">
+            </div>
+
+            <!-- Mağaza Bağlantıları -->
+            <div class="qr-store-links-row">
+                <a id="qrDirectLink" href="https://play.google.com/store/apps/details?id=com.hisvera.kuytu.app"
+                    target="_blank" class="qr-store-btn playstore">
+                    <i class="fa-brands fa-google-play"></i>
+                    <span data-i18n="index.apps.btn_open_store">Google Play'den İndir</span>
+                </a>
+                <a id="qrAppleLink" href="https://apps.apple.com/app/id6801835741" target="_blank"
+                    class="qr-store-btn appstore">
+                    <i class="fa-brands fa-apple"></i>
+                    <span data-i18n="index.apps.btn_apple_soon">App Store</span>
+                    <span class="badge-store-soon" style="display: none;">Yakında</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer
+        style="margin-top: 2rem; padding: 3rem 0; border-top: 1px solid var(--glass-border); text-align: center; background: rgba(15, 23, 42, 0.5);">
+        <div style="margin-bottom: 1.5rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
+            <a href="accessibility"
+                style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;"
+                onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'"
+                data-i18n="footer.accessibility">Erişilebilirlik</a>
+            <span style="color: rgba(255,255,255,0.1);">|</span>
+            <a href="gizlilik-politikasi"
+                style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;"
+                onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'"
+                data-i18n="footer.privacy">Gizlilik Politikası</a>
+            <span style="color: rgba(255,255,255,0.1);">|</span>
+            <a href="kullanim-sartlari" style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;"
+                onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'"
+                data-i18n="footer.terms">Kullanım Şartları</a>
+            <span style="color: rgba(255,255,255,0.1);">|</span>
+            <a href="hesap-silme" style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;"
+                onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'"
+                data-i18n="footer.delete_account">Hesap Silme</a>
+        </div>
+        <p style="color: var(--text-muted);" data-i18n="footer.copyright">&copy; 2026 HisVera. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+        (function () {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const qLang = (params.get('lang') || '').toLowerCase();
+                if (qLang === 'tr' || qLang === 'en') {
+                    localStorage.setItem('site_lang', qLang);
+                    localStorage.setItem('his_lang_manual', '1');
+                } else if (localStorage.getItem('his_lang_manual') !== '1') {
+                    const deviceLang = (
+                        (navigator.languages && navigator.languages[0]) ||
+                        navigator.language ||
+                        navigator.userLanguage ||
+                        ''
+                    ).toLowerCase();
+                    localStorage.setItem('site_lang', deviceLang.startsWith('tr') ? 'tr' : 'en');
+                }
+                const resolved = localStorage.getItem('site_lang') || 'tr';
+                document.documentElement.lang = resolved;
+
+                document.addEventListener('click', (e) => {
+                    const btn = e.target && e.target.closest ? e.target.closest('[data-lang-switch]') : null;
+                    if (btn) localStorage.setItem('his_lang_manual', '1');
+                }, true);
+            } catch (_) {}
+        })();
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="i18n.js"></script>
+    <script src="script.js"></script>
+    <script>
+        (function () {
+            const MATCH_CFG = {
+                kuytu: { img: 'assets/images/kuytu%20logo.png', href: 'kuytu', prefix: 'opt1', alt: 'Kuytu' },
+                his: { img: 'assets/images/his-noktas%C4%B1-logo.png', href: 'his-noktasi', prefix: 'opt2', alt: 'His' },
+                chronovera: { img: 'assets/images/chronovera_logo.jpg', href: 'chronovera.html', prefix: 'opt3', alt: 'ChronoVera' }
+            };
+            let currentMatch = 'kuytu';
+
+            function renderMatcher(key) {
+                const cfg = MATCH_CFG[key] || MATCH_CFG.kuytu;
+                const opts = document.querySelectorAll('#hvMatcherOptions .hv-matcher-opt');
+                opts.forEach((btn) => btn.classList.toggle('active', btn.getAttribute('data-match') === key));
+
+                const imgEl = document.getElementById('hvMatcherImg');
+                const appEl = document.getElementById('hvMatcherApp');
+                const descEl = document.getElementById('hvMatcherDesc');
+                const ctaEl = document.getElementById('hvMatcherCta');
+                const ctaLabelEl = document.getElementById('hvMatcherCtaLabel');
+                if (imgEl) {
+                    imgEl.src = cfg.img;
+                    imgEl.alt = cfg.alt;
+                }
+                if (ctaEl) ctaEl.href = cfg.href;
+
+                const t = window.i18n && window.i18n.translations && window.i18n.translations.index && window.i18n.translations.index.matcher;
+                if (appEl) {
+                    appEl.setAttribute('data-i18n', 'index.matcher.' + cfg.prefix + '_app');
+                    if (t && t[cfg.prefix + '_app']) appEl.textContent = t[cfg.prefix + '_app'];
+                }
+                if (descEl) {
+                    descEl.setAttribute('data-i18n', 'index.matcher.' + cfg.prefix + '_desc');
+                    if (t && t[cfg.prefix + '_desc']) descEl.textContent = t[cfg.prefix + '_desc'];
+                }
+                if (ctaLabelEl) {
+                    ctaLabelEl.setAttribute('data-i18n', 'index.matcher.' + cfg.prefix + '_cta');
+                    if (t && t[cfg.prefix + '_cta']) ctaLabelEl.textContent = t[cfg.prefix + '_cta'];
+                }
+            }
+
+            document.querySelectorAll('#hvMatcherOptions .hv-matcher-opt').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    currentMatch = btn.getAttribute('data-match') || 'kuytu';
+                    renderMatcher(currentMatch);
+                });
+            });
+
+            document.addEventListener('i18n:updated', (e) => {
+                const activeLang = (e.detail && e.detail.lang) || document.documentElement.lang || 'tr';
+                document.documentElement.lang = activeLang;
+                document.title = activeLang === 'en'
+                    ? 'HisVera | Independent Mobile App Studio — His, Kuytu & ChronoVera'
+                    : 'HisVera | Bağımsız Mobil Uygulama Stüdyosu — His, Kuytu & ChronoVera';
+                renderMatcher(currentMatch);
+            });
+        })();
+    </script>
+    <script>
+        (function () {
+            const phoneScreen = document.getElementById('heroPhoneScreen');
+            const phoneMockup = document.getElementById('heroPhoneMockup');
+            const ghost = document.getElementById('phoneShadowGhost');
+            const ghostWhisper = document.getElementById('phoneGhostWhisper');
+            const cornerClue = document.getElementById('griCornerClue');
+            if (!phoneScreen || !ghost || !cornerClue) return;
+
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const corners = ['pos-tl', 'pos-tr', 'pos-bl', 'pos-br'];
+            const whispersTr = [
+                'az önce oradaydın...',
+                'seni izliyorum...',
+                'gölgen geride kaldı...',
+                'bu adımını hatırlıyorum...',
+                'daha önce burada mıydın?',
+                'bir şey eksik...'
+            ];
+            const whispersEn = [
+                'you were just there...',
+                'watching you...',
+                'your shadow stayed behind...',
+                'i remember this step...',
+                'were you here before?',
+                'something is missing...'
+            ];
+
+            const LAG_MS = 900;
+            const historyQueue = [];
+            let ghostActive = false;
+            let clueHovered = false;
+            let clueTimer = null;
+            let ghostHideTimer = null;
+
+            function getLang() {
+                return (localStorage.getItem('site_lang') || document.documentElement.lang || 'tr').toLowerCase().startsWith('en') ? 'en' : 'tr';
+            }
+
+            function clamp(val, min, max) {
+                return Math.max(min, Math.min(max, val));
+            }
+
+            function recordPointer(clientX, clientY) {
+                const rect = phoneScreen.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                const relX = clamp(clientX - rect.left, 26, rect.width - 26);
+                const relY = clamp(clientY - rect.top, 26, rect.height - 40);
+                historyQueue.push({ x: relX, y: relY, time: Date.now() });
+            }
+
+            window.addEventListener('mousemove', (e) => recordPointer(e.clientX, e.clientY), { passive: true });
+            window.addEventListener('touchmove', (e) => {
+                if (e.touches && e.touches[0]) recordPointer(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+
+            function showCornerClue(durationMs) {
+                const pick = corners[Math.floor(Math.random() * corners.length)];
+                corners.forEach((c) => cornerClue.classList.remove(c));
+                cornerClue.classList.add(pick);
+                cornerClue.classList.add('visible');
+                clearTimeout(clueTimer);
+                clueTimer = setTimeout(() => {
+                    if (!clueHovered) cornerClue.classList.remove('visible');
+                }, durationMs || 3800);
+            }
+
+            function showPhoneGhost(durationMs) {
+                if (reduceMotion) return;
+                const rect = phoneScreen.getBoundingClientRect();
+                if (historyQueue.length === 0 && rect.width) {
+                    const padX = Math.min(82, Math.max(40, rect.width * 0.34));
+                    const fallbackCorners = [
+                        { x: padX, y: 34 },
+                        { x: rect.width - padX, y: 34 },
+                        { x: padX, y: rect.height - 46 },
+                        { x: rect.width - padX, y: rect.height - 46 }
+                    ];
+                    const pt = fallbackCorners[Math.floor(Math.random() * fallbackCorners.length)];
+                    ghost.style.left = pt.x + 'px';
+                    ghost.style.top = pt.y + 'px';
+                }
+                const list = getLang() === 'en' ? whispersEn : whispersTr;
+                if (ghostWhisper) {
+                    ghostWhisper.textContent = list[Math.floor(Math.random() * list.length)];
+                }
+                ghostActive = true;
+                ghost.classList.add('active', 'speaking');
+                clearTimeout(ghostHideTimer);
+                ghostHideTimer = setTimeout(() => {
+                    ghostActive = false;
+                    ghost.classList.remove('speaking', 'active');
+                }, durationMs || 3600);
+            }
+
+            cornerClue.addEventListener('mouseenter', () => { clueHovered = true; });
+            cornerClue.addEventListener('mouseleave', () => {
+                clueHovered = false;
+                clearTimeout(clueTimer);
+                clueTimer = setTimeout(() => cornerClue.classList.remove('visible'), 1200);
+            });
+
+            if (phoneMockup) {
+                phoneMockup.addEventListener('mouseenter', () => {
+                    if (!ghostActive && Math.random() < 0.7) showPhoneGhost(3400);
+                    else if (!cornerClue.classList.contains('visible')) showCornerClue(3800);
+                });
+            }
+
+            function updateGhost() {
+                const now = Date.now();
+                const targetTime = now - LAG_MS;
+                while (historyQueue.length > 1 && historyQueue[1].time <= targetTime) {
+                    historyQueue.shift();
+                }
+                if (ghostActive && historyQueue.length > 0) {
+                    const rect = phoneScreen.getBoundingClientRect();
+                    const pt = historyQueue[0];
+                    const padX = Math.min(82, Math.max(40, rect.width * 0.34));
+                    const clampedX = clamp(pt.x, padX, Math.max(padX, rect.width - padX));
+                    const clampedY = clamp(pt.y, 28, Math.max(28, rect.height - 44));
+                    ghost.style.left = clampedX + 'px';
+                    ghost.style.top = clampedY + 'px';
+                }
+                if (!reduceMotion) requestAnimationFrame(updateGhost);
+            }
+            if (!reduceMotion) requestAnimationFrame(updateGhost);
+
+            // Brief subtle first appearance, then occasional intermittent appearances
+            setTimeout(() => showCornerClue(3400), 2600);
+            setTimeout(() => showPhoneGhost(3500), 6200);
+            setInterval(() => {
+                if (document.hidden) return;
+                if (Math.random() < 0.55) {
+                    showPhoneGhost(3500);
+                } else {
+                    showCornerClue(3800);
+                }
+            }, 9500);
+        })();
+    </script>
+</body>
+
+</html>
