@@ -1,0 +1,3066 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-gri-i18n="meta.title">Proje: Gri | Gizemli Psikolojik Deneyim - HisVera Studio</title>
+    <link rel="icon" type="image/jpeg" href="assets/images/HisVera.jpg">
+    <meta name="description" data-gri-i18n-content="meta.description" content="Proje GRİ: Hatırladığın her şey gerçek olmayabilir... Zamanın ve hafızanın sınırlarını zorlayacak, sırlarla dolu yeni psikolojik deneyim.">
+    <meta name="keywords" content="proje gri, project grey, hisvera, hisvera studio, psikolojik oyun, bağımsız oyun, teaser">
+    <link rel="canonical" href="https://hisvera.com/proje-gri">
+
+    <!-- Open Graph / Meta -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://hisvera.com/proje-gri">
+    <meta property="og:title" content="Proje: Gri | HisVera Studio">
+    <meta property="og:description" content="Hatırladığın her şey gerçek olmayabilir... Sırrını koruyan yeni psikolojik deneyim.">
+    <meta property="og:image" content="https://hisvera.com/assets/images/HisVera.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #05070a;
+            color: #fff;
+            font-family: 'Courier Prime', monospace;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            min-height: 100dvh;
+            user-select: none;
+            position: relative;
+        }
+
+        /* Hypnotic Background */
+        .psy-bg {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-radial-gradient(
+                circle at 50% 50%,
+                transparent 0,
+                rgba(255, 255, 255, 0.08) 2px,
+                transparent 5px,
+                transparent 60px
+            );
+            animation: hypnoticBreath 22s ease-in-out infinite alternate;
+            z-index: 1;
+            pointer-events: none;
+            transition: background 2s ease;
+        }
+        body.loop-2 .psy-bg {
+            background: repeating-radial-gradient(
+                circle at 50% 50%,
+                transparent 0,
+                rgba(168, 85, 247, 0.12) 2px,
+                transparent 5px,
+                transparent 50px
+            );
+        }
+        body.loop-3 .psy-bg {
+            background: repeating-radial-gradient(
+                circle at 50% 50%,
+                transparent 0,
+                rgba(244, 63, 94, 0.15) 2px,
+                transparent 5px,
+                transparent 40px
+            );
+        }
+
+        @keyframes hypnoticBreath {
+            0% { transform: scale(1) rotate(0deg); filter: blur(2px); }
+            100% { transform: scale(1.4) rotate(15deg); filter: blur(4px); }
+        }
+
+        /* Interactive Giant Background Clock */
+        .clock-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 110vmax;
+            height: 110vmax;
+            transform: translate(-50%, -50%);
+            border: 2px dashed rgba(255, 255, 255, 0.12);
+            border-radius: 50%;
+            z-index: 1;
+            pointer-events: none;
+            transition: border-color 1s ease;
+        }
+        body.loop-2 .clock-container {
+            border-color: rgba(168, 85, 247, 0.25);
+        }
+        body.loop-3 .clock-container {
+            border-color: rgba(244, 63, 94, 0.25);
+        }
+
+        .clock-hand {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 4px;
+            height: 55vmax;
+            background: linear-gradient(to top, transparent 40%, rgba(255, 255, 255, 0.6) 100%);
+            box-shadow: 0 -10px 20px rgba(255, 255, 255, 0.3);
+            transform-origin: bottom center;
+            margin-top: -55vmax;
+            margin-left: -2px;
+            animation: tickNormal 60s linear infinite;
+        }
+        .clock-hand.reverse-fast {
+            animation: tickReverse 0.8s linear infinite !important;
+        }
+        .clock-hand.warp-speed {
+            animation: tickNormal 2s linear infinite !important;
+        }
+
+        @keyframes tickNormal {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes tickReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        /* Responsive Top Control Bar (Zero overlap on mobile) */
+        .gri-topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 18px 22px;
+            pointer-events: none;
+        }
+        .gri-topbar > * {
+            pointer-events: auto;
+        }
+        .gri-topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        /* Time Anomaly Badge */
+        .time-anomaly-badge {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 8px 15px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            color: #fff;
+            font-family: 'Courier Prime', monospace;
+        }
+        .time-anomaly-badge:hover {
+            border-color: #38bdf8;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+            transform: translateY(-2px);
+        }
+        .time-clock-icon {
+            color: #38bdf8;
+            font-size: 0.95rem;
+            animation: pulseIcon 2s infinite ease-in-out;
+        }
+        @keyframes pulseIcon {
+            0%, 100% { opacity: 0.65; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.14); }
+        }
+        .time-digital {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #f8fafc;
+        }
+        .time-tooltip {
+            font-size: 0.66rem;
+            color: #64748b;
+            display: none;
+            letter-spacing: 1px;
+        }
+        @media (min-width: 680px) {
+            .time-tooltip { display: inline-flex; align-items: center; gap: 4px; }
+        }
+
+        /* Sound Toggle Pill */
+        .btn-sound {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #94a3b8;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.3s;
+        }
+        .btn-sound:hover {
+            border-color: #38bdf8;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        .btn-sound.active {
+            border-color: rgba(56, 189, 248, 0.55);
+            color: #38bdf8;
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+        }
+        .sound-eq {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 11px;
+        }
+        .sound-eq i {
+            display: block;
+            width: 2px;
+            height: 4px;
+            background: currentColor;
+            border-radius: 1px;
+            transition: height 0.2s;
+        }
+        .btn-sound.active .sound-eq i:nth-child(1) { animation: eqBar 0.8s ease-in-out infinite alternate; }
+        .btn-sound.active .sound-eq i:nth-child(2) { animation: eqBar 0.55s ease-in-out 0.15s infinite alternate; }
+        .btn-sound.active .sound-eq i:nth-child(3) { animation: eqBar 0.7s ease-in-out 0.3s infinite alternate; }
+        @keyframes eqBar {
+            from { height: 3px; }
+            to { height: 11px; }
+        }
+
+        /* Language Switcher (Isolated proje-gri-locales) */
+        .gri-lang-pill {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 30px;
+            padding: 3px;
+            gap: 2px;
+        }
+        .gri-lang-btn {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 5px 9px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .gri-lang-btn:hover {
+            color: #fff;
+        }
+        .gri-lang-btn.active {
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+        }
+
+        /* Secret Classified Archive Button */
+        .btn-archive {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(244, 63, 94, 0.45);
+            color: #f43f5e;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(244, 63, 94, 0.15);
+        }
+        .btn-archive:hover {
+            background: #f43f5e;
+            color: #000;
+            box-shadow: 0 0 25px rgba(244, 63, 94, 0.6);
+            transform: translateY(-2px);
+        }
+        .archive-label-short { display: none; }
+
+        @media (max-width: 720px) {
+            .gri-topbar {
+                padding: 12px 12px;
+                gap: 6px;
+            }
+            .time-anomaly-badge {
+                padding: 7px 11px;
+                gap: 7px;
+            }
+            .time-digital { font-size: 0.88rem; letter-spacing: 1.2px; }
+            .btn-sound {
+                padding: 7px 10px;
+                font-size: 0.72rem;
+            }
+            .btn-sound .sound-txt { display: none; }
+            .btn-archive {
+                padding: 7px 11px;
+                font-size: 0.72rem;
+                letter-spacing: 0.8px;
+            }
+            .archive-label-full { display: none; }
+            .archive-label-short { display: inline; }
+        }
+
+        /* Classified Archive Modal */
+        .archive-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+        .archive-modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        .archive-card {
+            max-width: 700px;
+            width: 100%;
+            background: #0b0f17;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 30px rgba(244, 63, 94, 0.2);
+            border-radius: 16px;
+            padding: 32px 28px;
+            position: relative;
+            color: #cbd5e1;
+            font-family: 'Courier Prime', monospace;
+            max-height: 90vh;
+            overflow-y: auto;
+            user-select: text;
+        }
+        .archive-stamp {
+            position: absolute;
+            top: 22px;
+            right: 22px;
+            border: 2px solid #f43f5e;
+            color: #f43f5e;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transform: rotate(-5deg);
+            opacity: 0.85;
+        }
+        .archive-title {
+            font-size: 1.2rem;
+            color: #f8fafc;
+            margin-bottom: 6px;
+            letter-spacing: 1.8px;
+            padding-right: 245px;
+        }
+        @media (max-width: 600px) {
+            .archive-card { padding: 24px 18px; }
+            .archive-stamp { position: static; display: inline-block; margin-bottom: 12px; transform: rotate(-2deg); }
+            .archive-title { padding-right: 0; font-size: 1.08rem; }
+        }
+        .archive-meta {
+            font-size: 0.82rem;
+            color: #94a3b8;
+            margin-bottom: 14px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+            padding-bottom: 12px;
+        }
+        .archive-hint-bar {
+            font-size: 0.76rem;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px dashed rgba(56, 189, 248, 0.35);
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .archive-section {
+            margin-bottom: 16px;
+            line-height: 1.62;
+            font-size: 0.92rem;
+        }
+        .archive-section strong {
+            color: #38bdf8;
+            letter-spacing: 1px;
+        }
+        .archive-section em {
+            font-style: italic;
+            color: #f1f5f9;
+        }
+
+        /* Interactive Redacted Spans */
+        .redacted {
+            display: inline-block;
+            background: #cbd5e1;
+            color: #0b0f17;
+            padding: 0 7px;
+            user-select: none;
+            border-radius: 3px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid transparent;
+        }
+        .redacted:hover {
+            background: #38bdf8;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+        }
+        .redacted.revealed {
+            background: rgba(244, 63, 94, 0.14);
+            color: #fda4af;
+            border-color: rgba(244, 63, 94, 0.45);
+            box-shadow: 0 0 12px rgba(244, 63, 94, 0.2);
+            cursor: default;
+        }
+        .redacted.sealed {
+            background: rgba(148, 163, 184, 0.25);
+            color: rgba(148, 163, 184, 0.55);
+            border: 1px dashed rgba(244, 63, 94, 0.35);
+            cursor: not-allowed;
+        }
+        .redacted.sealed:hover {
+            background: rgba(244, 63, 94, 0.16);
+            color: #fda4af;
+            box-shadow: 0 0 10px rgba(244, 63, 94, 0.22);
+        }
+
+        /* Secret Layer 0 Access Code Terminal */
+        .layer0-terminal {
+            margin-top: 16px;
+            margin-bottom: 16px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            background: rgba(2, 6, 23, 0.75);
+            border: 1px solid rgba(192, 132, 252, 0.35);
+        }
+        .layer0-label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #c084fc;
+            margin-bottom: 10px;
+        }
+        .layer0-form-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .layer0-input {
+            flex: 1;
+            min-width: 150px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(192, 132, 252, 0.35);
+            border-radius: 6px;
+            color: #f8fafc;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.92rem;
+            letter-spacing: 3px;
+            padding: 9px 12px;
+            outline: none;
+            text-transform: uppercase;
+        }
+        .layer0-input:focus {
+            border-color: #c084fc;
+            box-shadow: 0 0 14px rgba(192, 132, 252, 0.3);
+        }
+        .layer0-btn {
+            background: rgba(192, 132, 252, 0.14);
+            border: 1px solid #c084fc;
+            color: #e9d5ff;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 9px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+        .layer0-btn:hover {
+            background: #c084fc;
+            color: #05070a;
+            box-shadow: 0 0 18px rgba(192, 132, 252, 0.5);
+        }
+        .layer0-unlocked {
+            display: none;
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            background: linear-gradient(145deg, rgba(192, 132, 252, 0.12), rgba(244, 63, 94, 0.08));
+            border-left: 3px solid #c084fc;
+            animation: fadeIn 0.45s ease;
+        }
+        .layer0-unlocked.open {
+            display: block;
+        }
+        .layer0-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #e9d5ff;
+            background: rgba(192, 132, 252, 0.2);
+            padding: 3px 9px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .layer0-unlocked p {
+            font-size: 0.86rem;
+            line-height: 1.62;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+        }
+        .layer0-sign {
+            font-size: 0.78rem;
+            color: #c084fc;
+            letter-spacing: 1.2px;
+            margin-top: 6px;
+        }
+        .layer0-watch-btn {
+            margin-top: 10px;
+            margin-bottom: 6px;
+            width: 100%;
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.2), rgba(192, 132, 252, 0.22));
+            border: 1px solid rgba(244, 63, 94, 0.65);
+            color: #ffe4e6;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+        .layer0-watch-btn:hover {
+            background: #f43f5e;
+            color: #05070a;
+            box-shadow: 0 0 22px rgba(244, 63, 94, 0.5);
+        }
+
+        /* Compact Collapsible 3-Tape Shelf */
+        .tape-shelf {
+            margin-bottom: 14px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.52);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+        }
+        .tape-shelf-toggle {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 9px 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            color: #94a3b8;
+            transition: background 0.2s, color 0.2s;
+        }
+        .tape-shelf-toggle:hover {
+            background: rgba(255, 255, 255, 0.04);
+            color: #e2e8f0;
+        }
+        .tape-shelf-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tape-shelf-chevron {
+            font-size: 0.72rem;
+            transition: transform 0.25s ease;
+        }
+        .tape-shelf.open .tape-shelf-chevron {
+            transform: rotate(180deg);
+        }
+        .tape-shelf-body {
+            display: none;
+            padding: 0 12px 12px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.08);
+            padding-top: 10px;
+        }
+        .tape-shelf.open .tape-shelf-body {
+            display: block;
+            animation: fadeIn 0.22s ease;
+        }
+        .tape-shelf-count {
+            color: #38bdf8;
+        }
+        .tape-shelf-count.done {
+            color: #fde68a;
+        }
+        .tape-shelf-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        @media (max-width: 560px) {
+            .tape-shelf-grid { grid-template-columns: 1fr; }
+        }
+        .tape-slot {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+            padding: 9px 11px;
+            border-radius: 8px;
+            background: rgba(2, 6, 23, 0.7);
+            border: 1px dashed rgba(255, 255, 255, 0.16);
+            color: #64748b;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.74rem;
+            cursor: not-allowed;
+            text-align: left;
+            transition: all 0.25s;
+        }
+        .tape-slot.unlocked {
+            border-style: solid;
+            border-color: rgba(56, 189, 248, 0.5);
+            color: #f8fafc;
+            cursor: pointer;
+            background: rgba(56, 189, 248, 0.08);
+        }
+        .tape-slot.unlocked:hover {
+            border-color: #c084fc;
+            background: rgba(192, 132, 252, 0.16);
+            transform: translateY(-1px);
+        }
+        .tape-slot-status {
+            font-size: 0.66rem;
+            letter-spacing: 1.3px;
+            font-weight: 700;
+        }
+        .tape-slot.unlocked .tape-slot-status {
+            color: #34d399;
+        }
+        .tape-awakened-bar {
+            display: none;
+            margin-top: 10px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: rgba(251, 191, 36, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.55);
+            color: #fde68a;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            text-align: center;
+        }
+        .tape-awakened-bar.show { display: block; }
+
+        .archive-footer-btn {
+            margin-top: 20px;
+            width: 100%;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 12px 20px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.95rem;
+            cursor: pointer;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            border-radius: 8px;
+        }
+        .archive-footer-btn:hover {
+            background: #fff;
+            color: #000;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Archive Report Button Block */
+        .archive-report-block {
+            border: 1px dashed rgba(56, 189, 248, 0.35);
+            background: rgba(15, 23, 42, 0.55);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-top: 16px;
+            margin-bottom: 14px;
+        }
+        .btn-toggle-report {
+            width: 100%;
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px dashed rgba(56, 189, 248, 0.45);
+            color: #38bdf8;
+            padding: 12px 15px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 1.2px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            text-align: left;
+        }
+        .btn-toggle-report:hover {
+            background: rgba(56, 189, 248, 0.18);
+            border-color: #38bdf8;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+        .report-badge {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 3px 10px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
+            animation: pulseBlink 1.4s infinite ease-in-out;
+        }
+        @keyframes pulseBlink {
+            0%, 100% { opacity: 0.3; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+        .report-title-text {
+            font-size: 0.84rem;
+            color: #f8fafc;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+        }
+        .archive-notice-box {
+            background: rgba(56, 189, 248, 0.08);
+            border-left: 3px solid #38bdf8;
+            padding: 10px 14px;
+            font-size: 0.81rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+            margin-bottom: 16px;
+            border-radius: 0 6px 6px 0;
+        }
+        .report-row {
+            display: flex;
+            gap: 12px;
+        }
+        @media (max-width: 600px) {
+            .report-row { flex-direction: column; gap: 0; }
+        }
+        .report-col { flex: 1; }
+        .report-label {
+            display: block;
+            font-size: 0.75rem;
+            color: #38bdf8;
+            letter-spacing: 1.2px;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        .report-input,
+        .report-textarea {
+            width: 100%;
+            background: rgba(2, 6, 23, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+            color: #f1f5f9;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.88rem;
+            padding: 9px 12px;
+            outline: none;
+            transition: all 0.3s;
+            margin-bottom: 12px;
+        }
+        .report-input:focus,
+        .report-textarea:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+            background: rgba(2, 6, 23, 0.95);
+        }
+        .report-textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+        .report-cats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .report-cat-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #94a3b8;
+            padding: 6px 12px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.77rem;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: all 0.25s;
+        }
+        .report-cat-btn:hover {
+            border-color: #38bdf8;
+            color: #fff;
+        }
+        .report-cat-btn.active {
+            background: rgba(56, 189, 248, 0.15);
+            border-color: #38bdf8;
+            color: #38bdf8;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+        }
+        .report-privacy-hint {
+            font-size: 0.74rem;
+            color: #94a3b8;
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+        .btn-submit-report {
+            width: 100%;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid #38bdf8;
+            color: #38bdf8;
+            padding: 11px 18px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            border-radius: 6px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-submit-report:hover:not(:disabled) {
+            background: #38bdf8;
+            color: #020617;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+            transform: translateY(-1px);
+        }
+        .btn-submit-report:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+        .report-success {
+            text-align: center;
+            padding: 20px 14px;
+        }
+        .report-stamp-success {
+            display: inline-block;
+            border: 2px solid #10b981;
+            color: #10b981;
+            padding: 3px 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transform: rotate(-3deg);
+            margin-bottom: 14px;
+        }
+        .report-success-icon {
+            font-size: 2.2rem;
+            color: #10b981;
+            margin-bottom: 12px;
+        }
+        .report-reset-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #94a3b8;
+            padding: 8px 16px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.8rem;
+            cursor: pointer;
+            letter-spacing: 1px;
+            border-radius: 6px;
+            transition: all 0.25s;
+        }
+        .report-reset-btn:hover {
+            border-color: #fff;
+            color: #fff;
+        }
+
+        /* Dedicated Animated Report Modal */
+        .report-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(2, 6, 23, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+        .report-modal.active {
+            display: flex;
+            animation: modalFadeIn 0.3s ease;
+        }
+        .report-card {
+            max-width: 620px;
+            width: 100%;
+            background: #080c14;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 35px rgba(56, 189, 248, 0.25);
+            border-radius: 16px;
+            padding: 30px 26px;
+            position: relative;
+            color: #cbd5e1;
+            font-family: 'Courier Prime', monospace;
+            max-height: 90vh;
+            overflow-y: auto;
+            user-select: text;
+            animation: modalGlitchIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes modalGlitchIn {
+            0% { opacity: 0; transform: scale(0.92) translateY(20px); filter: blur(4px); }
+            70% { transform: scale(1.01) translateY(-2px); filter: blur(0); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .report-stamp-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            border: 2px solid #38bdf8;
+            color: #38bdf8;
+            padding: 3px 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transform: rotate(-4deg);
+            opacity: 0.9;
+        }
+        .report-modal-header {
+            margin-bottom: 16px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+            padding-bottom: 12px;
+        }
+        .report-modal-title {
+            font-size: 1.2rem;
+            color: #f8fafc;
+            letter-spacing: 2px;
+            margin: 8px 0 4px;
+        }
+        .report-modal-meta {
+            font-size: 0.76rem;
+            color: #94a3b8;
+            letter-spacing: 1px;
+        }
+        .report-cancel-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #94a3b8;
+            padding: 11px 16px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.85rem;
+            cursor: pointer;
+            letter-spacing: 1.5px;
+            border-radius: 6px;
+            transition: all 0.25s;
+            text-transform: uppercase;
+        }
+        .report-cancel-btn:hover {
+            border-color: #f43f5e;
+            color: #f43f5e;
+            background: rgba(244, 63, 94, 0.1);
+        }
+
+        /* Shadow Ghost Entity */
+        .shadow-ghost {
+            position: fixed;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(244, 63, 94, 0.35) 0%, rgba(15, 23, 42, 0.85) 60%, transparent 100%);
+            box-shadow: 0 0 25px rgba(244, 63, 94, 0.3), inset 0 0 10px rgba(0, 0, 0, 0.9);
+            pointer-events: none;
+            z-index: 50;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.5s ease;
+            opacity: 0;
+            filter: blur(1px);
+        }
+        .shadow-ghost.active { opacity: 0.75; }
+        .ghost-eyes {
+            position: absolute;
+            top: 35%;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 7px;
+        }
+        .ghost-eyes span {
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            box-shadow: 0 0 8px #f43f5e;
+            border-radius: 50%;
+            display: block;
+        }
+        .ghost-whisper {
+            position: absolute;
+            bottom: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: 0.7rem;
+            color: #f43f5e;
+            letter-spacing: 1px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            text-shadow: 0 0 8px rgba(244, 63, 94, 0.7);
+        }
+        .shadow-ghost.speaking .ghost-whisper { opacity: 1; }
+
+        /* Main Container & Steps */
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 680px;
+            width: 92%;
+            padding: 4.5rem 1.4rem 3.2rem;
+        }
+        .loop-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            color: #94a3b8;
+            margin-bottom: 1.4rem;
+            padding: 4px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(6px);
+            transition: all 0.4s;
+        }
+        body.loop-2 .loop-badge {
+            color: #c084fc;
+            border-color: rgba(192, 132, 252, 0.4);
+            box-shadow: 0 0 15px rgba(192, 132, 252, 0.2);
+        }
+        body.loop-3 .loop-badge {
+            color: #f43f5e;
+            border-color: rgba(244, 63, 94, 0.5);
+            box-shadow: 0 0 20px rgba(244, 63, 94, 0.3);
+        }
+
+        .step {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.9s ease-in-out;
+        }
+        .step.active {
+            display: block;
+            opacity: 1;
+        }
+        h1 {
+            font-size: clamp(1.38rem, 3.2vw, 1.9rem);
+            font-weight: 400;
+            margin-bottom: 1.75rem;
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+            letter-spacing: 1.6px;
+            line-height: 1.5;
+        }
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        button.action-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 0.8rem 1.85rem;
+            font-family: 'Courier Prime', monospace;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        button.action-btn:hover {
+            background: #fff;
+            color: #000;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.75);
+            transform: translateY(-2px);
+        }
+
+        /* Memory Input + Seal Action + Privacy Note */
+        .memory-input-wrap {
+            max-width: 520px;
+            margin: 0 auto;
+        }
+        .input-memory {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+            color: #fff;
+            font-family: 'Courier Prime', monospace;
+            font-size: clamp(1.15rem, 2.8vw, 1.42rem);
+            text-align: center;
+            width: 100%;
+            padding: 0.65rem 0.5rem;
+            outline: none;
+            margin-top: 0.6rem;
+            letter-spacing: 1.2px;
+            transition: border-color 0.3s, color 0.3s;
+        }
+        .input-memory:focus {
+            border-bottom-color: #38bdf8;
+        }
+        .memory-action-row {
+            margin-top: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .btn-seal-memory {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: rgba(255, 255, 255, 0.55);
+            padding: 0.65rem 1.55rem;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 6px;
+            cursor: not-allowed;
+            transition: all 0.25s ease;
+        }
+        .btn-seal-memory.ready {
+            border-color: rgba(56, 189, 248, 0.7);
+            color: #e0f2fe;
+            background: rgba(56, 189, 248, 0.12);
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+        }
+        .btn-seal-memory.ready:hover {
+            background: #38bdf8;
+            color: #05070a;
+            box-shadow: 0 0 24px rgba(56, 189, 248, 0.5);
+            transform: translateY(-1px);
+        }
+        .memory-hint {
+            font-size: 0.76rem;
+            color: #64748b;
+            letter-spacing: 0.5px;
+        }
+        .memory-privacy-pill {
+            margin-top: 0.2rem;
+            display: inline-block;
+            font-size: 0.65rem;
+            line-height: 1.45;
+            color: rgba(148, 163, 184, 0.48);
+            background: transparent;
+            border: none;
+            padding: 0;
+            max-width: 440px;
+            letter-spacing: 0.3px;
+        }
+
+        .red-text {
+            color: #f43f5e;
+            text-shadow: 0 0 15px rgba(244, 63, 94, 0.6);
+            font-weight: 700;
+        }
+        .purple-text {
+            color: #c084fc;
+            text-shadow: 0 0 15px rgba(192, 132, 252, 0.6);
+            font-weight: 700;
+        }
+
+        /* Dynamic Glitch Date & Step 5 Universe Bridge */
+        .glitch-date-wrap {
+            margin: 1.1rem 0 2rem;
+        }
+        .glitch-date {
+            font-size: clamp(1.7rem, 4.4vw, 2.25rem);
+            letter-spacing: 7px;
+            font-weight: 700;
+            color: #f43f5e;
+            text-shadow: 0 0 18px rgba(244, 63, 94, 0.7);
+            position: relative;
+            display: inline-block;
+        }
+        .glitch-date-sub {
+            font-size: 0.84rem;
+            color: #94a3b8;
+            letter-spacing: 2px;
+            margin-top: 8px;
+        }
+        .step5-sub-actions {
+            margin-top: 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+        .step5-mini-btn {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: rgba(203, 213, 225, 0.78);
+            padding: 0.42rem 0.92rem;
+            border-radius: 999px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.25s ease;
+        }
+        .step5-mini-btn:hover {
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.42);
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-1px);
+        }
+        .step5-mini-btn.mini-rose:hover {
+            border-color: rgba(244, 63, 94, 0.65);
+            color: #fda4af;
+        }
+        .step5-mini-btn.mini-cyan:hover {
+            border-color: rgba(56, 189, 248, 0.65);
+            color: #7dd3fc;
+        }
+
+        .universe-bridge {
+            margin-top: 1.45rem;
+            padding-top: 1.1rem;
+            border-top: 1px dashed rgba(255, 255, 255, 0.12);
+            font-size: 0.78rem;
+            color: #94a3b8;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .universe-bridge a {
+            color: #e2e8f0;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+            padding-bottom: 1px;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .universe-bridge a:hover {
+            color: #38bdf8;
+            border-color: #38bdf8;
+        }
+
+        /* Reality Collapse Toast */
+        .anomaly-toast {
+            position: fixed;
+            bottom: 42px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #f8fafc;
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-size: 0.86rem;
+            letter-spacing: 1.2px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 2500;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8);
+            display: none;
+            animation: slideUp 0.35s ease;
+            text-align: center;
+            max-width: 92%;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+
+        /* Screen Glitch Overlay */
+        .glitch-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)"/></svg>');
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: screen;
+        }
+        @keyframes glitch-anim {
+            0% { opacity: 0; transform: translate(0, 0); }
+            10% { opacity: 0.6; transform: translate(-6px, 6px); }
+            20% { opacity: 0.3; transform: translate(6px, -6px); }
+            30% { opacity: 0.8; transform: translate(-6px, -6px); }
+            40% { opacity: 0; transform: translate(0, 0); }
+            100% { opacity: 0; }
+        }
+        .glitching {
+            animation: glitch-anim 0.4s infinite;
+        }
+
+        /* Reality Collapse Fullscreen Transition */
+        .collapse-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #020408;
+            z-index: 500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            padding: 20px;
+            text-align: center;
+        }
+        .collapse-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .collapse-title {
+            font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+            letter-spacing: 6px;
+            color: #f43f5e;
+            text-shadow: 0 0 25px rgba(244, 63, 94, 0.8);
+            margin-bottom: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .collapse-subtitle {
+            font-size: 0.88rem;
+            letter-spacing: 3px;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+
+        .gri-footer-stamp {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.68rem;
+            color: rgba(148, 163, 184, 0.42);
+            letter-spacing: 1.8px;
+            font-family: 'Courier Prime', monospace;
+            z-index: 20;
+            pointer-events: none;
+            text-align: center;
+            width: 96%;
+            user-select: none;
+            text-transform: uppercase;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D0DRJXGNWT"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-D0DRJXGNWT');
+    </script>
+</head>
+<body>
+    <!-- Reality Collapse Fullscreen Transition -->
+    <div class="collapse-overlay" id="collapseOverlay">
+        <div class="collapse-title" id="collapseTitle">UYANAMADIN.</div>
+        <div class="collapse-subtitle" id="collapseSubtitle">ZAMAN KENDİNİ TEKRAR EDİYOR...</div>
+    </div>
+
+    <div class="psy-bg" id="psyBg"></div>
+    <div class="clock-container" id="clockContainer">
+        <div class="clock-hand" id="clockHand"></div>
+    </div>
+    <div class="glitch-overlay" id="glitch"></div>
+
+    <!-- Ghost Cursor (Follows user with ~1.2s delay) -->
+    <div class="shadow-ghost" id="shadowGhost">
+        <div class="ghost-eyes"><span></span><span></span></div>
+        <div class="ghost-whisper" id="ghostWhisper">az önce oradaydın...</div>
+    </div>
+
+    <!-- Responsive Top Bar -->
+    <header class="gri-topbar">
+        <button type="button" class="time-anomaly-badge" id="timeBadge" onclick="cycleTimeAnomaly()" data-gri-i18n-title="topbar.time_title" title="Zamanı bükmek için tıkla">
+            <i class="fa-solid fa-clock time-clock-icon" aria-hidden="true"></i>
+            <span class="time-digital" id="digitalTime">09:47</span>
+            <span class="time-tooltip"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> <span data-gri-i18n="topbar.time_hint">TIKLA</span></span>
+        </button>
+
+        <div class="gri-topbar-right">
+            <button type="button" class="btn-sound" id="btnSoundToggle" onclick="toggleAudio()" data-gri-i18n-title="topbar.sound_title" title="Atmosfer sesini aç / kapat">
+                <span class="sound-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="sound-txt" id="soundStatusText" data-gri-i18n="topbar.sound_off">SES: KAPALI</span>
+            </button>
+
+            <div class="gri-lang-pill" role="group" aria-label="Language">
+                <button type="button" class="gri-lang-btn active" data-gri-lang-switch="tr">TR</button>
+                <button type="button" class="gri-lang-btn" data-gri-lang-switch="en">EN</button>
+            </div>
+
+            <button type="button" class="btn-archive" onclick="openArchive()">
+                <i class="fa-solid fa-folder-closed" aria-hidden="true"></i>
+                <span class="archive-label-full" data-gri-i18n="topbar.archive_btn">DOSYA: G-2030 // GİZLİ</span>
+                <span class="archive-label-short" data-gri-i18n="topbar.archive_short">DOSYA: G-2030</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Classified Archive Modal -->
+    <div class="archive-modal" id="archiveModal" role="dialog" aria-modal="true" aria-labelledby="archiveModalTitle">
+        <div class="archive-card">
+            <div class="archive-stamp" data-gri-i18n="archive.stamp">GİZLİ // CLASSIFIED</div>
+            <h2 class="archive-title" id="archiveModalTitle" data-gri-i18n="archive.title">HISVERA ARAŞTIRMA LAB // PROJE: GRİ</h2>
+            <div class="archive-meta" id="archiveMeta">VAKA NO: 2028-2030-B | DENEK: BİLİNÇ #049 | STATÜ: DÖNGÜDE SIKIŞMIŞ</div>
+
+            <div class="archive-hint-bar">
+                <i class="fa-solid fa-fingerprint" aria-hidden="true"></i>
+                <span data-gri-i18n="archive.hint_redact">İpucu: Sansürlü bloklara dokunarak mühürlü satırları çözebilirsin.</span>
+            </div>
+
+            <!-- Compact Collapsible 3-Tape ARG Shelf -->
+            <div class="tape-shelf" id="griTapeShelf">
+                <button type="button" class="tape-shelf-toggle" id="btnToggleTapeShelf" onclick="toggleTapeShelf()" aria-expanded="false">
+                    <span><i class="fa-solid fa-tape" aria-hidden="true" style="margin-right:6px; color:#c084fc;"></i><span data-gri-i18n="archive.tapes_shelf_title">SIZDIRILMIŞ KAYITLAR</span></span>
+                    <span class="tape-shelf-right">
+                        <span class="tape-shelf-count" id="griTapeCount">0 / 3</span>
+                        <i class="fa-solid fa-chevron-down tape-shelf-chevron" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="tape-shelf-body">
+                    <div class="tape-shelf-grid">
+                        <button type="button" class="tape-slot" id="tapeSlot1" onclick="playArchiveTape(1)">
+                            <span data-gri-i18n="archive.tape1_name">KAYIT #01 · RADAR</span>
+                            <span class="tape-slot-status" id="tapeStatus1">KİLİTLİ</span>
+                        </button>
+                        <button type="button" class="tape-slot" id="tapeSlot2" onclick="playArchiveTape(2)">
+                            <span data-gri-i18n="archive.tape2_name">KAYIT #02 · MONİTÖR</span>
+                            <span class="tape-slot-status" id="tapeStatus2">KİLİTLİ</span>
+                        </button>
+                        <button type="button" class="tape-slot" id="tapeSlot3" onclick="playArchiveTape(3)">
+                            <span data-gri-i18n="archive.tape3_name">KAYIT #03 · KASET</span>
+                            <span class="tape-slot-status" id="tapeStatus3">KİLİTLİ</span>
+                        </button>
+                    </div>
+                    <div class="tape-awakened-bar" id="tapeAwakenedBar" data-gri-i18n="archive.awakened_badge">★ 3/3 KAYIP KAYIT ÇÖZÜLDÜ — GERÇEK UYANAN</div>
+                </div>
+            </div>
+
+            <div class="archive-section">
+                <strong data-gri-i18n="archive.sec1_title">DURUM ÖZETİ:</strong><br>
+                <span data-gri-i18n="archive.sec1_body">Denek, zamanın doğrusal akmadığı ve geçmiş ile şimdinin iç içe geçtiği bir bilinç katmanında mahsur kaldı. Aynı sokakları, aynı kırık saatleri ve koridorları tekrar tekrar yürüyor.</span>
+            </div>
+
+            <div class="archive-section">
+                <strong data-gri-i18n="archive.sec2_title">GÖZLEM NOTLARI:</strong><br>
+                <span data-gri-i18n="archive.sec2_line1">• Denek zaman akışının bazı saatlerde aniden değiştiğini, adımlarının tekrar ettiğini iddia ediyor.</span><br>
+                <span data-gri-i18n-html="archive.sec2_line2">• Çevresindeki en ufak bir değişimi sezdiğinde şiddetli bir algı kırılması yaşıyor: <em>"Bir şey eksik..."</em></span><br>
+                <span data-gri-i18n="archive.sec2_line3_pre">• Denek, henüz keşfetmediği koridorlarda yönünü kaybetmeden ilerliyor. Güzergâhı daha önce </span><span class="redacted" id="redact1" onclick="revealRedacted(this, 'r1')">██████████</span><span data-gri-i18n-html="archive.sec2_line3_post"> gözlemlendi: <em>"Burayı ben inşa etmedim. Ama burası benim için tasarlanmış."</em></span><br>
+                <span data-gri-i18n="archive.sec2_line4_pre">• Son oturum yankısı (geçici RAM): </span><span class="redacted" id="redactMem" onclick="revealRedacted(this, 'mem')">████████████</span><br>
+                <span data-gri-i18n="archive.sec2_line5_pre">• Kırılma anı, ekranın köşesinde durmayan saatlerin sustuğu 4 hanede gizlidir: </span><span class="redacted sealed" id="redact2" onclick="touchSealedRedaction()">████████</span>
+            </div>
+
+            <div class="archive-section">
+                <strong data-gri-i18n="archive.sec3_title">TEŞHİS &amp; TALİMAT:</strong><br>
+                <span data-gri-i18n="archive.sec3_pre">Denek uyanmayı reddediyor. Onu zorla uyandırmaya çalışmayın; zira bilincin bu aşamada neye tutunduğu </span><span class="redacted" id="redact3" onclick="revealRedacted(this, 'r3')">████████████</span><span data-gri-i18n="archive.sec3_post">. Kendi döngüsünü kırmasını bekleyin.</span>
+            </div>
+
+            <div class="archive-section" style="border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 12px;">
+                <strong data-gri-i18n="archive.sec4_title">ÖNGÖRÜLEN SALINIM:</strong><span data-gri-i18n="archive.sec4_body"> 2028 — 2030 (Zaman kırılmasına bağlı olarak değişken)</span>
+            </div>
+
+            <!-- Secret Access Code Terminal (Unlocks Layer 0 + Future Teaser Video Slot) -->
+            <div class="layer0-terminal">
+                <label class="layer0-label" for="archiveCodeInput">
+                    <i class="fa-solid fa-key" aria-hidden="true"></i>
+                    <span data-gri-i18n="archive.code_box_label">KİLİTLİ DOSYA #02 // ERİŞİM KODU GİR:</span>
+                </label>
+                <div class="layer0-form-row">
+                    <input type="text" id="archiveCodeInput" class="layer0-input" maxlength="8" autocomplete="off" spellcheck="false" data-gri-i18n-placeholder="archive.code_placeholder" placeholder="4 haneli frekans...">
+                    <button type="button" class="layer0-btn" id="btnUnlockLayer0" onclick="checkArchiveCode()" data-gri-i18n="archive.code_btn">KİLİDİ ÇÖZ</button>
+                </div>
+
+                <div class="layer0-unlocked" id="layer0Panel">
+                    <span class="layer0-badge" data-gri-i18n="archive.layer0_badge">ŞİFRE ÇÖZÜLDÜ // KATMAN 0: İLK KIRILMA</span>
+                    <p data-gri-i18n="archive.layer0_p1">Kayıt 00:00 — Eğer bu satırları okuyorsan, detayların arasındaki çatlakları fark eden azınlıktansın.</p>
+                    <p data-gri-i18n-html="archive.layer0_p2">Proje: Gri bir <span class="redacted sealed">████████████</span> değildir. Ne olduğu hâlâ <span class="redacted sealed">██████████</span>; ama kapı açıldığında buraya ilk dokunanlar yolu zaten biliyor olacak.</p>
+                    <button type="button" class="layer0-watch-btn" id="btnWatchTape1" onclick="window.GriARG && window.GriARG.openTape(1)" data-gri-i18n="archive.layer0_watch_btn">▶ SIZDIRILMIŞ KAYIT #01’İ OYNAT (HV-00)</button>
+                    <div class="layer0-sign" data-gri-i18n="archive.layer0_footer">— Mimar // HisVera Araştırma Lab</div>
+                </div>
+            </div>
+
+            <!-- Off-Archive Report Button -->
+            <div class="archive-report-block" id="archiveReportBlock">
+                <button type="button" class="btn-toggle-report" id="btnToggleReport" onclick="openReportModal()">
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                        <span class="report-badge"><span class="pulse-dot"></span> <span data-gri-i18n="archive.report_btn_badge">FREKANS: HV-LAB</span></span>
+                        <span class="report-title-text" data-gri-i18n="archive.report_btn_text">[ 📡 ARŞİV DIŞI BİLDİRİM OLUŞTUR // MİMARA NOT YAZ ]</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="archive-section" style="font-size: 0.78rem; color: #94a3b8; line-height: 1.55; margin-bottom: 12px;" data-gri-i18n="archive.privacy_note">
+                🔒 Gizlilik Güvencesi: Sayfadaki etkileşimli anı alanı yalnızca geçici tarayıcı belleğinde (RAM) işlenir; sekme kapandığında silinir ve sunucuya gönderilmez. Yalnızca kendi isteğinle gönderdiğin “Mimara Not” iletileri saklanır.
+            </div>
+
+            <div class="archive-section" style="border-top: 1px solid rgba(244, 63, 94, 0.35); padding-top: 14px; margin-top: 10px; font-size: 0.78rem; color: #94a3b8; line-height: 1.58;">
+                <strong style="color: #f43f5e; font-size: 0.82rem;"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span data-gri-i18n="archive.copyright_title">PROTOKOL BİLDİRİMİ // TELİF VE FİKRİ MÜLKİYET:</span></strong><br>
+                <span data-gri-i18n-html="archive.copyright_body">Bu arşiv dosyasında yer alan zihinsel döngü kurgusu, psikolojik deney metinleri, karakter profilleri ve Proje: Gri evreni; 5846 Sayılı Fikir ve Sanat Eserleri Kanunu ile uluslararası Berne Konvansiyonu uyarınca, eserin üretildiği andan itibaren <strong>HisVera Studio (Kurucu: Onur Öztürk)</strong> mülkiyetindedir ve koruma altındadır.</span>
+            </div>
+
+            <button type="button" class="archive-footer-btn" onclick="closeArchive()" data-gri-i18n="archive.close_btn">[ DOSYAYI ARŞİVE KALDIR ]</button>
+        </div>
+    </div>
+
+    <!-- Off-Archive Report Modal (Wired to Supabase contact_proje_gri_web) -->
+    <div class="report-modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+        <div class="report-card">
+            <div class="report-stamp-modal" data-gri-i18n="report.stamp">ŞİFRELİ // TRANSMISSION</div>
+
+            <div class="report-modal-header">
+                <div class="report-badge"><span class="pulse-dot"></span> <span data-gri-i18n="report.badge">FREKANS: HV-LAB // DOĞRUDAN HAT</span></div>
+                <h2 class="report-modal-title" id="reportModalTitle"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i> <span data-gri-i18n="report.title">ARŞİV DIŞI BİLDİRİM PROTOKOLÜ</span></h2>
+                <div class="report-modal-meta" data-gri-i18n="report.meta">HEDEF: HISVERA STUDIO // KURUCU &amp; MİMAR: ONUR ÖZTÜRK</div>
+            </div>
+
+            <div class="archive-notice-box">
+                <i class="fa-solid fa-circle-info" style="color: #38bdf8; margin-right: 6px;" aria-hidden="true"></i>
+                <span data-gri-i18n="report.notice">Bu kanal, Proje: Gri evrenine dair teorilerin, fikirlerin veya geliştiriciye iletmek istediğin notlar için açıktır. Gönderilen iletiler güvenle HisVera Studio’ya ulaşır.</span>
+            </div>
+
+            <div id="reportFormWrapper">
+                <div class="report-row">
+                    <div class="report-col">
+                        <label class="report-label" for="reportName" data-gri-i18n="report.label_name">DENEK / ÇAĞRI KODU:</label>
+                        <input type="text" id="reportName" class="report-input" data-gri-i18n-placeholder="report.ph_name" placeholder="Rumuz veya İsim (Opsiyonel)" autocomplete="off" spellcheck="false" maxlength="80">
+                    </div>
+                    <div class="report-col">
+                        <label class="report-label" for="reportEmail" data-gri-i18n="report.label_email">İLETİŞİM FREKANSI (OPSİYONEL):</label>
+                        <input type="email" id="reportEmail" class="report-input" data-gri-i18n-placeholder="report.ph_email" placeholder="Sadece yanıt istersen e-posta adresi..." autocomplete="off" maxlength="120">
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 12px;">
+                    <label class="report-label" data-gri-i18n="report.label_cat">BİLDİRİM KATEGORİSİ:</label>
+                    <div class="report-cats">
+                        <button type="button" class="report-cat-btn active" data-cat-key="Teori & Gözlem" onclick="selectReportCategory(this, 'Teori & Gözlem')">
+                            <i class="fa-solid fa-brain" aria-hidden="true"></i> <span data-gri-i18n="report.cat_theory">Teori &amp; Gözlem</span>
+                        </button>
+                        <button type="button" class="report-cat-btn" data-cat-key="Fikir & Öneri" onclick="selectReportCategory(this, 'Fikir & Öneri')">
+                            <i class="fa-solid fa-lightbulb" aria-hidden="true"></i> <span data-gri-i18n="report.cat_idea">Fikir &amp; Öneri</span>
+                        </button>
+                        <button type="button" class="report-cat-btn" data-cat-key="Mimara Mesaj" onclick="selectReportCategory(this, 'Mimara Mesaj')">
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i> <span data-gri-i18n="report.cat_msg">Mimara Mesaj</span>
+                        </button>
+                        <button type="button" class="report-cat-btn" data-cat-key="Algı Kırılması" onclick="selectReportCategory(this, 'Algı Kırılması')">
+                            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <span data-gri-i18n="report.cat_bug">Algı Kırılması (Hata)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 10px;">
+                    <label class="report-label" for="reportMsg" data-gri-i18n="report.label_msg">İLETİ / GÖZLEM RAPORU (*):</label>
+                    <textarea id="reportMsg" class="report-textarea" rows="4" maxlength="3500" data-gri-i18n-placeholder="report.ph_msg" placeholder="Zaman çizgisine, Proje: Gri dosyasına veya Mimara iletmek istediğin düşüncelerini buraya yaz..." spellcheck="false"></textarea>
+                </div>
+
+                <p class="report-privacy-hint" data-gri-i18n-html="report.privacy_hint_html">
+                    Gönderdiğin ileti yalnızca inceleme amacıyla saklanır; üçüncü taraflarla paylaşılmaz. <a href="gizlilik-politikasi" target="_blank" rel="noopener" style="color:#38bdf8; text-decoration:underline;">Gizlilik Politikası</a>
+                </p>
+
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <button type="button" class="btn-submit-report" id="btnSubmitReport" style="flex: 2; min-width: 200px;" onclick="submitReport(event)">
+                        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                        <span id="btnSubmitReportLabel" data-gri-i18n="report.btn_send">[ İLETİYİ ŞİFRELE VE GÖNDER ]</span>
+                    </button>
+                    <button type="button" class="report-cancel-btn" style="flex: 1; min-width: 120px;" onclick="closeReportModal()" data-gri-i18n="report.btn_cancel">
+                        [ İPTAL ET ]
+                    </button>
+                </div>
+            </div>
+
+            <!-- Success Confirmation Box -->
+            <div id="reportSuccess" class="report-success" style="display: none;">
+                <div class="report-stamp-success" data-gri-i18n="report.ok_stamp">KAYDEDİLDİ // TRANSMITTED</div>
+                <div class="report-success-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div>
+                <h3 style="color: #38bdf8; font-size: 1.08rem; letter-spacing: 2px; margin-bottom: 8px;" data-gri-i18n="report.ok_title">İLETİ PROTOKOLÜ TAMAMLANDI</h3>
+                <p id="reportSuccessBody" style="font-size: 0.86rem; color: #cbd5e1; line-height: 1.6; margin-bottom: 18px;"></p>
+                <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                    <button type="button" class="report-reset-btn" onclick="resetReportForm()" data-gri-i18n="report.btn_new">
+                        [ YENİ BİLDİRİM OLUŞTUR ]
+                    </button>
+                    <button type="button" class="btn-submit-report" style="width: auto; padding: 8px 20px; font-size: 0.84rem;" onclick="closeReportModal()" data-gri-i18n="report.btn_close">
+                        [ PENCEREYİ KAPAT ]
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Anomaly Toast Notification -->
+    <div class="anomaly-toast" id="anomalyToast" role="status" aria-live="polite"></div>
+
+    <!-- MAIN INTERACTIVE FLOW CONTAINER -->
+    <main class="container">
+        <div class="loop-badge" id="loopBadge">DÖNGÜ: 01</div>
+
+        <!-- STEP 1 -->
+        <div class="step active" id="step1" style="opacity: 0;">
+            <h1 id="q1Text">Daha önce burada mıydın?</h1>
+            <div class="btn-group">
+                <button type="button" class="action-btn" id="btnYes">Evet</button>
+                <button type="button" class="action-btn" id="btnNo">Hayır</button>
+            </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step" id="step2">
+            <h1 id="q2Text">Hatırladığın her şey gerçek olmayabilir.</h1>
+            <p style="margin-bottom: 0.7rem; color: #94a3b8; font-size: 0.95rem;" id="q2SubText">Bana en net hatırladığın bir anıyı yaz:</p>
+            <div class="memory-input-wrap">
+                <input type="text" class="input-memory" id="memoryInput" autocomplete="off" spellcheck="false" maxlength="48" data-gri-i18n-placeholder="step2.placeholder" placeholder="Bir kelime veya kısa bir anı yaz...">
+                <div class="memory-action-row">
+                    <button type="button" class="btn-seal-memory" id="btnSealMemory" disabled data-gri-i18n="step2.seal_btn">Anıyı Mühürle ↵</button>
+                    <span class="memory-hint" data-gri-i18n="step2.hint_idle">En az 2 karakter yazıp Enter’a bas veya butona dokun.</span>
+                    <div class="memory-privacy-pill" data-gri-i18n="step2.privacy_note">
+                        🔒 Yalnızca tarayıcında (geçici bellek) işlenir · Yazdıkların kaydedilmez, sunucuya gönderilmez.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step" id="step3">
+            <h1 class="red-text" id="q3Text">Yanlış hatırlıyorsun.</h1>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step" id="step4">
+            <h1 style="font-size: clamp(1.2rem, 2.8vw, 1.5rem); line-height: 2.1rem;" id="q4Text">
+                Zaman aynı akmaz.<br>Gerçeklik tekrar etmeye başladığında hazır ol.
+            </h1>
+        </div>
+
+        <!-- STEP 5 (THE LOOP & SHAREABLE DOSSIER) -->
+        <div class="step" id="step5">
+            <h1 style="font-size: clamp(2.1rem, 5.5vw, 2.8rem); margin-bottom: 0.25rem; letter-spacing: 4px;" data-gri-i18n="step5.title">PROJE: GRİ</h1>
+            <div class="glitch-date-wrap">
+                <h2 class="glitch-date" id="gameDate" data-gri-i18n="step5.date_main">2028 — 2030</h2>
+                <div class="glitch-date-sub" id="gameDateSub" data-gri-i18n="step5.date_sub">Zaman kırıldığında (2028 - 2030)</div>
+            </div>
+
+            <div class="btn-group" id="step5BtnGroup">
+                <button type="button" class="action-btn" id="wakeBtn" onclick="handleWakeUp()">Uyan</button>
+            </div>
+
+            <div class="step5-sub-actions">
+                <button type="button" class="step5-mini-btn mini-rose" id="btnDossierCard" onclick="downloadDossierCard()">
+                    <i class="fa-solid fa-file-shield" aria-hidden="true"></i>
+                    <span data-gri-i18n="step5.card_btn">Raporu İndir (PNG)</span>
+                </button>
+                <button type="button" class="step5-mini-btn mini-cyan" id="btnReportStep5" onclick="openReportDirectly()">
+                    <i class="fa-solid fa-satellite-dish" aria-hidden="true"></i>
+                    <span data-gri-i18n="step5.report_btn">Mimara Not</span>
+                </button>
+            </div>
+
+            <div class="universe-bridge">
+                <span data-gri-i18n="step5.universe_prefix">Beklerken HisVera Evreni:</span>
+                <a href="his-noktasi" data-gri-i18n="step5.universe_his">His (Duygu Haritası)</a>
+                <span style="opacity:0.4;">·</span>
+                <a href="kuytu" data-gri-i18n="step5.universe_kuytu">Kuytu</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- In-Universe Subtle Copyright Stamp -->
+    <div class="gri-footer-stamp" data-gri-i18n="footer.stamp">
+        [ PROJE: GRİ © 2026 HISVERA STUDIO // TÜM HAKLARI SAKLIDIR ]
+    </div>
+
+    <!-- Isolated Proje: Gri Localization + Supabase Web Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="proje-gri-locales/tr.js"></script>
+    <script src="proje-gri-locales/en.js"></script>
+    <script src="proje-gri-locales/i18n.js"></script>
+    <script src="proje-gri-locales/gri-tapes.js"></script>
+
+    <script>
+        // =========================================================================
+        // PROJE: GRİ v2.0 — Core Psychological Engine, Procedural Audio & Supabase
+        // =========================================================================
+
+        const griT = (key, fallback) => (window.griI18n ? window.griI18n.t(key, fallback) : (fallback || ''));
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // Dedicated Web / ChronoVera Supabase (Table: contact_proje_gri_web)
+        const SUPABASE_URL = 'https://xupttemosxtwubiqvoeg.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_X4RcCt1sUwpy0Ub7rLJSlw_kdclvxn6';
+        const griSupabase = (window.supabase && typeof window.supabase.createClient === 'function')
+            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+            : null;
+
+        // Session State (sessionMemory stays strictly in temporary RAM — never persisted!)
+        let currentLoop = 1;
+        let currentStep = 1;
+        let currentPathKey = 'l1_yes';
+        let sessionMemory = '';
+        let rawMemoryBuffer = '';
+        let isCorrupting = false;
+        let idleSwallowTimer = null;
+        let loop2MorphTimer = null;
+        let loop2EchoShown = false;
+        let currentAnomalyIdx = 0;
+        let lastSubmittedTicket = '';
+        const revealedRedactions = { r1: false, r2: false, r3: false, mem: false };
+
+        // Deterministic-feeling 3-digit subject code for this session
+        const subjectId = String(Math.floor(100 + Math.random() * 899));
+
+        const glitchElement = document.getElementById('glitch');
+        const memoryInput = document.getElementById('memoryInput');
+        const btnSealMemory = document.getElementById('btnSealMemory');
+        const clockHand = document.getElementById('clockHand');
+        const loopBadge = document.getElementById('loopBadge');
+        const gameDate = document.getElementById('gameDate');
+        const zalgoChars = ['#', '*', '%', '@', '!', '?', '&', '$', '_', '-', '+', '=', '<', '>'];
+
+        // =========================================================================
+        // 1. PROCEDURAL WEB AUDIO ENGINE (0 KB, Dynamic per Loop, Zero Copyright)
+        // =========================================================================
+        const GriAudio = (function () {
+            let ctx = null;
+            let masterGain = null;
+            let osc1 = null;
+            let osc2 = null;
+            let droneFilter = null;
+            let noiseNode = null;
+            let noiseGain = null;
+            let tickInterval = null;
+            let heartbeatInterval = null;
+            let enabled = false;
+            let userMutedManually = false;
+
+            function ensureCtx() {
+                if (ctx) return true;
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return false;
+                try {
+                    ctx = new AudioCtx();
+                    masterGain = ctx.createGain();
+                    masterGain.gain.value = 0.0001;
+                    masterGain.connect(ctx.destination);
+
+                    droneFilter = ctx.createBiquadFilter();
+                    droneFilter.type = 'lowpass';
+                    droneFilter.frequency.value = 180;
+                    droneFilter.connect(masterGain);
+
+                    osc1 = ctx.createOscillator();
+                    osc1.type = 'sine';
+                    osc1.frequency.value = 55;
+                    const g1 = ctx.createGain();
+                    g1.gain.value = 0.22;
+                    osc1.connect(g1).connect(droneFilter);
+
+                    osc2 = ctx.createOscillator();
+                    osc2.type = 'triangle';
+                    osc2.frequency.value = 82.41;
+                    const g2 = ctx.createGain();
+                    g2.gain.value = 0.08;
+                    osc2.connect(g2).connect(droneFilter);
+
+                    // Subtle tape/air hiss
+                    const bufSize = ctx.sampleRate * 2;
+                    const noiseBuf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+                    const out = noiseBuf.getChannelData(0);
+                    let last = 0;
+                    for (let i = 0; i < bufSize; i++) {
+                        const white = Math.random() * 2 - 1;
+                        out[i] = (last + 0.02 * white) / 1.02;
+                        last = out[i];
+                        out[i] *= 0.8;
+                    }
+                    noiseNode = ctx.createBufferSource();
+                    noiseNode.buffer = noiseBuf;
+                    noiseNode.loop = true;
+                    const nFilter = ctx.createBiquadFilter();
+                    nFilter.type = 'bandpass';
+                    nFilter.frequency.value = 420;
+                    noiseGain = ctx.createGain();
+                    noiseGain.gain.value = 0.03;
+                    noiseNode.connect(nFilter).connect(noiseGain).connect(masterGain);
+
+                    osc1.start();
+                    osc2.start();
+                    noiseNode.start();
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function playClockTick() {
+                if (!enabled || !ctx || ctx.state !== 'running') return;
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(currentLoop === 2 ? 980 : 1220, now);
+                osc.frequency.exponentialRampToValueAtTime(140, now + 0.028);
+                g.gain.setValueAtTime(0.032, now);
+                g.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
+                osc.connect(g).connect(masterGain);
+                osc.start(now);
+                osc.stop(now + 0.04);
+            }
+
+            function playHeartbeat() {
+                if (!enabled || !ctx || ctx.state !== 'running' || currentLoop !== 3) return;
+                const now = ctx.currentTime;
+                [0, 0.24].forEach((offset, idx) => {
+                    const osc = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(idx === 0 ? 64 : 52, now + offset);
+                    osc.frequency.exponentialRampToValueAtTime(28, now + offset + 0.16);
+                    g.gain.setValueAtTime(idx === 0 ? 0.24 : 0.15, now + offset);
+                    g.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.18);
+                    osc.connect(g).connect(masterGain);
+                    osc.start(now + offset);
+                    osc.stop(now + offset + 0.2);
+                });
+            }
+
+            function syncLoopMood(loopNum) {
+                if (!ctx || !osc1 || !osc2 || !droneFilter) return;
+                const now = ctx.currentTime;
+                if (loopNum === 1) {
+                    osc1.frequency.setTargetAtTime(55, now, 0.6);
+                    osc2.frequency.setTargetAtTime(82.41, now, 0.6);
+                    droneFilter.frequency.setTargetAtTime(180, now, 0.6);
+                } else if (loopNum === 2) {
+                    // Subtle unsettling tritone tension
+                    osc1.frequency.setTargetAtTime(55, now, 0.6);
+                    osc2.frequency.setTargetAtTime(77.78, now, 0.6);
+                    droneFilter.frequency.setTargetAtTime(250, now, 0.6);
+                } else {
+                    // Warm melancholic D minor depth + heartbeat
+                    osc1.frequency.setTargetAtTime(73.42, now, 0.8);
+                    osc2.frequency.setTargetAtTime(110.0, now, 0.8);
+                    droneFilter.frequency.setTargetAtTime(220, now, 0.8);
+                }
+            }
+
+            function updateButtonUI() {
+                const btn = document.getElementById('btnSoundToggle');
+                const txt = document.getElementById('soundStatusText');
+                if (btn) btn.classList.toggle('active', enabled);
+                if (txt) {
+                    const key = enabled ? 'topbar.sound_on' : 'topbar.sound_off';
+                    txt.setAttribute('data-gri-i18n', key);
+                    txt.textContent = griT(key, enabled ? 'SES: AÇIK' : 'SES: KAPALI');
+                }
+            }
+
+            function start(auto) {
+                if (auto && userMutedManually) return;
+                if (!ensureCtx()) return;
+                if (ctx.state === 'suspended') {
+                    ctx.resume().catch(() => {});
+                }
+                enabled = true;
+                syncLoopMood(currentLoop);
+                masterGain.gain.setTargetAtTime(0.45, ctx.currentTime, 0.6);
+                if (!tickInterval) tickInterval = setInterval(playClockTick, 1000);
+                if (!heartbeatInterval) heartbeatInterval = setInterval(playHeartbeat, 1150);
+                updateButtonUI();
+            }
+
+            function stop(manual) {
+                if (manual) userMutedManually = true;
+                enabled = false;
+                if (ctx && masterGain) {
+                    masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.25);
+                }
+                updateButtonUI();
+            }
+
+            function toggle() {
+                if (enabled) {
+                    stop(true);
+                } else {
+                    userMutedManually = false;
+                    start(false);
+                }
+            }
+
+            function playSfx(type) {
+                if (!enabled || !ctx || ctx.state !== 'running') return;
+                const now = ctx.currentTime;
+                try {
+                    if (type === 'key') {
+                        const osc = ctx.createOscillator();
+                        const g = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(520 + Math.random() * 180, now);
+                        g.gain.setValueAtTime(0.025, now);
+                        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+                        osc.connect(g).connect(masterGain);
+                        osc.start(now);
+                        osc.stop(now + 0.035);
+                    } else if (type === 'glitch') {
+                        const dur = 0.14;
+                        const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+                        const data = buf.getChannelData(0);
+                        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.4;
+                        const src = ctx.createBufferSource();
+                        src.buffer = buf;
+                        const bp = ctx.createBiquadFilter();
+                        bp.type = 'bandpass';
+                        bp.frequency.value = 1100;
+                        const g = ctx.createGain();
+                        g.gain.setValueAtTime(0.11, now);
+                        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+                        src.connect(bp).connect(g).connect(masterGain);
+                        src.start(now);
+                    } else if (type === 'reverse') {
+                        const osc = ctx.createOscillator();
+                        const g = ctx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(90, now);
+                        osc.frequency.exponentialRampToValueAtTime(340, now + 0.42);
+                        g.gain.setValueAtTime(0.001, now);
+                        g.gain.linearRampToValueAtTime(0.09, now + 0.36);
+                        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+                        osc.connect(g).connect(masterGain);
+                        osc.start(now);
+                        osc.stop(now + 0.46);
+                    } else if (type === 'unlock') {
+                        [440, 554.37, 659.25].forEach((freq, i) => {
+                            const osc = ctx.createOscillator();
+                            const g = ctx.createGain();
+                            osc.type = 'sine';
+                            osc.frequency.setValueAtTime(freq, now + i * 0.09);
+                            g.gain.setValueAtTime(0.09, now + i * 0.09);
+                            g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.09 + 0.55);
+                            osc.connect(g).connect(masterGain);
+                            osc.start(now + i * 0.09);
+                            osc.stop(now + i * 0.09 + 0.58);
+                        });
+                    }
+                } catch (e) {}
+            }
+
+            function duck(isDucking) {
+                if (!ctx || !masterGain || !enabled) return;
+                masterGain.gain.setTargetAtTime(isDucking ? 0.025 : 0.45, ctx.currentTime, 0.25);
+            }
+
+            return { start, stop, toggle, duck, syncLoopMood, playSfx, updateButtonUI };
+        })();
+        window.GriAudio = GriAudio;
+
+        function toggleAudio() {
+            GriAudio.toggle();
+        }
+
+        // =========================================================================
+        // 2. UI RENDERING & LOCALIZATION SYNC
+        // =========================================================================
+        function triggerGlitch(duration) {
+            glitchElement.classList.add('glitching');
+            GriAudio.playSfx('glitch');
+            setTimeout(() => {
+                glitchElement.classList.remove('glitching');
+            }, duration);
+        }
+
+        function renderLoopBadge() {
+            loopBadge.textContent = griT('loop.badge_fmt', 'DÖNGÜ: 0{n}').replace('{n}', String(currentLoop));
+        }
+
+        function renderStep1Content() {
+            const q1 = document.getElementById('q1Text');
+            const btnYes = document.getElementById('btnYes');
+            const btnNo = document.getElementById('btnNo');
+            if (!q1 || !btnYes || !btnNo) return;
+
+            if (currentLoop === 1) {
+                q1.innerHTML = griT('step1.l1_q', 'Daha önce burada mıydın?');
+                btnYes.textContent = griT('step1.l1_yes', 'Evet');
+                btnNo.textContent = griT('step1.l1_no', 'Hayır');
+                btnYes.onclick = () => handleChoice('yes');
+                btnNo.onclick = () => handleChoice('no');
+            } else if (currentLoop === 2) {
+                if (sessionMemory && loop2EchoShown) {
+                    q1.innerHTML = griT('step1.l2_q_echo', 'Az önce “{mem}” demiştin.')
+                        .replace('{mem}', escapeHtml(sessionMemory));
+                } else {
+                    q1.innerHTML = griT('step1.l2_q', 'Hâlâ burada olduğunu fark etmedin mi?');
+                }
+                btnYes.textContent = griT('step1.l2_yes', 'Hatırlıyorum');
+                btnNo.textContent = griT('step1.l2_no', 'Beni Bırak');
+                btnYes.onclick = () => handleChoice('remember');
+                btnNo.onclick = () => handleChoice('leave');
+            } else {
+                q1.innerHTML = griT('step1.l3_q', 'Buradasın. Ve bu, başlı başına bir anlam taşır.');
+                btnYes.textContent = griT('step1.l3_yes', 'Kabul Et');
+                btnNo.textContent = griT('step1.l3_no', 'Adım At');
+                btnYes.onclick = () => handleChoice('accept');
+                btnNo.onclick = () => handleChoice('step');
+            }
+        }
+
+        function renderActivePathCopy() {
+            const pathObj = griT('paths.' + currentPathKey);
+            if (!pathObj || typeof pathObj !== 'object') return;
+
+            document.getElementById('q2Text').textContent = pathObj.q2 || '';
+            const subEl = document.getElementById('q2SubText');
+            if (currentLoop === 2 && sessionMemory && pathObj.q2SubEcho) {
+                subEl.textContent = pathObj.q2SubEcho.replace('{mem}', sessionMemory);
+            } else {
+                subEl.textContent = pathObj.q2Sub || '';
+            }
+            document.getElementById('q3Text').innerHTML = pathObj.q3 || '';
+            document.getElementById('q4Text').innerHTML = pathObj.q4 || '';
+        }
+
+        function renderStep5Buttons() {
+            const wakeBtn = document.getElementById('wakeBtn');
+            const group = document.getElementById('step5BtnGroup');
+            if (!wakeBtn || !group) return;
+
+            if (currentLoop === 1) {
+                wakeBtn.textContent = griT('step5.wake_l1', 'Uyan');
+                const oldDeeper = document.getElementById('btnDeeper');
+                if (oldDeeper) oldDeeper.remove();
+            } else if (currentLoop === 2) {
+                wakeBtn.textContent = griT('step5.wake_l2', 'Döngüyü Kır ve Uyan');
+                let btnDeeper = document.getElementById('btnDeeper');
+                if (!btnDeeper) {
+                    btnDeeper = document.createElement('button');
+                    btnDeeper.type = 'button';
+                    btnDeeper.id = 'btnDeeper';
+                    btnDeeper.className = 'action-btn';
+                    btnDeeper.style.borderColor = '#c084fc';
+                    btnDeeper.style.color = '#c084fc';
+                    btnDeeper.onclick = enterLoop3;
+                    group.insertBefore(btnDeeper, group.children[1] || null);
+                }
+                btnDeeper.textContent = griT('step5.deeper_btn', 'Daha Derine İn (Sonsuzluk)');
+            } else {
+                wakeBtn.textContent = griT('step5.wake_l3', 'Uyan ve Başla');
+                const oldDeeper = document.getElementById('btnDeeper');
+                if (oldDeeper) oldDeeper.remove();
+            }
+        }
+
+        function syncArchiveDynamicFields() {
+            const metaEl = document.getElementById('archiveMeta');
+            if (metaEl) {
+                metaEl.textContent = griT('archive.meta_fmt', 'VAKA NO: 2028-2030-B | DENEK: BİLİNÇ #{id}')
+                    .replace('{id}', subjectId);
+            }
+            const r1 = document.getElementById('redact1');
+            if (r1) r1.textContent = revealedRedactions.r1 ? griT('archive.sec2_redact1_open', 'EZBERLEDİĞİ') : griT('archive.sec2_redact1_mask', '██████████');
+            const r2 = document.getElementById('redact2');
+            if (r2) r2.textContent = griT('archive.sec2_redact2_mask', '████████');
+            const r3 = document.getElementById('redact3');
+            if (r3) r3.textContent = revealedRedactions.r3 ? griT('archive.sec3_redact3_open', 'ÖNGÖRÜLEMİYOR') : griT('archive.sec3_redact3_mask', '████████████');
+            const rMem = document.getElementById('redactMem');
+            if (rMem) {
+                if (revealedRedactions.mem) {
+                    rMem.textContent = sessionMemory ? `“${sessionMemory}”` : griT('archive.sec2_redact_mem_empty', 'HENÜZ YANKI YOK');
+                } else {
+                    rMem.textContent = '████████████';
+                }
+            }
+            syncTapeShelfUI();
+        }
+
+        function syncTapeShelfUI() {
+            const found = (window.GriARG && typeof window.GriARG.getFound === 'function') ? window.GriARG.getFound() : [];
+            const countEl = document.getElementById('griTapeCount');
+            if (countEl) {
+                countEl.textContent = `${found.length} / 3`;
+                countEl.classList.toggle('done', found.length >= 3);
+            }
+            const awakenedEl = document.getElementById('tapeAwakenedBar');
+            if (awakenedEl) awakenedEl.classList.toggle('show', found.length >= 3);
+
+            [1, 2, 3].forEach((id) => {
+                const slot = document.getElementById('tapeSlot' + id);
+                const statusEl = document.getElementById('tapeStatus' + id);
+                const isOpen = found.indexOf(id) !== -1;
+                if (slot) slot.classList.toggle('unlocked', isOpen);
+                if (statusEl) {
+                    statusEl.textContent = isOpen
+                        ? ('▶ ' + griT('archive.tapes_play', 'OYNAT'))
+                        : ('🔒 ' + griT('archive.tapes_locked', 'KİLİTLİ'));
+                }
+            });
+            if (found.indexOf(1) !== -1) {
+                const panel = document.getElementById('layer0Panel');
+                if (panel) panel.classList.add('open');
+            }
+        }
+
+        function toggleTapeShelf() {
+            const shelf = document.getElementById('griTapeShelf');
+            const btn = document.getElementById('btnToggleTapeShelf');
+            if (!shelf) return;
+            const isOpen = shelf.classList.toggle('open');
+            if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        function playArchiveTape(id) {
+            const found = (window.GriARG && typeof window.GriARG.getFound === 'function') ? window.GriARG.getFound() : [];
+            if (found.indexOf(id) === -1) {
+                GriAudio.playSfx('glitch');
+                triggerGlitch(180);
+                showToast(griT('archive.code_err_toast', '« KİLİTLİ KAYIT. »'));
+                return;
+            }
+            window.GriARG.openTape(id);
+        }
+
+        document.addEventListener('gri:tapesupdated', syncTapeShelfUI);
+
+        function syncAllDynamicText() {
+            renderLoopBadge();
+            renderStep1Content();
+            renderActivePathCopy();
+            renderStep5Buttons();
+            syncArchiveDynamicFields();
+            GriAudio.updateButtonUI();
+            if (lastSubmittedTicket) {
+                const bodyEl = document.getElementById('reportSuccessBody');
+                if (bodyEl) {
+                    bodyEl.innerHTML = griT('report.ok_body_fmt', '<strong>{ticket}</strong>')
+                        .replace('{ticket}', escapeHtml(lastSubmittedTicket));
+                }
+            }
+        }
+
+        document.addEventListener('projegri:langchange', () => {
+            syncAllDynamicText();
+        });
+
+        // =========================================================================
+        // 3. INTERACTIVE FLOW + FIXED STEP 2 MEMORY INPUT (NEVER STUCK!)
+        // =========================================================================
+        function handleChoice(choice) {
+            clearTimeout(loop2MorphTimer);
+            GriAudio.start(true);
+
+            if (currentLoop === 1) {
+                currentPathKey = choice === 'yes' ? 'l1_yes' : 'l1_no';
+            } else if (currentLoop === 2) {
+                currentPathKey = choice === 'remember' ? 'l2_remember' : 'l2_leave';
+                const pathObj = griT('paths.' + currentPathKey);
+                if (pathObj && pathObj.toast) showToast(pathObj.toast);
+                if (choice === 'leave') {
+                    triggerGlitch(650);
+                    GriAudio.playSfx('reverse');
+                    if (pathObj && pathObj.whisper) {
+                        ghostWhisper.textContent = pathObj.whisper;
+                        ghost.classList.add('speaking');
+                    }
+                    clockHand.classList.add('reverse-fast');
+                    setTimeout(() => clockHand.classList.remove('reverse-fast'), 1200);
+                }
+            } else {
+                currentPathKey = choice === 'accept' ? 'l3_accept' : 'l3_step';
+            }
+
+            renderActivePathCopy();
+            nextStep(2);
+        }
+
+        function nextStep(step) {
+            currentStep = step;
+            triggerGlitch(420);
+
+            document.querySelectorAll('.step').forEach(el => {
+                el.style.opacity = '0';
+                setTimeout(() => {
+                    el.classList.remove('active');
+                }, 700);
+            });
+
+            setTimeout(() => {
+                const nextEl = document.getElementById('step' + step);
+                if (!nextEl) return;
+                nextEl.classList.add('active');
+                setTimeout(() => {
+                    nextEl.style.opacity = '1';
+                    if (step === 2) {
+                        isCorrupting = false;
+                        rawMemoryBuffer = '';
+                        clearTimeout(idleSwallowTimer);
+                        memoryInput.value = '';
+                        memoryInput.disabled = false;
+                        memoryInput.style.color = '#fff';
+                        updateSealBtnState();
+                        memoryInput.focus();
+                    }
+                }, 80);
+            }, 720);
+        }
+
+        function getCleanTypedMemory() {
+            const cleaned = rawMemoryBuffer.trim();
+            if (cleaned.length >= 2) return cleaned;
+            return memoryInput.value.replace(/[#*%@!?&$_+\-=<>]/g, '').trim();
+        }
+
+        function updateSealBtnState() {
+            const ready = !isCorrupting && getCleanTypedMemory().length >= 2;
+            btnSealMemory.disabled = !ready;
+            btnSealMemory.classList.toggle('ready', ready);
+        }
+
+        function sealAndCorruptMemory(autoTriggered) {
+            if (isCorrupting) return;
+            const raw = getCleanTypedMemory();
+            if (raw.length < 2) return;
+
+            isCorrupting = true;
+            clearTimeout(idleSwallowTimer);
+            memoryInput.disabled = true;
+            btnSealMemory.disabled = true;
+            btnSealMemory.classList.remove('ready');
+
+            // Store clean phrase ONLY in temporary RAM (never localStorage, never network)
+            sessionMemory = raw.slice(0, 42);
+            if (revealedRedactions.mem) syncArchiveDynamicFields();
+
+            if (autoTriggered) {
+                showToast(griT('step2.auto_swallow_toast', '« Sessizleştiğini duydum... »'));
+            }
+
+            const pathObj = griT('paths.' + currentPathKey) || {};
+            const finalErr = pathObj.err || 'BUNU SEN YAŞAMADIN';
+
+            clockHand.classList.add('reverse-fast');
+            GriAudio.playSfx('reverse');
+
+            // Dramatic live corruption sweep over the user's words -> snaps to red denial
+            let frame = 0;
+            const totalFrames = 8;
+            const chars = (memoryInput.value || raw).split('');
+            const corruptIv = setInterval(() => {
+                frame++;
+                const ratio = Math.min(1, 0.35 + (frame / totalFrames) * 0.65);
+                const garbled = chars.map((ch) => {
+                    if (ch === ' ') return ' ';
+                    return Math.random() < ratio ? zalgoChars[Math.floor(Math.random() * zalgoChars.length)] : ch;
+                }).join('');
+                memoryInput.value = garbled;
+                if (frame % 3 === 0) triggerGlitch(160);
+
+                if (frame >= totalFrames) {
+                    clearInterval(corruptIv);
+                    memoryInput.value = finalErr;
+                    memoryInput.style.color = '#f43f5e';
+                    triggerGlitch(750);
+                    setTimeout(() => {
+                        clockHand.classList.remove('reverse-fast');
+                        nextStep(3);
+                        setTimeout(() => {
+                            nextStep(4);
+                            setTimeout(() => {
+                                renderStep5Buttons();
+                                nextStep(5);
+                            }, 4000);
+                        }, 3000);
+                    }, 1250);
+                }
+            }, 85);
+        }
+
+        memoryInput.addEventListener('input', function (e) {
+            if (isCorrupting) return;
+            GriAudio.playSfx('key');
+
+            // Track clean user text in RAM buffer even while visible text starts glitching
+            if (e && e.inputType && e.inputType.startsWith('delete')) {
+                rawMemoryBuffer = rawMemoryBuffer.slice(0, this.value.length);
+            } else if (e && typeof e.data === 'string' && e.data.length > 0) {
+                rawMemoryBuffer += e.data;
+            } else if (!rawMemoryBuffer) {
+                rawMemoryBuffer = this.value;
+            } else if (this.value.length > rawMemoryBuffer.length) {
+                rawMemoryBuffer += this.value.slice(rawMemoryBuffer.length);
+            } else {
+                rawMemoryBuffer = rawMemoryBuffer.slice(0, this.value.length);
+            }
+
+            updateSealBtnState();
+
+            clockHand.classList.add('reverse-fast');
+            clearTimeout(window.clockTimeout);
+            window.clockTimeout = setTimeout(() => {
+                if (!isCorrupting) clockHand.classList.remove('reverse-fast');
+            }, 260);
+
+            // Live glitch distortion kicks in while typing (after 5 characters — just like the original!)
+            if (rawMemoryBuffer.length >= 6) {
+                const cur = this.value;
+                let corrupted = '';
+                for (let i = 0; i < cur.length; i++) {
+                    if (cur[i] === ' ') {
+                        corrupted += ' ';
+                    } else if (Math.random() > 0.62) {
+                        corrupted += zalgoChars[Math.floor(Math.random() * zalgoChars.length)];
+                    } else {
+                        corrupted += cur[i];
+                    }
+                }
+                this.value = corrupted;
+                if (Math.random() > 0.55) triggerGlitch(160);
+            }
+
+            // Auto-fracture right around ~13 characters (same thrilling cutoff as original!)
+            if (rawMemoryBuffer.trim().length >= 13) {
+                sealAndCorruptMemory(false);
+                return;
+            }
+
+            // Safety net: if user writes only 1-2 short words (2..12 chars) and pauses 3.2s, auto-swallow!
+            clearTimeout(idleSwallowTimer);
+            if (getCleanTypedMemory().length >= 2) {
+                idleSwallowTimer = setTimeout(() => {
+                    if (currentStep === 2 && !isCorrupting && getCleanTypedMemory().length >= 2) {
+                        sealAndCorruptMemory(true);
+                    }
+                }, 3200);
+            }
+        });
+
+        memoryInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' && !isCorrupting && getCleanTypedMemory().length >= 2) {
+                e.preventDefault();
+                sealAndCorruptMemory(false);
+            }
+        });
+
+        btnSealMemory.addEventListener('click', function () {
+            if (!isCorrupting && getCleanTypedMemory().length >= 2) {
+                sealAndCorruptMemory(false);
+            }
+        });
+
+        // =========================================================================
+        // 4. LOOP TRANSITIONS (LOOP 1 -> LOOP 2 -> LOOP 3)
+        // =========================================================================
+        function handleWakeUp() {
+            if (currentLoop === 1) {
+                document.querySelectorAll('.step').forEach(el => {
+                    el.style.opacity = '0';
+                    el.classList.remove('active');
+                });
+
+                const overlay = document.getElementById('collapseOverlay');
+                document.getElementById('collapseTitle').textContent = griT('collapse.l2_title', 'UYANAMADIN.');
+                document.getElementById('collapseSubtitle').textContent = griT('collapse.l2_sub', 'ZAMAN KENDİNİ TEKRAR EDİYOR...');
+                overlay.classList.add('active');
+
+                triggerGlitch(1200);
+                GriAudio.playSfx('reverse');
+                clockHand.classList.add('reverse-fast');
+                document.body.classList.add('loop-2');
+                currentLoop = 2;
+                currentStep = 1;
+                loop2EchoShown = false;
+                clearTimeout(loop2MorphTimer);
+                GriAudio.syncLoopMood(2);
+
+                renderLoopBadge();
+                renderStep1Content();
+                renderStep5Buttons();
+
+                setTimeout(() => {
+                    clockHand.classList.remove('reverse-fast');
+                    overlay.classList.remove('active');
+                    const step1 = document.getElementById('step1');
+                    step1.classList.add('active');
+                    setTimeout(() => {
+                        step1.style.opacity = '1';
+                        // Show iconic "Hâlâ burada olduğunu fark etmedin mi?" for 1.9s,
+                        // then glitch-morph into the RAM memory echo!
+                        if (sessionMemory) {
+                            loop2MorphTimer = setTimeout(() => {
+                                if (currentLoop === 2 && currentStep === 1) {
+                                    triggerGlitch(280);
+                                    GriAudio.playSfx('reverse');
+                                    loop2EchoShown = true;
+                                    renderStep1Content();
+                                }
+                            }, 1900);
+                        }
+                    }, 50);
+                }, 1400);
+            } else {
+                triggerGlitch(700);
+                showToast(griT('step5.wake_exit_toast', '✨ Zaman çizgisi geri yüklendi. Uyanıyorsun...'));
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1200);
+            }
+        }
+
+        function enterLoop3() {
+            document.querySelectorAll('.step').forEach(el => {
+                el.style.opacity = '0';
+                el.classList.remove('active');
+            });
+
+            const overlay = document.getElementById('collapseOverlay');
+            document.getElementById('collapseTitle').textContent = griT('collapse.l3_title', 'KATMAN 3');
+            document.getElementById('collapseSubtitle').textContent = griT('collapse.l3_sub', '« GÖRÜLMEMEK, DEĞERSİZ OLMAK DEMEK DEĞİLDİR »');
+            overlay.classList.add('active');
+
+            triggerGlitch(1400);
+            clockHand.classList.add('warp-speed');
+            document.body.classList.remove('loop-2');
+            document.body.classList.add('loop-3');
+            currentLoop = 3;
+            currentStep = 1;
+            GriAudio.syncLoopMood(3);
+
+            renderLoopBadge();
+            renderStep1Content();
+            renderStep5Buttons();
+
+            setTimeout(() => {
+                clockHand.classList.remove('warp-speed');
+                overlay.classList.remove('active');
+                const step1 = document.getElementById('step1');
+                step1.classList.add('active');
+                setTimeout(() => { step1.style.opacity = '1'; }, 50);
+            }, 1400);
+        }
+
+        // =========================================================================
+        // 5. GHOST CURSOR + TAB-SWITCH SURPRISE + RETURN VISIT MEMORY
+        // =========================================================================
+        const ghost = document.getElementById('shadowGhost');
+        const ghostWhisper = document.getElementById('ghostWhisper');
+        const historyQueue = [];
+        const LAG_MS = 1200;
+        let lastMoveTime = 0;
+
+        function handlePointerMove(e) {
+            const x = e.clientX || (e.touches && e.touches[0].clientX);
+            const y = e.clientY || (e.touches && e.touches[0].clientY);
+            if (!x || !y) return;
+
+            const now = Date.now();
+            historyQueue.push({ x, y, time: now });
+            lastMoveTime = now;
+            ghost.classList.add('active');
+        }
+
+        window.addEventListener('mousemove', handlePointerMove);
+        window.addEventListener('touchmove', handlePointerMove, { passive: true });
+
+        function updateGhost() {
+            const now = Date.now();
+            const targetTime = now - LAG_MS;
+
+            while (historyQueue.length > 1 && historyQueue[1].time <= targetTime) {
+                historyQueue.shift();
+            }
+
+            if (historyQueue.length > 0) {
+                const target = historyQueue[0];
+                ghost.style.left = target.x + 'px';
+                ghost.style.top = target.y + 'px';
+            }
+
+            if (now - lastMoveTime < 4000 && Math.random() < 0.006) {
+                const list = griT('ghost.whispers');
+                if (Array.isArray(list) && list.length) {
+                    ghostWhisper.textContent = list[Math.floor(Math.random() * list.length)];
+                    ghost.classList.add('speaking');
+                    setTimeout(() => ghost.classList.remove('speaking'), 2000);
+                }
+            }
+
+            requestAnimationFrame(updateGhost);
+        }
+        updateGhost();
+
+        // Tab-switch eerie title & welcome-back whisper
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                document.title = griT('meta.tab_away', 'Beni burada bırakma...');
+            } else {
+                document.title = griT('meta.title', 'Proje: Gri | HisVera Studio');
+                ghostWhisper.textContent = griT('ghost.tab_return', 'gittiğini sandım...');
+                ghost.classList.add('active', 'speaking');
+                setTimeout(() => ghost.classList.remove('speaking'), 2400);
+            }
+        });
+
+        // =========================================================================
+        // 6. TIME ANOMALIES & INTERACTIVE CLASSIFIED ARCHIVE + LAYER 0 TERMINAL
+        // =========================================================================
+        function cycleTimeAnomaly() {
+            GriAudio.start(true);
+            triggerGlitch(260);
+            const list = griT('anomalies') || [];
+            if (!Array.isArray(list) || !list.length) return;
+            currentAnomalyIdx = (currentAnomalyIdx + 1) % list.length;
+            const item = list[currentAnomalyIdx];
+
+            document.getElementById('digitalTime').textContent = item.time;
+            clockHand.className = 'clock-hand ' + (item.speedClass || '');
+            if (item.speedClass === 'reverse-fast') GriAudio.playSfx('reverse');
+            showToast(item.toast);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('anomalyToast');
+            toast.innerHTML = msg;
+            toast.style.display = 'block';
+            clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3800);
+        }
+
+        function openArchive() {
+            GriAudio.start(true);
+            triggerGlitch(180);
+            syncArchiveDynamicFields();
+            document.getElementById('archiveModal').classList.add('active');
+        }
+
+        function closeArchive() {
+            document.getElementById('archiveModal').classList.remove('active');
+        }
+
+        function revealRedacted(el, key) {
+            if (!el || revealedRedactions[key]) return;
+            revealedRedactions[key] = true;
+            el.classList.add('revealed');
+            GriAudio.playSfx('key');
+            triggerGlitch(140);
+            syncArchiveDynamicFields();
+        }
+
+        function touchSealedRedaction() {
+            GriAudio.playSfx('glitch');
+            triggerGlitch(220);
+            showToast(griT('archive.sec2_redact2_sealed_toast', '« Bu satır kalıcı olarak mühürlü. Cevap ekranın köşesinde akıyor. »'));
+        }
+
+        function checkArchiveCode() {
+            const input = document.getElementById('archiveCodeInput');
+            if (!input) return;
+            const clean = input.value.replace(/[^0-9]/g, '').trim();
+            if (clean === '0947' || clean === '0333' || clean === '2030') {
+                if (window.GriARG && typeof window.GriARG.markFound === 'function') {
+                    window.GriARG.markFound(1);
+                }
+                const panel = document.getElementById('layer0Panel');
+                if (panel) {
+                    panel.classList.add('open');
+                    setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 120);
+                }
+                GriAudio.playSfx('unlock');
+                triggerGlitch(320);
+                showToast(griT('archive.code_ok_toast', '« ERİŞİM ONAYLANDI // KATMAN 0 AÇILDI. »'));
+            } else {
+                triggerGlitch(350);
+                showToast(griT('archive.code_err_toast', '« ERİŞİM REDDEDİLDİ. »'));
+                input.focus();
+            }
+        }
+
+        document.getElementById('archiveCodeInput').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                checkArchiveCode();
+            }
+        });
+
+        // =========================================================================
+        // 7. SHAREABLE 9:16 "DENEK RAPORU" PNG CARD GENERATOR (NO PRIVATE TEXT!)
+        // =========================================================================
+        function downloadDossierCard() {
+            GriAudio.playSfx('unlock');
+            const canvas = document.createElement('canvas');
+            canvas.width = 1080;
+            canvas.height = 1920;
+            const ctx = canvas.getContext('2d');
+
+            const accent = currentLoop === 3 ? '#f43f5e' : (currentLoop === 2 ? '#c084fc' : '#38bdf8');
+            const pathObj = griT('paths.' + currentPathKey) || {};
+            const archetype = pathObj.archetype || 'Hafıza Direnci';
+            const statusText = currentLoop === 3
+                ? griT('dossierCard.status_l3', 'KATMAN 3 · İZ BIRAKTI')
+                : (currentLoop === 2
+                    ? griT('dossierCard.status_l2', 'ZAMAN KIRILMASI TESPİT EDİLDİ')
+                    : griT('dossierCard.status_l1', 'UYANAMADI · DÖNGÜDE'));
+
+            // Background obsidian gradient
+            const bg = ctx.createRadialGradient(540, 820, 80, 540, 960, 1180);
+            bg.addColorStop(0, currentLoop === 3 ? '#240b16' : (currentLoop === 2 ? '#1a0f2e' : '#0c1626'));
+            bg.addColorStop(0.55, '#070a12');
+            bg.addColorStop(1, '#030407');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, 1080, 1920);
+
+            // Hypnotic concentric circles
+            ctx.save();
+            ctx.translate(540, 820);
+            for (let r = 130; r <= 880; r += 85) {
+                ctx.beginPath();
+                ctx.arc(0, 0, r, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(255,255,255,0.055)';
+                ctx.lineWidth = r % 170 === 0 ? 2 : 1;
+                ctx.stroke();
+            }
+            // Clock dashed orbit
+            ctx.setLineDash([12, 14]);
+            ctx.beginPath();
+            ctx.arc(0, 0, 440, 0, Math.PI * 2);
+            ctx.strokeStyle = accent + '55';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.restore();
+
+            // Subtle scanlines
+            ctx.fillStyle = 'rgba(255,255,255,0.018)';
+            for (let y = 0; y < 1920; y += 6) {
+                ctx.fillRect(0, y, 1080, 2);
+            }
+
+            // Outer frame
+            ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(56, 56, 968, 1808);
+
+            // Header bar
+            ctx.font = '700 28px "Courier Prime", monospace';
+            ctx.fillStyle = '#94a3b8';
+            ctx.textAlign = 'left';
+            ctx.fillText(griT('dossierCard.header', 'HISVERA ARAŞTIRMA LAB // PROJE: GRİ'), 96, 148);
+
+            // Red classified stamp
+            ctx.save();
+            ctx.translate(840, 232);
+            ctx.rotate(-0.08);
+            ctx.strokeStyle = '#f43f5e';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(-165, -36, 330, 68);
+            ctx.font = '700 26px "Courier Prime", monospace';
+            ctx.fillStyle = '#f43f5e';
+            ctx.textAlign = 'center';
+            ctx.fillText(griT('dossierCard.stamp', 'GİZLİ // CLASSIFIED'), 0, 8);
+            ctx.restore();
+
+            // Big Title
+            ctx.textAlign = 'center';
+            ctx.font = '700 92px "Courier Prime", monospace';
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText(griT('step5.title', 'PROJE: GRİ'), 540, 460);
+
+            ctx.font = '700 42px "Courier Prime", monospace';
+            ctx.fillStyle = '#f43f5e';
+            ctx.fillText(griT('step5.date_main', '2028 — 2030'), 540, 535);
+
+            // Subject Pill
+            ctx.fillStyle = 'rgba(15,23,42,0.85)';
+            ctx.strokeStyle = accent;
+            ctx.lineWidth = 2.5;
+            ctx.fillRect(210, 610, 660, 86);
+            ctx.strokeRect(210, 610, 660, 86);
+            ctx.font = '700 34px "Courier Prime", monospace';
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillText(griT('dossierCard.subject_fmt', 'DENEK: BİLİNÇ #{id}').replace('{id}', subjectId), 540, 665);
+
+            const foundTapes = (window.GriARG && typeof window.GriARG.getFound === 'function') ? window.GriARG.getFound() : [];
+            const isAwakened = foundTapes.length >= 3;
+
+            // Data Grid Box
+            ctx.fillStyle = 'rgba(8, 12, 22, 0.88)';
+            ctx.strokeStyle = isAwakened ? 'rgba(251, 191, 36, 0.6)' : 'rgba(255,255,255,0.18)';
+            ctx.lineWidth = isAwakened ? 3 : 2;
+            ctx.fillRect(108, 735, 864, 620);
+            ctx.strokeRect(108, 735, 864, 620);
+
+            const rows = [
+                [griT('dossierCard.loop_label', 'ULAŞILAN KATMAN'), griT('dossierCard.loop_val_fmt', 'DÖNGÜ 0{n}').replace('{n}', String(currentLoop)), accent],
+                [griT('dossierCard.profile_label', 'ALGI PROFİLİ'), archetype.toUpperCase(), '#f8fafc'],
+                [griT('dossierCard.time_label', 'ZAMAN ANOMALİSİ'), document.getElementById('digitalTime').textContent || '09:47', '#38bdf8'],
+                [griT('dossierCard.tapes_label', 'BULUNAN KAYIP KAYITLAR'), griT('dossierCard.tapes_val_fmt', '{n} / 3 ÇÖZÜLDÜ').replace('{n}', String(foundTapes.length)), isAwakened ? '#fde68a' : '#c084fc'],
+                [griT('dossierCard.status_label', 'DURUM'), statusText, '#f43f5e']
+            ];
+
+            ctx.textAlign = 'left';
+            rows.forEach((row, idx) => {
+                const y = 805 + idx * 116;
+                ctx.font = '700 22px "Courier Prime", monospace';
+                ctx.fillStyle = '#64748b';
+                ctx.fillText(row[0], 156, y);
+
+                ctx.font = '700 34px "Courier Prime", monospace';
+                ctx.fillStyle = row[2];
+                ctx.fillText(row[1], 156, y + 44);
+
+                if (idx < rows.length - 1) {
+                    ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(156, y + 70);
+                    ctx.lineTo(924, y + 70);
+                    ctx.stroke();
+                }
+            });
+
+            if (isAwakened) {
+                ctx.fillStyle = 'rgba(251, 191, 36, 0.16)';
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 2.5;
+                ctx.fillRect(108, 1380, 864, 72);
+                ctx.strokeRect(108, 1380, 864, 72);
+                ctx.textAlign = 'center';
+                ctx.font = '700 28px "Courier Prime", monospace';
+                ctx.fillStyle = '#fde68a';
+                ctx.fillText(griT('dossierCard.awakened_stamp', '★ 3/3 KAYIP KAYIT ÇÖZÜLDÜ // GERÇEK UYANAN'), 540, 1426);
+            } else {
+                // Quote
+                ctx.textAlign = 'center';
+                ctx.font = 'italic 32px "Courier Prime", monospace';
+                ctx.fillStyle = '#e2e8f0';
+                ctx.fillText(griT('dossierCard.quote', '“Hatırladığın her şey gerçek olmayabilir.”'), 540, 1445);
+            }
+
+            // Viral CTA Block
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.1)';
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+            ctx.lineWidth = 2;
+            ctx.fillRect(150, 1545, 780, 165);
+            ctx.strokeRect(150, 1545, 780, 165);
+
+            ctx.font = '700 26px "Courier Prime", monospace';
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillText(griT('dossierCard.cta_top', 'SEN HANGİ DÖNGÜDE KALACAKSIN?'), 540, 1608);
+
+            ctx.font = '700 44px "Courier Prime", monospace';
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillText(griT('dossierCard.cta_url', 'hisvera.com/proje-gri'), 540, 1672);
+
+            // Footer Stamp
+            ctx.font = '700 22px "Courier Prime", monospace';
+            ctx.fillStyle = 'rgba(148,163,184,0.6)';
+            ctx.fillText(griT('dossierCard.footer', 'PROJE: GRİ · 2028 — 2030 · HISVERA STUDIO'), 540, 1805);
+
+            const link = document.createElement('a');
+            link.download = `proje-gri-denek-${subjectId}.png`;
+            link.href = canvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast(griT('step5.card_toast', '« Denek #{id} algı raporu indirildi. »').replace('{id}', subjectId));
+        }
+
+        // =========================================================================
+        // 8. OFF-ARCHIVE REPORT MODAL -> SUPABASE (contact_proje_gri_web)
+        // =========================================================================
+        let selectedReportCategory = 'Teori & Gözlem';
+
+        function openReportModal() {
+            GriAudio.start(true);
+            triggerGlitch(220);
+            const modal = document.getElementById('reportModal');
+            if (modal) modal.classList.add('active');
+        }
+
+        function closeReportModal() {
+            const modal = document.getElementById('reportModal');
+            if (modal) modal.classList.remove('active');
+        }
+
+        function openReportDirectly() {
+            openReportModal();
+        }
+
+        window.addEventListener('click', function (e) {
+            const reportModal = document.getElementById('reportModal');
+            const archiveModal = document.getElementById('archiveModal');
+            if (e.target === reportModal) closeReportModal();
+            if (e.target === archiveModal) closeArchive();
+        });
+
+        function selectReportCategory(btn, category) {
+            document.querySelectorAll('.report-cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedReportCategory = category;
+        }
+
+        async function submitReport(e) {
+            if (e) e.preventDefault();
+            const msgInput = document.getElementById('reportMsg');
+            const emailInput = document.getElementById('reportEmail');
+            const nameInput = document.getElementById('reportName');
+            const submitBtn = document.getElementById('btnSubmitReport');
+            const submitLabel = document.getElementById('btnSubmitReportLabel');
+
+            const msg = msgInput.value.trim();
+            const email = emailInput.value.trim();
+            const name = nameInput.value.trim() || `Bilinç #${subjectId}`;
+
+            if (!msg) {
+                triggerGlitch(320);
+                showToast(griT('report.err_empty', '« HATA: İleti metni boş bırakılamaz. »'));
+                msgInput.focus();
+                return;
+            }
+
+            if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                triggerGlitch(320);
+                showToast(griT('report.err_email', '« HATA: Geçerli bir e-posta adresi yaz. »'));
+                emailInput.focus();
+                return;
+            }
+
+            const ticketNo = `GRI-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+            const activeLang = window.griI18n ? window.griI18n.getLang() : 'tr';
+
+            if (submitBtn) submitBtn.disabled = true;
+            if (submitLabel) submitLabel.textContent = griT('report.btn_sending', 'ŞİFRELENİYOR...');
+
+            triggerGlitch(500);
+
+            try {
+                if (griSupabase) {
+                    const { error } = await griSupabase
+                        .from('contact_proje_gri_web')
+                        .insert([
+                            {
+                                ticket_no: ticketNo,
+                                name: name,
+                                email: email || null,
+                                category: selectedReportCategory,
+                                topic: `Proje: Gri // ${selectedReportCategory}`,
+                                target_mailbox: 'hello@hisvera.com',
+                                message: msg,
+                                subject_code: `#${subjectId}`,
+                                loop_reached: currentLoop,
+                                lang: activeLang,
+                                status: 'new',
+                                source_page: 'proje-gri.html'
+                            }
+                        ]);
+
+                    if (error) {
+                        console.warn('Supabase contact_proje_gri_web note:', error.message);
+                    }
+                }
+            } catch (err) {
+                console.warn('Report submit fallback:', err);
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+                if (submitLabel) submitLabel.textContent = griT('report.btn_send', '[ İLETİYİ ŞİFRELE VE GÖNDER ]');
+            }
+
+            lastSubmittedTicket = ticketNo;
+            const bodyEl = document.getElementById('reportSuccessBody');
+            if (bodyEl) {
+                bodyEl.innerHTML = griT('report.ok_body_fmt', 'Bildirimin <strong>{ticket}</strong> koduyla ulaştırıldı.')
+                    .replace('{ticket}', escapeHtml(ticketNo));
+            }
+            document.getElementById('reportFormWrapper').style.display = 'none';
+            document.getElementById('reportSuccess').style.display = 'block';
+            GriAudio.playSfx('unlock');
+            showToast(griT('report.ok_toast', '« Sinyal alındı. Bildirimin HisVera Studio’ya ulaştırıldı. »'));
+        }
+
+        function resetReportForm() {
+            document.getElementById('reportMsg').value = '';
+            document.getElementById('reportFormWrapper').style.display = 'block';
+            document.getElementById('reportSuccess').style.display = 'none';
+        }
+
+        // Dynamic Glitch Date (2028 - 2030)
+        setInterval(() => {
+            if (Math.random() < 0.25) {
+                const mainDate = griT('step5.date_main', '2028 — 2030');
+                const glitchWord = griT('step5.date_glitch_word', 'ZAMAN KIRILDI');
+                const variations = [mainDate, '2029', '2030', '2028', glitchWord, mainDate];
+                gameDate.textContent = variations[Math.floor(Math.random() * variations.length)];
+                setTimeout(() => {
+                    gameDate.textContent = griT('step5.date_main', '2028 — 2030');
+                }, 400);
+            }
+        }, 2300);
+
+        // Glitch Shield (In-Universe Inspection Reaction)
+        window.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+            triggerGlitch(500);
+            showGlitchShieldWarning(griT('shield.context_msg', '« Bu hafıza mühürlenmiştir. »'));
+        });
+
+        window.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeReportModal();
+                closeArchive();
+                return;
+            }
+            if (
+                e.key === 'F12' ||
+                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) ||
+                (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S'))
+            ) {
+                e.preventDefault();
+                triggerGlitch(700);
+                showGlitchShieldWarning(griT('shield.devtools_msg', '« Algı ihlali tespit edildi. »'));
+            }
+        });
+
+        function showGlitchShieldWarning(text) {
+            const toast = document.getElementById('anomalyToast');
+            if (toast) {
+                toast.innerHTML = `<span style="color: #f43f5e; font-weight: bold; letter-spacing: 2px;">${escapeHtml(griT('shield.prefix', '[GÜVENLİK PROTOKOLÜ]'))}</span><br>${escapeHtml(text)}`;
+                toast.style.display = 'block';
+                clearTimeout(window.toastTimeout);
+                window.toastTimeout = setTimeout(() => {
+                    toast.style.display = 'none';
+                }, 3800);
+            }
+            if (ghost) {
+                ghostWhisper.textContent = griT('ghost.shield', 'izinsiz dokunuş...');
+                ghost.classList.add('speaking');
+                setTimeout(() => ghost.classList.remove('speaking'), 2400);
+            }
+        }
+
+        // Initial Boot + Integer-only Visit Counter (zero personal text stored!)
+        document.addEventListener('DOMContentLoaded', () => {
+            syncAllDynamicText();
+            setTimeout(() => {
+                document.getElementById('step1').style.opacity = '1';
+            }, 600);
+
+            try {
+                const visits = parseInt(localStorage.getItem('gri_visit_count') || '0', 10) + 1;
+                localStorage.setItem('gri_visit_count', String(visits));
+                if (visits >= 2) {
+                    setTimeout(() => {
+                        showToast(griT('loop.return_toast_fmt', '« Geri döndün. Bu {n}. gelişin. »').replace('{n}', String(visits)));
+                    }, 1500);
+                }
+            } catch (e) {}
+        });
+    </script>
+</body>
+</html>
