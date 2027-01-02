@@ -756,6 +756,7 @@
                     if (utmParams.utm_campaign) payload.utm_campaign = utmParams.utm_campaign;
                     if (utmParams.utm_content) payload.utm_content = utmParams.utm_content;
                     gtag('event', 'store_redirect', payload);
+                    gtag('event', 'redirect_' + platform, payload);
                 }
             } catch (e) {}
         }
@@ -782,7 +783,7 @@
         var appleStoreUrl = "https://apps.apple.com/app/id6800705124";
         var googlePlayUrl = "https://play.google.com/store/apps/details?id=com.hisvera.hisnoktasi.app";
 
-        // Give a smooth 1.5s window so GA4 fires cleanly in IG/FB in-app browsers, then auto-route
+        // Fast 350ms window with beacon transport so GA4 fires cleanly without losing mobile visitors
         setTimeout(function() {
             if (isIOS) {
                 trackStoreRedirect("ios", "auto");
@@ -791,7 +792,7 @@
                 trackStoreRedirect("android", "auto");
                 window.location.replace(googlePlayUrl);
             }
-        }, 1500);
+        }, 350);
     </script>
 </body>
 </html>

@@ -167,7 +167,16 @@ window.CHRONOVERA_I18N.en = {
             label_status: 'Invitation Status',
             status_sealed: 'SEALED // QUEUED',
             note_html: '<i class="fa-solid fa-sparkles" style="color: var(--cv-gold); margin-right: 4px;"></i> Your invitation is safely sealed. Once the Google Play / TestFlight closed beta build opens, your installation and access link will be delivered directly to this email address.',
-            support_html: '<i class="fa-solid fa-envelope" style="color: var(--cv-gold); margin-right: 5px;"></i> Support: <a href="mailto:chronovera@hisvera.com" style="color: var(--cv-gold); text-decoration: none;">chronovera@hisvera.com</a>'
+            support_html: '<i class="fa-solid fa-envelope" style="color: var(--cv-gold); margin-right: 5px;"></i> Support: <a href="mailto:chronovera@hisvera.com" style="color: var(--cv-gold); text-decoration: none;">chronovera@hisvera.com</a>',
+            btn_download_story: 'Download Story Pass (9:16)',
+            btn_invite_friend: 'Invite a Friend / Partner',
+            story_downloaded: 'Your 9:16 Temporal Pass card was downloaded!',
+            invite_copied: 'Invite text & link copied! Paste to send to a friend.',
+            invite_share_title: 'ChronoVera — Closed Beta Invitation',
+            invite_share_text: 'I found a calm mobile game where the distance between two touches bends time—playable solo or together on one screen. I just joined the closed beta—try the live simulator and claim your pass:',
+            story_motto: '“Time speeds up together, and freezes alone.”',
+            story_badge: 'CLOSED BETA // SEALED',
+            story_cta: 'Try the live simulator & seal your pass'
         },
         toast: {
             default_msg: 'Your request has been saved. You will hear the first whisper when the time comes.',

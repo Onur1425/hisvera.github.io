@@ -167,7 +167,16 @@ window.CHRONOVERA_I18N.tr = {
             label_status: 'Davetiye Durumu',
             status_sealed: 'MÜHÜRLENDİ // SIRAYA ALINDI',
             note_html: '<i class="fa-solid fa-sparkles" style="color: var(--cv-gold); margin-right: 4px;"></i> Davetiyeniz güvenle mühürlendi. Google Play / TestFlight kapalı test sürümü yayına girdiğinde kurulum ve erişim bağlantınız doğrudan bu e-posta adresinize iletilecektir.',
-            support_html: '<i class="fa-solid fa-envelope" style="color: var(--cv-gold); margin-right: 5px;"></i> Destek: <a href="mailto:chronovera@hisvera.com" style="color: var(--cv-gold); text-decoration: none;">chronovera@hisvera.com</a>'
+            support_html: '<i class="fa-solid fa-envelope" style="color: var(--cv-gold); margin-right: 5px;"></i> Destek: <a href="mailto:chronovera@hisvera.com" style="color: var(--cv-gold); text-decoration: none;">chronovera@hisvera.com</a>',
+            btn_download_story: 'Biletini Story İndir (9:16)',
+            btn_invite_friend: 'Arkadaşına / Partnerine Gönder',
+            story_downloaded: '9:16 Temporal Pass kartın indirildi! Hikâyende paylaşabilirsin.',
+            invite_copied: 'Davet metni ve linki kopyalandı! Arkadaşına yapıştırıp gönderebilirsin.',
+            invite_share_title: 'ChronoVera — Kapalı Beta Davetiyesi',
+            invite_share_text: 'İki dokunuş arasındaki mesafenin zamanı büktüğü, aynı ekranda iki kişi de oynanabilen sakin bir oyun buldum. Kapalı betasına kaydoldum — sen de simülatörü deneyip biletini al:',
+            story_motto: '“Birlikteyken zaman hızlanır, yalnızken donar.”',
+            story_badge: 'KAPALI BETA // MÜHÜRLENDİ',
+            story_cta: 'Canlı simülatörü dene & biletini mühürle'
         },
         toast: {
             default_msg: 'Talebiniz başarıyla kaydedildi. Zamanı geldiğinde ilk fısıltıyı duyacaksınız.',

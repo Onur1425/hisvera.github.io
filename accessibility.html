@@ -104,6 +104,52 @@
             padding: 0;
         }
 
+        /* Cross-App Switcher Strip (His <-> Kuytu) */
+        .acc-app-switcher {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.35rem;
+            margin-bottom: 1.25rem;
+            border-radius: 16px;
+            background: var(--acc-surface);
+            border: 1px solid var(--acc-border);
+        }
+
+        .acc-app-switcher-label {
+            font-size: 0.82em;
+            font-weight: 600;
+            color: var(--acc-muted);
+            padding: 0 0.65rem;
+        }
+
+        .acc-app-tab {
+            min-height: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 1rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 0.88em;
+            font-weight: 700;
+            color: var(--acc-muted);
+            border: 1px solid transparent;
+            transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+        }
+
+        .acc-app-tab:hover {
+            background: rgba(167, 139, 250, 0.16);
+            color: #ffffff;
+        }
+
+        .acc-app-tab[aria-current="page"] {
+            background: var(--acc-accent-strong);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+
         /* Editorial Hero Header */
         .acc-hero {
             background: linear-gradient(155deg, rgba(22, 34, 59, 0.96) 0%, rgba(15, 23, 42, 0.98) 100%);
@@ -794,6 +840,7 @@
             border-bottom: 2px solid #ffffff;
         }
 
+        body.acc-high-contrast .acc-app-switcher,
         body.acc-high-contrast .acc-hero,
         body.acc-high-contrast .acc-summary-card,
         body.acc-high-contrast .acc-toolbar,
@@ -826,6 +873,7 @@
         }
 
         body.acc-high-contrast .acc-cta-btn,
+        body.acc-high-contrast .acc-app-tab[aria-current="page"],
         body.acc-high-contrast .acc-ctrl-btn[aria-pressed="true"] {
             background: #facc15 !important;
             color: #000000 !important;
@@ -981,6 +1029,19 @@
     </nav>
 
     <main id="main-content" class="acc-page">
+        <!-- Cross-App Accessibility Switcher -->
+        <nav class="acc-app-switcher" aria-label="HisVera Apps Accessibility">
+            <span class="acc-app-switcher-label" data-i18n="kuytu_accessibility_page.app_switcher_label">HisVera Erişilebilirlik:</span>
+            <a href="accessibility" class="acc-app-tab" aria-current="page">
+                <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
+                <span>His</span>
+            </a>
+            <a href="kuytu-accessibility" class="acc-app-tab">
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                <span>Kuytu</span>
+            </a>
+        </nav>
+
         <!-- Editorial Hero + Summary Strip -->
         <header class="acc-hero" id="top">
             <div class="acc-hero-top">
@@ -991,11 +1052,11 @@
                     <div class="acc-pill-row">
                         <span class="acc-badge">
                             <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
-                            <span data-i18n="accessibility_page.badge">His v2.6.0 • iOS &amp; Android</span>
+                            <span data-i18n="accessibility_page.badge">His v2.6.2 • iOS &amp; Android</span>
                         </span>
                         <span class="acc-date">
                             <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
-                            <span data-i18n="accessibility_page.last_update">Son Güncelleme: 11 Aralık 2026</span>
+                            <span data-i18n="accessibility_page.last_update">Son Güncelleme: 2 Ocak 2027</span>
                         </span>
                     </div>
                     <h1 data-i18n="accessibility_page.title">His Erişilebilirlik Bildirimi &amp; Destek Merkezi</h1>
@@ -1296,13 +1357,15 @@
         <div style="margin-bottom: 1.5rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
             <a href="accessibility" style="color: #bae6fd; text-decoration: none; transition: color 0.3s;" data-i18n="footer.accessibility">Erişilebilirlik</a>
             <span aria-hidden="true" style="color: rgba(255,255,255,0.1);">|</span>
+            <a href="kuytu-accessibility" style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'" data-i18n="footer.kuytu_accessibility">Kuytu Erişilebilirlik</a>
+            <span aria-hidden="true" style="color: rgba(255,255,255,0.1);">|</span>
             <a href="gizlilik-politikasi" style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'" data-i18n="footer.privacy">Gizlilik Politikası</a>
             <span aria-hidden="true" style="color: rgba(255,255,255,0.1);">|</span>
             <a href="kullanim-sartlari" style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'" data-i18n="footer.terms">Kullanım Şartları</a>
             <span aria-hidden="true" style="color: rgba(255,255,255,0.1);">|</span>
             <a href="hesap-silme" style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'" data-i18n="footer.delete_account">Hesap Silme</a>
         </div>
-        <p style="color: var(--text-muted);" data-i18n="footer.copyright">&copy; 2026 HisVera. Tüm hakları saklıdır.</p>
+        <p style="color: var(--text-muted);" data-i18n="footer.copyright">&copy; 2026–2027 HisVera. Tüm marka, tasarım ve yazılım hakları saklıdır.</p>
     </footer>
 
     <script>
